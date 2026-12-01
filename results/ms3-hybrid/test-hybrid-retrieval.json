@@ -1,0 +1,24 @@
+{
+  "inputs": "data/processed/test.jsonl",
+  "output": "runs/ms3-hybrid/test-hybrid-inputs.jsonl",
+  "method": "hybrid",
+  "top_k": 1,
+  "context_tokens": 256,
+  "max_input_tokens": 2048,
+  "k1": 1.2,
+  "b": 0.75,
+  "recency_weight": 0.25,
+  "device": "cpu",
+  "n": 150,
+  "input_sha256": "66693a6c5d406b52464786fca01d94b6daa5232fca34c5056e31f58e1b882623",
+  "output_sha256": "af2a18b64e3e1124df07384be59e6892b0606f998050625277bd42b5dcad1e0d",
+  "script_sha256": "87a3ad2c36d20b5b1b8efa578ba6e085421281ac9ed414014bc0508294f33307",
+  "qwen_tokenizer_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "dense_model": null,
+  "dense_revision": null,
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.3",
+    "tokenizers": "0.22.2"
+  }
+}

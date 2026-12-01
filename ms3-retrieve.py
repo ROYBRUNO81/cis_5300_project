@@ -32,6 +32,23 @@ def bm25(query, passages, k1, b):
     return scores
 
 
+def recency_relevance(scores, recency_weight):
+    """Blend normalized ranks; passage scores arrive in paper order."""
+    last = len(scores) - 1
+    if last <= 0:
+        return list(scores)
+    order = sorted(range(len(scores)), key=lambda i: (-scores[i], -i))
+    return _blend_ranks(order, recency_weight)
+
+
+def _blend_ranks(order, recency_weight):
+    last = len(order) - 1
+    scores = [0.0] * len(order)
+    for rank, index in enumerate(order):
+        scores[index] = ((1 - recency_weight) * (last - rank) + recency_weight * index) / last
+    return scores
+
+
 class DenseRanker:
     def __init__(self, device):
         import torch
@@ -62,13 +79,23 @@ class DenseRanker:
         return (self.torch.stack([self.cache[text] for text in passages]) @ query_vector).tolist()
 
 
-def prepare(row, rank, tokenizer, top_k, context_tokens, max_input_tokens):
+def sentence_window(query, text, size):
+    """Choose a contiguous sentence window inside a selected paragraph."""
+    sentences = re.split(r'(?<=[.!?])\s+(?=[A-Z0-9(])', text.strip())
+    width = min(size, len(sentences))
+    windows = [' '.join(sentences[i:i + width]) for i in range(len(sentences) - width + 1)]
+    scores = bm25(query, windows, 1.2, 0.75)
+    return windows[max(range(len(windows)), key=lambda i: scores[i])]
+
+
+def prepare(row, rank, tokenizer, top_k, context_tokens, max_input_tokens, window_size=None):
     prefix = row['prefix']
     candidates = row['context']
     if any(p['paragraph_index'] < 0 or p['paragraph_index'] >= row['paragraph_index']
            for p in candidates):
         raise ValueError(f"{row['example_id']}: context includes a non-earlier paragraph")
-    candidates = [p for p in candidates if p['text'].strip()]
+    candidates = sorted((p for p in candidates if p['text'].strip()),
+                        key=lambda p: p['paragraph_index'])
 
     def encode(text):
         return tokenizer.encode(text, add_special_tokens=False)
@@ -83,7 +110,10 @@ def prepare(row, rank, tokenizer, top_k, context_tokens, max_input_tokens):
                          key=lambda i: (-scores[i], -candidates[i]['paragraph_index']))[:top_k]
         indexes.sort(key=lambda i: candidates[i]['paragraph_index'])
         budget = min(context_tokens, max(0, max_input_tokens - len(encode(prefix))))
-        passage_ids = [encode(candidates[i]['text']) for i in indexes]
+        texts = [candidates[i]['text'] for i in indexes]
+        if window_size is not None:
+            texts = [sentence_window(prefix, text, window_size) for text in texts]
+        passage_ids = [encode(text) for text in texts]
         # account for separators and token boundaries after joining the passages.
         for per_passage in range(budget // len(indexes), 0, -1):
             texts = [tokenizer.decode(ids[:per_passage], clean_up_tokenization_spaces=False)
@@ -107,27 +137,36 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--inputs', required=True)
     parser.add_argument('--output', required=True)
-    parser.add_argument('--method', choices=['bm25', 'dense'], required=True)
+    parser.add_argument('--method', choices=['bm25', 'dense', 'recent', 'hybrid'], required=True)
     parser.add_argument('--top-k', type=int, default=1)
     parser.add_argument('--context-tokens', type=int, default=256)
     parser.add_argument('--max-input-tokens', type=int, default=2048)
     parser.add_argument('--k1', type=float, default=1.2)
     parser.add_argument('--b', type=float, default=0.75)
+    parser.add_argument('--recency-weight', type=float, default=0.5)
+    parser.add_argument('--window-size', type=int, choices=[1, 2, 3])
     parser.add_argument('--device', default='cpu', choices=['cpu', 'cuda', 'mps'])
     args = parser.parse_args()
     if min(args.top_k, args.context_tokens, args.max_input_tokens) < 1:
         parser.error('top-k and token budgets must be positive')
     if not math.isfinite(args.k1) or args.k1 < 0 or not 0 <= args.b <= 1:
         parser.error('k1 must be finite and nonnegative; b must be in [0, 1]')
+    if not 0 <= args.recency_weight <= 1:
+        parser.error('recency weight must be in [0, 1]')
     from transformers import AutoTokenizer
 
     tokenizer = AutoTokenizer.from_pretrained(QWEN, revision=QWEN_REVISION)
-    if args.method == 'bm25':
-        def rank(query, texts):
-            return bm25(query, texts, args.k1, args.b)
-    else:
+    if args.method == 'dense':
         rank = DenseRanker(args.device)
-    rows = [prepare(row, rank, tokenizer, args.top_k, args.context_tokens, args.max_input_tokens)
+    else:
+        def rank(query, texts):
+            if args.method == 'recent':
+                return list(range(len(texts)))
+            scores = bm25(query, texts, args.k1, args.b)
+            if args.method == 'hybrid':
+                return recency_relevance(scores, args.recency_weight)
+            return scores
+    rows = [prepare(row, rank, tokenizer, args.top_k, args.context_tokens, args.max_input_tokens, args.window_size)
             for row in read_jsonl(args.inputs)]
     write_jsonl(args.output, rows)
     write_json(args.output + '.retrieval.json',

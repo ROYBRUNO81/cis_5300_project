@@ -1,0 +1,23 @@
+{
+  "inputs": "data/processed/test.jsonl",
+  "output": "runs/ms3/test-dense-inputs.jsonl",
+  "method": "dense",
+  "top_k": 1,
+  "context_tokens": 256,
+  "max_input_tokens": 2048,
+  "k1": 1.2,
+  "b": 0.75,
+  "device": "cuda",
+  "n": 150,
+  "input_sha256": "66693a6c5d406b52464786fca01d94b6daa5232fca34c5056e31f58e1b882623",
+  "output_sha256": "7ca4bea9fe5afda984cfe500f29fcedcf3243a38482c7ab97177642880f81122",
+  "script_sha256": "57a626a6e91fe90a1f33306a94c3c36a5aed6e523137ddb55ecf8907e522007e",
+  "qwen_tokenizer_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "dense_model": "intfloat/e5-small-v2",
+  "dense_revision": "ffb93f3bd4047442299a41ebb6fa998a38507c52",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.3",
+    "tokenizers": "0.22.2"
+  }
+}

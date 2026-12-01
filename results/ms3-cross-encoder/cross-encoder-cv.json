@@ -1,0 +1,1361 @@
+{
+  "mean_utility": {
+    "bm25": 0.23229426443576812,
+    "cross_encoder_raw": 0.2244684777657191,
+    "calibrated": 0.21589515109856924,
+    "oracle": 0.3508763482173284
+  },
+  "beats_bm25": false,
+  "rows": [
+    {
+      "example_id": "2404.13289:0",
+      "paper_id": "2404.13289",
+      "bm25": 0.031473755836486816,
+      "cross_encoder_raw": 0.04459404945373535,
+      "calibrated": 0.04459404945373535,
+      "oracle": 0.11310112476348877,
+      "selected_paragraph": 16
+    },
+    {
+      "example_id": "2404.13289:1",
+      "paper_id": "2404.13289",
+      "bm25": 0.17669892311096191,
+      "cross_encoder_raw": 0.11155319213867188,
+      "calibrated": 0.07336950302124023,
+      "oracle": 0.17669892311096191,
+      "selected_paragraph": 29
+    },
+    {
+      "example_id": "2404.13289:2",
+      "paper_id": "2404.13289",
+      "bm25": 0.042464256286621094,
+      "cross_encoder_raw": 0.1475682258605957,
+      "calibrated": 0.042464256286621094,
+      "oracle": 0.1475682258605957,
+      "selected_paragraph": 29
+    },
+    {
+      "example_id": "2404.13289:3",
+      "paper_id": "2404.13289",
+      "bm25": 0.29767560958862305,
+      "cross_encoder_raw": 0.26499247550964355,
+      "calibrated": 0.26499247550964355,
+      "oracle": 0.6243577003479004,
+      "selected_paragraph": 31
+    },
+    {
+      "example_id": "2404.13289:4",
+      "paper_id": "2404.13289",
+      "bm25": -0.0047147274017333984,
+      "cross_encoder_raw": -0.0047147274017333984,
+      "calibrated": -0.012842655181884766,
+      "oracle": 0.04046177864074707,
+      "selected_paragraph": 0
+    },
+    {
+      "example_id": "2511.20669:0",
+      "paper_id": "2511.20669",
+      "bm25": 0.3219754695892334,
+      "cross_encoder_raw": 0.3219754695892334,
+      "calibrated": 0.3219754695892334,
+      "oracle": 0.3240392208099365,
+      "selected_paragraph": 20
+    },
+    {
+      "example_id": "2511.20669:1",
+      "paper_id": "2511.20669",
+      "bm25": 0.0719301700592041,
+      "cross_encoder_raw": 0.13907146453857422,
+      "calibrated": 0.13907146453857422,
+      "oracle": 0.17454075813293457,
+      "selected_paragraph": 6
+    },
+    {
+      "example_id": "2511.20669:2",
+      "paper_id": "2511.20669",
+      "bm25": 0.11962652206420898,
+      "cross_encoder_raw": 0.11962652206420898,
+      "calibrated": 0.11962652206420898,
+      "oracle": 0.20765972137451172,
+      "selected_paragraph": 23
+    },
+    {
+      "example_id": "2511.20669:3",
+      "paper_id": "2511.20669",
+      "bm25": 0.3165731430053711,
+      "cross_encoder_raw": 0.3165731430053711,
+      "calibrated": 0.3165731430053711,
+      "oracle": 0.9106521606445312,
+      "selected_paragraph": 25
+    },
+    {
+      "example_id": "2511.20669:4",
+      "paper_id": "2511.20669",
+      "bm25": 0.12552189826965332,
+      "cross_encoder_raw": 0.12552189826965332,
+      "calibrated": 0.12552189826965332,
+      "oracle": 0.2385711669921875,
+      "selected_paragraph": 40
+    },
+    {
+      "example_id": "2503.11283:0",
+      "paper_id": "2503.11283",
+      "bm25": 0.024651050567626953,
+      "cross_encoder_raw": 0.24479889869689941,
+      "calibrated": 0.22867774963378906,
+      "oracle": 0.34213685989379883,
+      "selected_paragraph": 8
+    },
+    {
+      "example_id": "2503.11283:1",
+      "paper_id": "2503.11283",
+      "bm25": 0.11891031265258789,
+      "cross_encoder_raw": 0.11891031265258789,
+      "calibrated": 0.07407522201538086,
+      "oracle": 0.11891031265258789,
+      "selected_paragraph": 27
+    },
+    {
+      "example_id": "2503.11283:2",
+      "paper_id": "2503.11283",
+      "bm25": -0.042487382888793945,
+      "cross_encoder_raw": 0.03093099594116211,
+      "calibrated": 0.1741926670074463,
+      "oracle": 0.1741926670074463,
+      "selected_paragraph": 30
+    },
+    {
+      "example_id": "2503.11283:3",
+      "paper_id": "2503.11283",
+      "bm25": 0.04043710231781006,
+      "cross_encoder_raw": 0.04043710231781006,
+      "calibrated": 0.04043710231781006,
+      "oracle": 0.10178232192993164,
+      "selected_paragraph": 43
+    },
+    {
+      "example_id": "2503.11283:4",
+      "paper_id": "2503.11283",
+      "bm25": -0.031993865966796875,
+      "cross_encoder_raw": -0.03856253623962402,
+      "calibrated": -0.012826681137084961,
+      "oracle": 0.0,
+      "selected_paragraph": 30
+    },
+    {
+      "example_id": "2508.20621:0",
+      "paper_id": "2508.20621",
+      "bm25": -0.05239391326904297,
+      "cross_encoder_raw": -0.05239391326904297,
+      "calibrated": -0.05239391326904297,
+      "oracle": 0.12239694595336914,
+      "selected_paragraph": 4
+    },
+    {
+      "example_id": "2508.20621:1",
+      "paper_id": "2508.20621",
+      "bm25": -0.01682746410369873,
+      "cross_encoder_raw": -0.01682746410369873,
+      "calibrated": -0.01682746410369873,
+      "oracle": 0.05458366870880127,
+      "selected_paragraph": 5
+    },
+    {
+      "example_id": "2508.20621:2",
+      "paper_id": "2508.20621",
+      "bm25": -0.021841764450073242,
+      "cross_encoder_raw": -0.0006756782531738281,
+      "calibrated": -0.021841764450073242,
+      "oracle": 0.005728721618652344,
+      "selected_paragraph": 13
+    },
+    {
+      "example_id": "2508.20621:3",
+      "paper_id": "2508.20621",
+      "bm25": 0.1021876335144043,
+      "cross_encoder_raw": 0.1021876335144043,
+      "calibrated": 0.1021876335144043,
+      "oracle": 0.26932764053344727,
+      "selected_paragraph": 17
+    },
+    {
+      "example_id": "2508.20621:4",
+      "paper_id": "2508.20621",
+      "bm25": 0.1853954792022705,
+      "cross_encoder_raw": 0.1853954792022705,
+      "calibrated": 0.1853954792022705,
+      "oracle": 0.1853954792022705,
+      "selected_paragraph": 19
+    },
+    {
+      "example_id": "2403.09359:0",
+      "paper_id": "2403.09359",
+      "bm25": 0.12120795249938965,
+      "cross_encoder_raw": 0.16628742218017578,
+      "calibrated": 0.16628742218017578,
+      "oracle": 0.24841833114624023,
+      "selected_paragraph": 4
+    },
+    {
+      "example_id": "2403.09359:1",
+      "paper_id": "2403.09359",
+      "bm25": 0.006573200225830078,
+      "cross_encoder_raw": 0.006573200225830078,
+      "calibrated": 0.006573200225830078,
+      "oracle": 0.08562088012695312,
+      "selected_paragraph": 23
+    },
+    {
+      "example_id": "2403.09359:2",
+      "paper_id": "2403.09359",
+      "bm25": 1.1226038336753845,
+      "cross_encoder_raw": 1.1226038336753845,
+      "calibrated": 1.1226038336753845,
+      "oracle": 1.1226038336753845,
+      "selected_paragraph": 37
+    },
+    {
+      "example_id": "2403.09359:3",
+      "paper_id": "2403.09359",
+      "bm25": 0.08890056610107422,
+      "cross_encoder_raw": 0.01902484893798828,
+      "calibrated": 0.01902484893798828,
+      "oracle": 0.08890056610107422,
+      "selected_paragraph": 18
+    },
+    {
+      "example_id": "2403.09359:4",
+      "paper_id": "2403.09359",
+      "bm25": 0.009662628173828125,
+      "cross_encoder_raw": -0.17063307762145996,
+      "calibrated": -0.17063307762145996,
+      "oracle": 0.04392409324645996,
+      "selected_paragraph": 38
+    },
+    {
+      "example_id": "2510.25229:0",
+      "paper_id": "2510.25229",
+      "bm25": -0.09339702129364014,
+      "cross_encoder_raw": -0.17764532566070557,
+      "calibrated": -0.17764532566070557,
+      "oracle": 0.0,
+      "selected_paragraph": 21
+    },
+    {
+      "example_id": "2510.25229:1",
+      "paper_id": "2510.25229",
+      "bm25": 0.5185825824737549,
+      "cross_encoder_raw": 0.5185825824737549,
+      "calibrated": 0.5185825824737549,
+      "oracle": 0.5185825824737549,
+      "selected_paragraph": 32
+    },
+    {
+      "example_id": "2510.25229:2",
+      "paper_id": "2510.25229",
+      "bm25": 0.9464473724365234,
+      "cross_encoder_raw": 0.6120963096618652,
+      "calibrated": 0.6399092674255371,
+      "oracle": 1.028244972229004,
+      "selected_paragraph": 26
+    },
+    {
+      "example_id": "2510.25229:3",
+      "paper_id": "2510.25229",
+      "bm25": 0.46962428092956543,
+      "cross_encoder_raw": 0.46962428092956543,
+      "calibrated": 0.46962428092956543,
+      "oracle": 0.6370298862457275,
+      "selected_paragraph": 39
+    },
+    {
+      "example_id": "2510.25229:4",
+      "paper_id": "2510.25229",
+      "bm25": 0.306765079498291,
+      "cross_encoder_raw": 0.5657026767730713,
+      "calibrated": 0.306765079498291,
+      "oracle": 0.5657026767730713,
+      "selected_paragraph": 3
+    },
+    {
+      "example_id": "2206.09355:0",
+      "paper_id": "2206.09355",
+      "bm25": 0.261604905128479,
+      "cross_encoder_raw": 0.15614426136016846,
+      "calibrated": 0.15614426136016846,
+      "oracle": 0.27887213230133057,
+      "selected_paragraph": 42
+    },
+    {
+      "example_id": "2206.09355:1",
+      "paper_id": "2206.09355",
+      "bm25": 0.24048280715942383,
+      "cross_encoder_raw": 0.20333266258239746,
+      "calibrated": 0.2913546562194824,
+      "oracle": 0.2913546562194824,
+      "selected_paragraph": 37
+    },
+    {
+      "example_id": "2206.09355:2",
+      "paper_id": "2206.09355",
+      "bm25": -0.04644036293029785,
+      "cross_encoder_raw": 0.3654134273529053,
+      "calibrated": -0.051979780197143555,
+      "oracle": 0.5180883407592773,
+      "selected_paragraph": 50
+    },
+    {
+      "example_id": "2206.09355:3",
+      "paper_id": "2206.09355",
+      "bm25": 0.20950353145599365,
+      "cross_encoder_raw": 0.20950353145599365,
+      "calibrated": 0.13302278518676758,
+      "oracle": 0.29659461975097656,
+      "selected_paragraph": 64
+    },
+    {
+      "example_id": "2206.09355:4",
+      "paper_id": "2206.09355",
+      "bm25": 0.1440698504447937,
+      "cross_encoder_raw": 0.10737842321395874,
+      "calibrated": 0.046415507793426514,
+      "oracle": 0.1440698504447937,
+      "selected_paragraph": 81
+    },
+    {
+      "example_id": "2510.23926:0",
+      "paper_id": "2510.23926",
+      "bm25": 0.40962767601013184,
+      "cross_encoder_raw": 0.40962767601013184,
+      "calibrated": 0.40962767601013184,
+      "oracle": 0.40962767601013184,
+      "selected_paragraph": 0
+    },
+    {
+      "example_id": "2510.23926:1",
+      "paper_id": "2510.23926",
+      "bm25": -0.05123257637023926,
+      "cross_encoder_raw": -0.05123257637023926,
+      "calibrated": 0.004391908645629883,
+      "oracle": 0.06652951240539551,
+      "selected_paragraph": 13
+    },
+    {
+      "example_id": "2510.23926:2",
+      "paper_id": "2510.23926",
+      "bm25": 0.1401904821395874,
+      "cross_encoder_raw": 0.1401904821395874,
+      "calibrated": 0.1401904821395874,
+      "oracle": 0.1401904821395874,
+      "selected_paragraph": 15
+    },
+    {
+      "example_id": "2510.23926:3",
+      "paper_id": "2510.23926",
+      "bm25": 0.09787869453430176,
+      "cross_encoder_raw": 0.07345318794250488,
+      "calibrated": 0.09787869453430176,
+      "oracle": 0.12346601486206055,
+      "selected_paragraph": 16
+    },
+    {
+      "example_id": "2510.23926:4",
+      "paper_id": "2510.23926",
+      "bm25": -0.024891138076782227,
+      "cross_encoder_raw": 0.025259971618652344,
+      "calibrated": 0.025259971618652344,
+      "oracle": 0.0646066665649414,
+      "selected_paragraph": 41
+    },
+    {
+      "example_id": "2409.20440:0",
+      "paper_id": "2409.20440",
+      "bm25": 0.2716081142425537,
+      "cross_encoder_raw": 0.2716081142425537,
+      "calibrated": 0.2716081142425537,
+      "oracle": 0.3438386917114258,
+      "selected_paragraph": 7
+    },
+    {
+      "example_id": "2409.20440:1",
+      "paper_id": "2409.20440",
+      "bm25": 0.7679424285888672,
+      "cross_encoder_raw": 0.7679424285888672,
+      "calibrated": 0.7679424285888672,
+      "oracle": 0.7679424285888672,
+      "selected_paragraph": 5
+    },
+    {
+      "example_id": "2409.20440:2",
+      "paper_id": "2409.20440",
+      "bm25": 0.48785483837127686,
+      "cross_encoder_raw": 0.48785483837127686,
+      "calibrated": 0.48785483837127686,
+      "oracle": 0.48785483837127686,
+      "selected_paragraph": 6
+    },
+    {
+      "example_id": "2409.20440:3",
+      "paper_id": "2409.20440",
+      "bm25": -0.003582477569580078,
+      "cross_encoder_raw": -0.004958152770996094,
+      "calibrated": 0.05372285842895508,
+      "oracle": 0.05372285842895508,
+      "selected_paragraph": 0
+    },
+    {
+      "example_id": "2409.20440:4",
+      "paper_id": "2409.20440",
+      "bm25": 0.9475523233413696,
+      "cross_encoder_raw": 0.9475523233413696,
+      "calibrated": 0.22351562976837158,
+      "oracle": 0.9475523233413696,
+      "selected_paragraph": 48
+    },
+    {
+      "example_id": "2204.00956:0",
+      "paper_id": "2204.00956",
+      "bm25": 0.29334473609924316,
+      "cross_encoder_raw": 0.29334473609924316,
+      "calibrated": 0.29334473609924316,
+      "oracle": 0.4138453006744385,
+      "selected_paragraph": 13
+    },
+    {
+      "example_id": "2204.00956:1",
+      "paper_id": "2204.00956",
+      "bm25": 1.0117499828338623,
+      "cross_encoder_raw": 1.0117499828338623,
+      "calibrated": 0.015116691589355469,
+      "oracle": 1.0117499828338623,
+      "selected_paragraph": 21
+    },
+    {
+      "example_id": "2204.00956:2",
+      "paper_id": "2204.00956",
+      "bm25": -0.28802013397216797,
+      "cross_encoder_raw": -0.28802013397216797,
+      "calibrated": -0.10479342937469482,
+      "oracle": 0.0,
+      "selected_paragraph": 50
+    },
+    {
+      "example_id": "2204.00956:3",
+      "paper_id": "2204.00956",
+      "bm25": -0.09040093421936035,
+      "cross_encoder_raw": -0.05303168296813965,
+      "calibrated": -0.05303168296813965,
+      "oracle": 0.1537468433380127,
+      "selected_paragraph": 50
+    },
+    {
+      "example_id": "2204.00956:4",
+      "paper_id": "2204.00956",
+      "bm25": -0.006548881530761719,
+      "cross_encoder_raw": 0.08855390548706055,
+      "calibrated": -0.006548881530761719,
+      "oracle": 0.08855390548706055,
+      "selected_paragraph": 58
+    },
+    {
+      "example_id": "2310.04780:0",
+      "paper_id": "2310.04780",
+      "bm25": 0.20180869102478027,
+      "cross_encoder_raw": 0.33821916580200195,
+      "calibrated": 0.33821916580200195,
+      "oracle": 0.33821916580200195,
+      "selected_paragraph": 2
+    },
+    {
+      "example_id": "2310.04780:1",
+      "paper_id": "2310.04780",
+      "bm25": -0.020435094833374023,
+      "cross_encoder_raw": -0.020435094833374023,
+      "calibrated": 0.026657819747924805,
+      "oracle": 0.09177494049072266,
+      "selected_paragraph": 0
+    },
+    {
+      "example_id": "2310.04780:2",
+      "paper_id": "2310.04780",
+      "bm25": 0.1526789665222168,
+      "cross_encoder_raw": 0.31467580795288086,
+      "calibrated": 0.31467580795288086,
+      "oracle": 0.3606722354888916,
+      "selected_paragraph": 10
+    },
+    {
+      "example_id": "2310.04780:3",
+      "paper_id": "2310.04780",
+      "bm25": 0.5088968276977539,
+      "cross_encoder_raw": 0.2313251495361328,
+      "calibrated": 0.5088968276977539,
+      "oracle": 0.5088968276977539,
+      "selected_paragraph": 0
+    },
+    {
+      "example_id": "2310.04780:4",
+      "paper_id": "2310.04780",
+      "bm25": 0.34783220291137695,
+      "cross_encoder_raw": 0.5668814182281494,
+      "calibrated": 0.34783220291137695,
+      "oracle": 0.6359577178955078,
+      "selected_paragraph": 26
+    },
+    {
+      "example_id": "2510.25173:0",
+      "paper_id": "2510.25173",
+      "bm25": -0.02588939666748047,
+      "cross_encoder_raw": -0.02588939666748047,
+      "calibrated": -0.02588939666748047,
+      "oracle": 0.022490501403808594,
+      "selected_paragraph": 0
+    },
+    {
+      "example_id": "2510.25173:1",
+      "paper_id": "2510.25173",
+      "bm25": 0.048331499099731445,
+      "cross_encoder_raw": 0.1449582576751709,
+      "calibrated": 0.048331499099731445,
+      "oracle": 0.1449582576751709,
+      "selected_paragraph": 5
+    },
+    {
+      "example_id": "2510.25173:2",
+      "paper_id": "2510.25173",
+      "bm25": 0.32327723503112793,
+      "cross_encoder_raw": 0.05565381050109863,
+      "calibrated": 0.05565381050109863,
+      "oracle": 0.32327723503112793,
+      "selected_paragraph": 8
+    },
+    {
+      "example_id": "2510.25173:3",
+      "paper_id": "2510.25173",
+      "bm25": 0.3008747100830078,
+      "cross_encoder_raw": 0.3008747100830078,
+      "calibrated": 0.2979705333709717,
+      "oracle": 0.43853139877319336,
+      "selected_paragraph": 8
+    },
+    {
+      "example_id": "2510.25173:4",
+      "paper_id": "2510.25173",
+      "bm25": 0.7405320405960083,
+      "cross_encoder_raw": 0.12276315689086914,
+      "calibrated": 0.1142580509185791,
+      "oracle": 0.7405320405960083,
+      "selected_paragraph": 8
+    },
+    {
+      "example_id": "2302.00321:0",
+      "paper_id": "2302.00321",
+      "bm25": -0.00976097583770752,
+      "cross_encoder_raw": 0.22179663181304932,
+      "calibrated": 0.02036464214324951,
+      "oracle": 0.22179663181304932,
+      "selected_paragraph": 6
+    },
+    {
+      "example_id": "2302.00321:1",
+      "paper_id": "2302.00321",
+      "bm25": -0.048076629638671875,
+      "cross_encoder_raw": -0.02170884609222412,
+      "calibrated": -0.02170884609222412,
+      "oracle": 0.00024116039276123047,
+      "selected_paragraph": 24
+    },
+    {
+      "example_id": "2302.00321:2",
+      "paper_id": "2302.00321",
+      "bm25": 0.10787844657897949,
+      "cross_encoder_raw": -0.05517315864562988,
+      "calibrated": 0.0314021110534668,
+      "oracle": 0.10787844657897949,
+      "selected_paragraph": 1
+    },
+    {
+      "example_id": "2302.00321:3",
+      "paper_id": "2302.00321",
+      "bm25": 0.1496906280517578,
+      "cross_encoder_raw": 0.13476896286010742,
+      "calibrated": 0.1496906280517578,
+      "oracle": 0.1496906280517578,
+      "selected_paragraph": 29
+    },
+    {
+      "example_id": "2302.00321:4",
+      "paper_id": "2302.00321",
+      "bm25": 0.213043212890625,
+      "cross_encoder_raw": 0.12195754051208496,
+      "calibrated": 0.12195754051208496,
+      "oracle": 0.26487159729003906,
+      "selected_paragraph": 27
+    },
+    {
+      "example_id": "2504.08002:0",
+      "paper_id": "2504.08002",
+      "bm25": 0.04400634765625,
+      "cross_encoder_raw": 0.04400634765625,
+      "calibrated": 0.04400634765625,
+      "oracle": 0.0867612361907959,
+      "selected_paragraph": 0
+    },
+    {
+      "example_id": "2504.08002:1",
+      "paper_id": "2504.08002",
+      "bm25": 0.6320123672485352,
+      "cross_encoder_raw": 0.44826626777648926,
+      "calibrated": 0.6320123672485352,
+      "oracle": 0.6320123672485352,
+      "selected_paragraph": 4
+    },
+    {
+      "example_id": "2504.08002:2",
+      "paper_id": "2504.08002",
+      "bm25": 0.3446941375732422,
+      "cross_encoder_raw": 0.3446941375732422,
+      "calibrated": 0.3446941375732422,
+      "oracle": 0.3446941375732422,
+      "selected_paragraph": 0
+    },
+    {
+      "example_id": "2504.08002:3",
+      "paper_id": "2504.08002",
+      "bm25": 0.22932720184326172,
+      "cross_encoder_raw": 0.22932720184326172,
+      "calibrated": 0.22932720184326172,
+      "oracle": 0.22932720184326172,
+      "selected_paragraph": 11
+    },
+    {
+      "example_id": "2504.08002:4",
+      "paper_id": "2504.08002",
+      "bm25": 0.11904335021972656,
+      "cross_encoder_raw": 0.11500358581542969,
+      "calibrated": 0.11904335021972656,
+      "oracle": 0.11904335021972656,
+      "selected_paragraph": 8
+    },
+    {
+      "example_id": "2312.15645:0",
+      "paper_id": "2312.15645",
+      "bm25": 1.2854629755020142,
+      "cross_encoder_raw": 1.2643648386001587,
+      "calibrated": 1.2643648386001587,
+      "oracle": 1.2854629755020142,
+      "selected_paragraph": 31
+    },
+    {
+      "example_id": "2312.15645:1",
+      "paper_id": "2312.15645",
+      "bm25": 0.19649672508239746,
+      "cross_encoder_raw": 0.5198652744293213,
+      "calibrated": 0.19649672508239746,
+      "oracle": 0.5198652744293213,
+      "selected_paragraph": 20
+    },
+    {
+      "example_id": "2312.15645:2",
+      "paper_id": "2312.15645",
+      "bm25": -0.04533743858337402,
+      "cross_encoder_raw": -0.04533743858337402,
+      "calibrated": -0.04533743858337402,
+      "oracle": 0.5910041332244873,
+      "selected_paragraph": 1
+    },
+    {
+      "example_id": "2312.15645:3",
+      "paper_id": "2312.15645",
+      "bm25": 0.10970544815063477,
+      "cross_encoder_raw": 0.10970544815063477,
+      "calibrated": 0.10970544815063477,
+      "oracle": 0.21889591217041016,
+      "selected_paragraph": 3
+    },
+    {
+      "example_id": "2312.15645:4",
+      "paper_id": "2312.15645",
+      "bm25": 0.0015037059783935547,
+      "cross_encoder_raw": 0.051288068294525146,
+      "calibrated": 0.051288068294525146,
+      "oracle": 0.051288068294525146,
+      "selected_paragraph": 45
+    },
+    {
+      "example_id": "2412.16196:0",
+      "paper_id": "2412.16196",
+      "bm25": 0.12429928779602051,
+      "cross_encoder_raw": 0.12429928779602051,
+      "calibrated": 0.27603888511657715,
+      "oracle": 0.27603888511657715,
+      "selected_paragraph": 23
+    },
+    {
+      "example_id": "2412.16196:1",
+      "paper_id": "2412.16196",
+      "bm25": 0.17453277111053467,
+      "cross_encoder_raw": 0.17453277111053467,
+      "calibrated": 0.17453277111053467,
+      "oracle": 0.17453277111053467,
+      "selected_paragraph": 28
+    },
+    {
+      "example_id": "2412.16196:2",
+      "paper_id": "2412.16196",
+      "bm25": 0.0944221019744873,
+      "cross_encoder_raw": 0.0944221019744873,
+      "calibrated": 0.5816893577575684,
+      "oracle": 0.5816893577575684,
+      "selected_paragraph": 31
+    },
+    {
+      "example_id": "2412.16196:3",
+      "paper_id": "2412.16196",
+      "bm25": 2.2821134328842163,
+      "cross_encoder_raw": 2.2821134328842163,
+      "calibrated": 2.2821134328842163,
+      "oracle": 2.2821134328842163,
+      "selected_paragraph": 38
+    },
+    {
+      "example_id": "2412.16196:4",
+      "paper_id": "2412.16196",
+      "bm25": 0.0786283016204834,
+      "cross_encoder_raw": 0.16197562217712402,
+      "calibrated": 0.16197562217712402,
+      "oracle": 0.16197562217712402,
+      "selected_paragraph": 42
+    },
+    {
+      "example_id": "2501.10834:0",
+      "paper_id": "2501.10834",
+      "bm25": 0.2645106315612793,
+      "cross_encoder_raw": 0.810706377029419,
+      "calibrated": 0.810706377029419,
+      "oracle": 1.14325749874115,
+      "selected_paragraph": 1
+    },
+    {
+      "example_id": "2501.10834:1",
+      "paper_id": "2501.10834",
+      "bm25": 0.2521347999572754,
+      "cross_encoder_raw": 0.2521347999572754,
+      "calibrated": 0.2521347999572754,
+      "oracle": 0.2521347999572754,
+      "selected_paragraph": 19
+    },
+    {
+      "example_id": "2501.10834:2",
+      "paper_id": "2501.10834",
+      "bm25": 0.6174559593200684,
+      "cross_encoder_raw": 0.4310915470123291,
+      "calibrated": 0.6174559593200684,
+      "oracle": 0.6174559593200684,
+      "selected_paragraph": 1
+    },
+    {
+      "example_id": "2501.10834:3",
+      "paper_id": "2501.10834",
+      "bm25": 0.07418155670166016,
+      "cross_encoder_raw": 0.12141251564025879,
+      "calibrated": 0.11274480819702148,
+      "oracle": 0.12624859809875488,
+      "selected_paragraph": 27
+    },
+    {
+      "example_id": "2501.10834:4",
+      "paper_id": "2501.10834",
+      "bm25": 0.07266616821289062,
+      "cross_encoder_raw": 0.07266616821289062,
+      "calibrated": 0.03288125991821289,
+      "oracle": 0.861769437789917,
+      "selected_paragraph": 28
+    },
+    {
+      "example_id": "2209.04642:0",
+      "paper_id": "2209.04642",
+      "bm25": 0.8576948642730713,
+      "cross_encoder_raw": 0.8576948642730713,
+      "calibrated": 0.02663898468017578,
+      "oracle": 0.8576948642730713,
+      "selected_paragraph": 5
+    },
+    {
+      "example_id": "2209.04642:1",
+      "paper_id": "2209.04642",
+      "bm25": 0.8662319183349609,
+      "cross_encoder_raw": 0.5266644954681396,
+      "calibrated": 0.5266644954681396,
+      "oracle": 0.8662319183349609,
+      "selected_paragraph": 9
+    },
+    {
+      "example_id": "2209.04642:2",
+      "paper_id": "2209.04642",
+      "bm25": 0.6859426498413086,
+      "cross_encoder_raw": 0.6859426498413086,
+      "calibrated": 0.6859426498413086,
+      "oracle": 0.6859426498413086,
+      "selected_paragraph": 31
+    },
+    {
+      "example_id": "2209.04642:3",
+      "paper_id": "2209.04642",
+      "bm25": 0.040113210678100586,
+      "cross_encoder_raw": 0.040113210678100586,
+      "calibrated": 0.040113210678100586,
+      "oracle": 0.1794576644897461,
+      "selected_paragraph": 8
+    },
+    {
+      "example_id": "2209.04642:4",
+      "paper_id": "2209.04642",
+      "bm25": 0.17346501350402832,
+      "cross_encoder_raw": 0.17346501350402832,
+      "calibrated": 0.17346501350402832,
+      "oracle": 0.3607344627380371,
+      "selected_paragraph": 0
+    },
+    {
+      "example_id": "2503.11452:0",
+      "paper_id": "2503.11452",
+      "bm25": 0.12062740325927734,
+      "cross_encoder_raw": 0.12147402763366699,
+      "calibrated": 0.12062740325927734,
+      "oracle": 0.12147402763366699,
+      "selected_paragraph": 4
+    },
+    {
+      "example_id": "2503.11452:1",
+      "paper_id": "2503.11452",
+      "bm25": -0.06538307666778564,
+      "cross_encoder_raw": -0.02757716178894043,
+      "calibrated": -0.06538307666778564,
+      "oracle": 0.0,
+      "selected_paragraph": 3
+    },
+    {
+      "example_id": "2503.11452:2",
+      "paper_id": "2503.11452",
+      "bm25": -0.1145484447479248,
+      "cross_encoder_raw": -0.1145484447479248,
+      "calibrated": 0.23311185836791992,
+      "oracle": 0.23311185836791992,
+      "selected_paragraph": 6
+    },
+    {
+      "example_id": "2503.11452:3",
+      "paper_id": "2503.11452",
+      "bm25": -0.0283663272857666,
+      "cross_encoder_raw": -0.00623321533203125,
+      "calibrated": -0.0283663272857666,
+      "oracle": 0.0,
+      "selected_paragraph": 12
+    },
+    {
+      "example_id": "2503.11452:4",
+      "paper_id": "2503.11452",
+      "bm25": 0.2619924545288086,
+      "cross_encoder_raw": 0.12220644950866699,
+      "calibrated": 0.12220644950866699,
+      "oracle": 0.2619924545288086,
+      "selected_paragraph": 13
+    },
+    {
+      "example_id": "2407.00765:0",
+      "paper_id": "2407.00765",
+      "bm25": 0.09626150131225586,
+      "cross_encoder_raw": 0.09626150131225586,
+      "calibrated": 0.09626150131225586,
+      "oracle": 0.14194750785827637,
+      "selected_paragraph": 5
+    },
+    {
+      "example_id": "2407.00765:1",
+      "paper_id": "2407.00765",
+      "bm25": 0.3442387580871582,
+      "cross_encoder_raw": 0.006559848785400391,
+      "calibrated": 0.3442387580871582,
+      "oracle": 0.3442387580871582,
+      "selected_paragraph": 23
+    },
+    {
+      "example_id": "2407.00765:2",
+      "paper_id": "2407.00765",
+      "bm25": 0.5505473613739014,
+      "cross_encoder_raw": 0.14992785453796387,
+      "calibrated": 0.14992785453796387,
+      "oracle": 0.5505473613739014,
+      "selected_paragraph": 51
+    },
+    {
+      "example_id": "2407.00765:3",
+      "paper_id": "2407.00765",
+      "bm25": 0.08624649047851562,
+      "cross_encoder_raw": 0.08624649047851562,
+      "calibrated": 0.05803513526916504,
+      "oracle": 0.08624649047851562,
+      "selected_paragraph": 36
+    },
+    {
+      "example_id": "2407.00765:4",
+      "paper_id": "2407.00765",
+      "bm25": 0.19756364822387695,
+      "cross_encoder_raw": 0.1407003402709961,
+      "calibrated": 0.07791537046432495,
+      "oracle": 0.19756364822387695,
+      "selected_paragraph": 98
+    },
+    {
+      "example_id": "2507.10606:0",
+      "paper_id": "2507.10606",
+      "bm25": 0.2296144962310791,
+      "cross_encoder_raw": 0.06279921531677246,
+      "calibrated": 0.2296144962310791,
+      "oracle": 0.2296144962310791,
+      "selected_paragraph": 15
+    },
+    {
+      "example_id": "2507.10606:1",
+      "paper_id": "2507.10606",
+      "bm25": 0.6602072715759277,
+      "cross_encoder_raw": 0.6602072715759277,
+      "calibrated": 0.6602072715759277,
+      "oracle": 2.1031572818756104,
+      "selected_paragraph": 8
+    },
+    {
+      "example_id": "2507.10606:2",
+      "paper_id": "2507.10606",
+      "bm25": 0.20491242408752441,
+      "cross_encoder_raw": 0.20491242408752441,
+      "calibrated": 0.20491242408752441,
+      "oracle": 0.5978584289550781,
+      "selected_paragraph": 19
+    },
+    {
+      "example_id": "2507.10606:3",
+      "paper_id": "2507.10606",
+      "bm25": 0.1493208408355713,
+      "cross_encoder_raw": 0.08340764045715332,
+      "calibrated": 0.08340764045715332,
+      "oracle": 0.34081125259399414,
+      "selected_paragraph": 15
+    },
+    {
+      "example_id": "2507.10606:4",
+      "paper_id": "2507.10606",
+      "bm25": 0.30742383003234863,
+      "cross_encoder_raw": 0.6017293930053711,
+      "calibrated": 0.6017293930053711,
+      "oracle": 1.0586764812469482,
+      "selected_paragraph": 24
+    },
+    {
+      "example_id": "2210.06373:0",
+      "paper_id": "2210.06373",
+      "bm25": -0.09328579902648926,
+      "cross_encoder_raw": 0.01944899559020996,
+      "calibrated": -0.09328579902648926,
+      "oracle": 0.05923104286193848,
+      "selected_paragraph": 4
+    },
+    {
+      "example_id": "2210.06373:1",
+      "paper_id": "2210.06373",
+      "bm25": 0.3582758903503418,
+      "cross_encoder_raw": 0.3582758903503418,
+      "calibrated": 0.3582758903503418,
+      "oracle": 0.3813173770904541,
+      "selected_paragraph": 0
+    },
+    {
+      "example_id": "2210.06373:2",
+      "paper_id": "2210.06373",
+      "bm25": 0.3373148441314697,
+      "cross_encoder_raw": 0.3373148441314697,
+      "calibrated": 0.3373148441314697,
+      "oracle": 0.3373148441314697,
+      "selected_paragraph": 30
+    },
+    {
+      "example_id": "2210.06373:3",
+      "paper_id": "2210.06373",
+      "bm25": 0.055626869201660156,
+      "cross_encoder_raw": 0.1335887908935547,
+      "calibrated": 0.055626869201660156,
+      "oracle": 0.1335887908935547,
+      "selected_paragraph": 18
+    },
+    {
+      "example_id": "2210.06373:4",
+      "paper_id": "2210.06373",
+      "bm25": 0.11021804809570312,
+      "cross_encoder_raw": 0.11021804809570312,
+      "calibrated": 0.11021804809570312,
+      "oracle": 0.16650152206420898,
+      "selected_paragraph": 47
+    },
+    {
+      "example_id": "2507.05536:0",
+      "paper_id": "2507.05536",
+      "bm25": 0.45373964309692383,
+      "cross_encoder_raw": 0.21730470657348633,
+      "calibrated": 0.1858830451965332,
+      "oracle": 0.45373964309692383,
+      "selected_paragraph": 2
+    },
+    {
+      "example_id": "2507.05536:1",
+      "paper_id": "2507.05536",
+      "bm25": -0.059362173080444336,
+      "cross_encoder_raw": -0.12902069091796875,
+      "calibrated": -0.12902069091796875,
+      "oracle": 0.030176401138305664,
+      "selected_paragraph": 2
+    },
+    {
+      "example_id": "2507.05536:2",
+      "paper_id": "2507.05536",
+      "bm25": 0.03753662109375,
+      "cross_encoder_raw": 0.03753662109375,
+      "calibrated": 0.03753662109375,
+      "oracle": 0.21712327003479004,
+      "selected_paragraph": 8
+    },
+    {
+      "example_id": "2507.05536:3",
+      "paper_id": "2507.05536",
+      "bm25": 0.00844264030456543,
+      "cross_encoder_raw": 0.14469695091247559,
+      "calibrated": 0.00844264030456543,
+      "oracle": 0.14469695091247559,
+      "selected_paragraph": 25
+    },
+    {
+      "example_id": "2507.05536:4",
+      "paper_id": "2507.05536",
+      "bm25": 0.03559231758117676,
+      "cross_encoder_raw": 0.00684666633605957,
+      "calibrated": 0.00684666633605957,
+      "oracle": 0.22819972038269043,
+      "selected_paragraph": 28
+    },
+    {
+      "example_id": "2410.02288:0",
+      "paper_id": "2410.02288",
+      "bm25": -0.002438783645629883,
+      "cross_encoder_raw": -0.08222103118896484,
+      "calibrated": -0.08222103118896484,
+      "oracle": 0.014130592346191406,
+      "selected_paragraph": 12
+    },
+    {
+      "example_id": "2410.02288:1",
+      "paper_id": "2410.02288",
+      "bm25": 0.27158665657043457,
+      "cross_encoder_raw": 0.27158665657043457,
+      "calibrated": 0.27158665657043457,
+      "oracle": 0.3056495189666748,
+      "selected_paragraph": 34
+    },
+    {
+      "example_id": "2410.02288:2",
+      "paper_id": "2410.02288",
+      "bm25": 0.23594307899475098,
+      "cross_encoder_raw": 0.23594307899475098,
+      "calibrated": 0.07359647750854492,
+      "oracle": 0.48465919494628906,
+      "selected_paragraph": 37
+    },
+    {
+      "example_id": "2410.02288:3",
+      "paper_id": "2410.02288",
+      "bm25": 0.07776403427124023,
+      "cross_encoder_raw": 0.027748823165893555,
+      "calibrated": 0.027748823165893555,
+      "oracle": 0.19658374786376953,
+      "selected_paragraph": 16
+    },
+    {
+      "example_id": "2410.02288:4",
+      "paper_id": "2410.02288",
+      "bm25": -0.15099668502807617,
+      "cross_encoder_raw": -0.15099668502807617,
+      "calibrated": -0.15099668502807617,
+      "oracle": 0.036956071853637695,
+      "selected_paragraph": 51
+    },
+    {
+      "example_id": "2201.01837:0",
+      "paper_id": "2201.01837",
+      "bm25": 0.048718929290771484,
+      "cross_encoder_raw": 0.048718929290771484,
+      "calibrated": 0.15938258171081543,
+      "oracle": 0.15938258171081543,
+      "selected_paragraph": 22
+    },
+    {
+      "example_id": "2201.01837:1",
+      "paper_id": "2201.01837",
+      "bm25": 0.023780345916748047,
+      "cross_encoder_raw": 0.023780345916748047,
+      "calibrated": 0.023780345916748047,
+      "oracle": 0.06608569622039795,
+      "selected_paragraph": 22
+    },
+    {
+      "example_id": "2201.01837:2",
+      "paper_id": "2201.01837",
+      "bm25": 0.07643795013427734,
+      "cross_encoder_raw": 0.07643795013427734,
+      "calibrated": 0.07643795013427734,
+      "oracle": 0.131927490234375,
+      "selected_paragraph": 4
+    },
+    {
+      "example_id": "2201.01837:3",
+      "paper_id": "2201.01837",
+      "bm25": 0.09069323539733887,
+      "cross_encoder_raw": -0.04120922088623047,
+      "calibrated": -0.04120922088623047,
+      "oracle": 0.1509871482849121,
+      "selected_paragraph": 30
+    },
+    {
+      "example_id": "2201.01837:4",
+      "paper_id": "2201.01837",
+      "bm25": 0.2826021909713745,
+      "cross_encoder_raw": 0.2826021909713745,
+      "calibrated": 0.2826021909713745,
+      "oracle": 0.3316899538040161,
+      "selected_paragraph": 43
+    },
+    {
+      "example_id": "2502.10990:0",
+      "paper_id": "2502.10990",
+      "bm25": 0.2364124059677124,
+      "cross_encoder_raw": 0.28311824798583984,
+      "calibrated": 0.28311824798583984,
+      "oracle": 0.28311824798583984,
+      "selected_paragraph": 1
+    },
+    {
+      "example_id": "2502.10990:1",
+      "paper_id": "2502.10990",
+      "bm25": 0.9331127405166626,
+      "cross_encoder_raw": 1.129319667816162,
+      "calibrated": 1.129319667816162,
+      "oracle": 1.129319667816162,
+      "selected_paragraph": 6
+    },
+    {
+      "example_id": "2502.10990:2",
+      "paper_id": "2502.10990",
+      "bm25": 0.04974675178527832,
+      "cross_encoder_raw": 0.04974675178527832,
+      "calibrated": 0.04974675178527832,
+      "oracle": 0.04974675178527832,
+      "selected_paragraph": 14
+    },
+    {
+      "example_id": "2502.10990:3",
+      "paper_id": "2502.10990",
+      "bm25": 0.2598695755004883,
+      "cross_encoder_raw": 0.34188175201416016,
+      "calibrated": 0.2598695755004883,
+      "oracle": 0.34188175201416016,
+      "selected_paragraph": 27
+    },
+    {
+      "example_id": "2502.10990:4",
+      "paper_id": "2502.10990",
+      "bm25": 0.01719796657562256,
+      "cross_encoder_raw": 0.01719796657562256,
+      "calibrated": 0.01719796657562256,
+      "oracle": 0.3678640127182007,
+      "selected_paragraph": 6
+    },
+    {
+      "example_id": "2206.09378:0",
+      "paper_id": "2206.09378",
+      "bm25": 0.1824491024017334,
+      "cross_encoder_raw": 0.1824491024017334,
+      "calibrated": 0.1824491024017334,
+      "oracle": 0.1824491024017334,
+      "selected_paragraph": 2
+    },
+    {
+      "example_id": "2206.09378:1",
+      "paper_id": "2206.09378",
+      "bm25": 0.31885409355163574,
+      "cross_encoder_raw": 0.27945971488952637,
+      "calibrated": 0.27945971488952637,
+      "oracle": 0.31885409355163574,
+      "selected_paragraph": 0
+    },
+    {
+      "example_id": "2206.09378:2",
+      "paper_id": "2206.09378",
+      "bm25": 0.024713754653930664,
+      "cross_encoder_raw": -0.03735017776489258,
+      "calibrated": 0.07181191444396973,
+      "oracle": 0.07232928276062012,
+      "selected_paragraph": 9
+    },
+    {
+      "example_id": "2206.09378:3",
+      "paper_id": "2206.09378",
+      "bm25": 0.31885743141174316,
+      "cross_encoder_raw": 0.31885743141174316,
+      "calibrated": 0.31885743141174316,
+      "oracle": 0.31885743141174316,
+      "selected_paragraph": 20
+    },
+    {
+      "example_id": "2206.09378:4",
+      "paper_id": "2206.09378",
+      "bm25": 0.1448650360107422,
+      "cross_encoder_raw": 0.1448650360107422,
+      "calibrated": 0.1448650360107422,
+      "oracle": 0.14857935905456543,
+      "selected_paragraph": 20
+    },
+    {
+      "example_id": "2308.12466:0",
+      "paper_id": "2308.12466",
+      "bm25": 0.5666961669921875,
+      "cross_encoder_raw": 0.5666961669921875,
+      "calibrated": 0.5666961669921875,
+      "oracle": 0.5666961669921875,
+      "selected_paragraph": 3
+    },
+    {
+      "example_id": "2308.12466:1",
+      "paper_id": "2308.12466",
+      "bm25": 0.19615840911865234,
+      "cross_encoder_raw": 0.19615840911865234,
+      "calibrated": 0.19615840911865234,
+      "oracle": 0.5924556255340576,
+      "selected_paragraph": 16
+    },
+    {
+      "example_id": "2308.12466:2",
+      "paper_id": "2308.12466",
+      "bm25": 0.09232842922210693,
+      "cross_encoder_raw": 0.09232842922210693,
+      "calibrated": 0.09232842922210693,
+      "oracle": 0.13238537311553955,
+      "selected_paragraph": 20
+    },
+    {
+      "example_id": "2308.12466:3",
+      "paper_id": "2308.12466",
+      "bm25": 0.060250282287597656,
+      "cross_encoder_raw": 0.5362718105316162,
+      "calibrated": 0.5362718105316162,
+      "oracle": 0.5362718105316162,
+      "selected_paragraph": 21
+    },
+    {
+      "example_id": "2308.12466:4",
+      "paper_id": "2308.12466",
+      "bm25": 0.3713674545288086,
+      "cross_encoder_raw": 0.4055790901184082,
+      "calibrated": 0.3713674545288086,
+      "oracle": 0.4055790901184082,
+      "selected_paragraph": 20
+    },
+    {
+      "example_id": "2212.06154:0",
+      "paper_id": "2212.06154",
+      "bm25": 0.030399799346923828,
+      "cross_encoder_raw": 0.030399799346923828,
+      "calibrated": 0.08562946319580078,
+      "oracle": 0.08562946319580078,
+      "selected_paragraph": 2
+    },
+    {
+      "example_id": "2212.06154:1",
+      "paper_id": "2212.06154",
+      "bm25": 0.8777632713317871,
+      "cross_encoder_raw": 0.04775094985961914,
+      "calibrated": 0.8777632713317871,
+      "oracle": 0.8777632713317871,
+      "selected_paragraph": 16
+    },
+    {
+      "example_id": "2212.06154:2",
+      "paper_id": "2212.06154",
+      "bm25": 0.22544479370117188,
+      "cross_encoder_raw": 0.22544479370117188,
+      "calibrated": 0.22544479370117188,
+      "oracle": 0.22544479370117188,
+      "selected_paragraph": 11
+    },
+    {
+      "example_id": "2212.06154:3",
+      "paper_id": "2212.06154",
+      "bm25": 1.6296407878398895,
+      "cross_encoder_raw": 1.6296407878398895,
+      "calibrated": 1.6296407878398895,
+      "oracle": 1.6296407878398895,
+      "selected_paragraph": 30
+    },
+    {
+      "example_id": "2212.06154:4",
+      "paper_id": "2212.06154",
+      "bm25": -0.0324857234954834,
+      "cross_encoder_raw": 0.016669392585754395,
+      "calibrated": -0.0324857234954834,
+      "oracle": 0.020678281784057617,
+      "selected_paragraph": 13
+    },
+    {
+      "example_id": "2409.20536:0",
+      "paper_id": "2409.20536",
+      "bm25": 0.09011650085449219,
+      "cross_encoder_raw": 0.09011650085449219,
+      "calibrated": 0.16090106964111328,
+      "oracle": 0.28241968154907227,
+      "selected_paragraph": 4
+    },
+    {
+      "example_id": "2409.20536:1",
+      "paper_id": "2409.20536",
+      "bm25": 0.031932830810546875,
+      "cross_encoder_raw": 0.031932830810546875,
+      "calibrated": 0.031932830810546875,
+      "oracle": 0.17737317085266113,
+      "selected_paragraph": 9
+    },
+    {
+      "example_id": "2409.20536:2",
+      "paper_id": "2409.20536",
+      "bm25": 0.08486080169677734,
+      "cross_encoder_raw": 0.012615799903869629,
+      "calibrated": 0.08486080169677734,
+      "oracle": 0.08486080169677734,
+      "selected_paragraph": 3
+    },
+    {
+      "example_id": "2409.20536:3",
+      "paper_id": "2409.20536",
+      "bm25": 0.25600099563598633,
+      "cross_encoder_raw": 0.1082913875579834,
+      "calibrated": 0.1082913875579834,
+      "oracle": 0.2577023506164551,
+      "selected_paragraph": 49
+    },
+    {
+      "example_id": "2409.20536:4",
+      "paper_id": "2409.20536",
+      "bm25": 0.038221120834350586,
+      "cross_encoder_raw": 0.038221120834350586,
+      "calibrated": 0.038221120834350586,
+      "oracle": 0.11760854721069336,
+      "selected_paragraph": 96
+    }
+  ]
+}

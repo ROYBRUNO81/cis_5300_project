@@ -1,0 +1,9 @@
+{
+  "n": 150,
+  "changed_prompts": 19,
+  "draft_words": 10,
+  "input_sha256": "ec73d2b5c1b9fe93945dc65563fab4e6192e96966ef71249addd4b9028bd1021",
+  "drafts_sha256": "bee9e89aee6e0dabeee524394a8f6e891420250fb3262593bfe940e4cdeb3a22",
+  "tokenizer_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "can_reuse_saved_bm25": true
+}

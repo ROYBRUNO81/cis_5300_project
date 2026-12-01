@@ -1,90 +1,170 @@
-# MS3 retrieval experiments
+# MS3 handoff: retrieval for scientific paragraph completion
 
-The query is the current paragraph prefix. Candidates are the earlier paragraphs
-in that example's `context` field. The script rejects candidates at or after
-the target paragraph and never reads the gold continuation to build prompts.
+## What to submit
 
-BM25 uses casefolded word tokens, local paragraph statistics, and configurable
-`k1` and `b`. Dense retrieval ranks the same candidates by cosine similarity
-using [E5-small-v2](https://huggingface.co/intfloat/e5-small-v2), with its query
-and passage prefixes. Selected passages appear in paper order before the
-original prefix. Both methods share the same Qwen token budget.
+MS3 needs one extension, its empirical evaluation in a report of at most
+one page, the extension code, Markdown usage instructions, and a link to
+draft Google Slides with presenter notes. The work on this branch is the
+retrieval extension. The slides draft is in
+[report/MS3_draft_slides.pptx](report/MS3_draft_slides.pptx).
+Bruno can use the report text and table below to finish the hand-in.
+Sheila will add her control results separately. Leave any unmeasured row
+blank until its run is available.
 
-## Run on dev
+### Report text (three sentences)
 
-From the project root, install `requirements-ms2.txt` in the experiment
-environment. GPU is recommended for generation. The retrieval step downloads
-the Qwen tokenizer and, for dense retrieval, the pinned E5 checkpoint.
+We extend the frozen Qwen2.5-1.5B baseline by selecting an earlier paragraph
+from the same paper and prepending it to the unfinished paragraph prefix.
+We compare BM25 and dense retrieval using the same one-passage and
+256-token context budget, and use prefix only and recent or random context
+as controls. On 150 test examples, BM25 raised ROUGE-L F1 from 0.2262 to
+0.2483, while the smaller BERTScore gain was inconclusive in a paired
+bootstrap by paper.
+
+| Test condition | ROUGE-L F1 | BERTScore F1 | Source |
+|---|---:|---:|---|
+| Prefix-only Qwen, MS2 | 0.2262 | 0.7865 | [saved MS2 scores](results/strong-test-metrics.json) |
+| **BM25 top-1** | **0.2483** | 0.7924 | [original MS3 comparison](results/ms3/test-summary.csv) |
+| E5 dense top-1 | 0.2454 | **0.7929** | [original MS3 comparison](results/ms3/test-summary.csv) |
+| Most recent top-1 | 0.2354 | 0.7905 | [our matched follow-up](results/ms3-hybrid/test-summary.csv) |
+| Seeded random top-1 | Pending | Pending | Sheila's control |
+
+Use the immediate paragraph prefix and one retrieved passage as the
+opening slides example. Then define the 10-, 30-, and 60-word prediction
+task, explain the scientific writing motivation, and connect the
+experiment to language modeling, information retrieval, and evaluation.
+Use the table to show the lexical gain and why the semantic result is
+less certain. The MS2 trained trigram baseline was 0.1079 ROUGE-L and
+0.7137 BERTScore. Confirm that the Google Slides link is accessible and
+that every slide has speaker notes before submitting.
+
+## Design choices
+
+- **Data and retrieval boundary.** Use the existing paper-disjoint splits:
+  1,182 train, 150 dev, and 150 test examples. The query is the current
+  paragraph prefix. Candidates come only from its saved earlier
+  paragraphs in the same paper. The target paragraph and later text are
+  excluded; the true continuation is used only for evaluation or for
+  labeling candidates on training papers.
+- **Retrievers.** BM25 uses casefolded word tokens, unique query terms,
+  positive IDF, and statistics computed over the eligible paragraphs for
+  each example. Use k1=1.2 and b=0.75. Dense uses frozen E5-small-v2 with
+  its query and passage tags, masked mean pooling, and cosine similarity.
+  Ties favor the more recent passage. Most recent selects the last
+  eligible passage. The planned random control uses seed 5300 and samples
+  distinct eligible passages.
+- **Prompt and budget.** Use one passage under a shared 256-token Qwen
+  cap. Multiple passages, when tested, share that cap and appear in
+  original paper order. Join passages with two newlines and put the
+  unmodified prefix last after another two newlines. There is no chat
+  template or instruction. Store selected paragraph indices and actual
+  context length. The cap is a maximum, so short passages may use less.
+- **Generation.** Frozen Qwen2.5-1.5B Base, pinned revision from
+  [ms3-config.json](ms3-config.json), 2,048 input tokens, up to 256 new
+  tokens, greedy decoding, one beam, seed 5300. Use the MS2 word stopping
+  and trimming logic and keep short predictions in evaluation.
+- **Evaluation.** Use identical example IDs and the MS2 scorer.
+  Report stemmed ROUGE-L F1 and BERTScore F1 with pinned DistilBERT,
+  five layers, no IDF weighting and no baseline rescaling. Choose
+  retrieval settings by dev ROUGE-L before evaluation. Comparisons
+  made after reviewing the original test results are labeled follow-ups.
+  Neither metric measures factual correctness directly.
+- **Reproducibility.** Store model revisions, input hashes, predictions,
+  per-example scores, and retrieval metadata with each run. Use paired
+  bootstrap resampling by paper for differences. On the original test
+  comparison, BM25's ROUGE-L gain over prefix only was +0.0221, with a
+  95% interval of [+0.0062, +0.0387]. Its BERTScore gain was +0.0060,
+  with an interval of [-0.0008, +0.0126]. BM25 and dense did not show a
+  clear difference from each other.
+
+## Three alternative directions and what we learned
+
+1. **Change how much or how recent the context is.** The nine-setting
+   BM25 dev sweep chose the defaults. With a fixed 256-token cap, one,
+   two, and three passages scored 0.2168, 0.2075, and 0.1936 dev ROUGE-L.
+   Pure recent scored 0.2003 on dev. Among the 25%, 50%, and 75% recency
+   rank blends, 25% won at 0.2069 but remained below pure BM25. On test,
+   the chosen blend reached 0.2380 ROUGE-L and 0.7903 BERTScore. Keeping
+   the same BM25 paragraph and extracting one, two, or three contiguous
+   sentences also underperformed the paragraph (0.1952, 0.1986, 0.2028).
+   These tests favor one intact paragraph under our budget.
+   [Top-k](results/ms3-topk/dev-selection.json) ·
+   [Recency](results/ms3-hybrid/dev-selection.json) ·
+   [Windows](results/ms3-windows/dev-selection.json)
+2. **Train a passage selector using Qwen's likelihood.** For 150 examples
+   from 30 training papers, label the union of BM25 top-3 and E5 top-3 by
+   teacher-forced mean target-token log probability gain over no context.
+   A ridge regressor picks one passage if its predicted gain exceeds zero.
+   It retrieved on all 150 dev examples and scored 0.2169 ROUGE-L and
+   0.7874 BERTScore compared with BM25's 0.2168 and 0.7851. The paired
+   BERTScore interval for the difference crossed zero. On the same five
+   paper folds, a pairwise ranker with word-overlap, novelty, and acronym
+   features averaged +0.2098 nats per target token versus +0.2323 for
+   BM25. Raw MiniLM averaged +0.2245 and its calibrated version +0.2159.
+   Neither passed the teacher gate for a generation run. The +0.3509
+   teacher oracle uses the true continuation, so it shows shortlist
+   headroom rather than a deployable score.
+   [Utility](results/ms3-utility/dev-summary.json) ·
+   [Pairwise](results/ms3-utility/pairwise-cv.json) ·
+   [MiniLM](results/ms3-cross-encoder/cross-encoder-cv.json)
+3. **Change the query or the generator.** Draft-guided BM25 appended the
+   first ten words of the saved prefix-only prediction to the search query
+   and kept the draft out of the generation prompt. It changed 19 of 150
+   prompts, reusing outputs for the other 131. Dev scores fell to
+   0.2146 ROUGE-L and 0.7841 BERTScore, with both paired intervals
+   including zero. Separately, a 4-bit Qwen2.5-7B Base follow-up used
+   byte-identical BM25 inputs and reached 0.2261 ROUGE-L and 0.7873
+   BERTScore on dev. It changed both checkpoint size and precision
+   and gave a small gain, so keep 1.5B for the MS3 method.
+   [Draft query](results/ms3-draft/dev-summary.json) ·
+   [7B follow-up](results/ms3-generator-7b/dev-summary.json)
+
+## How to run
+
+Use a fresh Python environment and the MS2 requirements. Run from the
+repository root. The weights are downloadable and do not belong in Git.
 
 ```sh
-for method in bm25 dense; do
+python -m pip install -r requirements-ms2.txt
+python -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen2.5-1.5B', revision='8faed761d45a263340a0528343f099c05c9a4323', local_dir='.models/qwen', allow_patterns=['*.json','*.safetensors','merges.txt']); snapshot_download('distilbert/distilbert-base-uncased', revision='12040accade4e8a0f71eabdb258fecc2e7e948be', local_dir='.models/bertscore', allow_patterns=['*.json','*.safetensors','vocab.txt'])"
+for method in bm25 dense recent; do
   python ms3-retrieve.py --inputs data/processed/dev.jsonl \
     --output runs/ms3/dev-$method-inputs.jsonl --method "$method" \
     --top-k 1 --context-tokens 256
   python strong-baseline.py --inputs runs/ms3/dev-$method-inputs.jsonl \
-    --output runs/ms3/dev-$method-predictions.jsonl --model .models/qwen --device cuda
+    --output runs/ms3/dev-$method-predictions.jsonl \
+    --model .models/qwen --revision 8faed761d45a263340a0528343f099c05c9a4323 --device cuda
   python score.py --gold data/processed/dev.jsonl \
     --predictions runs/ms3/dev-$method-predictions.jsonl \
-    --bert-model .models/bertscore --device cuda \
+    --bert-model .models/bertscore --bert-layers 5 --device cuda \
     --output runs/ms3/dev-$method-metrics.json
 done
 ```
 
-Use the pinned MS2 weights from `python scripts/download_models.py --output .models`
-if they are not already available. Add `--resume` to generation to continue a
-matching run. Do not pass the prepared retrieval inputs as scoring gold.
+Use the original dataset as scoring gold. The prepared input JSONL uses
+`prefix` for the full model input. The unchanged MS2 generator labels
+runs internally as `qwen_prefix_only`; identify retrieval conditions by
+the file names and adjacent retrieval manifests. Pass `--resume` to
+generation to continue a matching run. Use `--recency-weight` with
+`--method hybrid` or `--window-size` with BM25 for the follow-ups.
+`ms3-utility.py`, `ms3-pairwise.py`, `ms3-cross-encoder.py`, and
+`ms3-draft.py` reproduce the other experiments.
 
-The prepared JSONL keeps the same example IDs and target word counts. Its
-`prefix` field contains the entire model input. Each row logs selected paragraph
-indices and context token count. The adjacent `.retrieval.json` records settings
-and hashes. The unchanged MS2 generator labels all runs `qwen_prefix_only`
-internally, so use the retrieval manifest and file names to identify conditions.
+For Colab in VS Code, open a notebook, choose a Colab GPU, run in order,
+and save with outputs. Export and import locally as follows:
 
-## Tune BM25 and compare controls
-
-On dev, first hold top-k and the 256-token budget constant. Sweep
-`--k1 0.6, 1.2, 2.0` and `--b 0, 0.5, 0.75` as separate runs with distinct
-output paths. Identical prepared prefixes for the same example can share a
-generation. Choose by dev ROUGE-L F1, preferring the default on a tie.
-If comparing k values, use the same candidates and context budget for each method.
-
-Freeze settings before running on `data/processed/test.jsonl`. Compare with
-the saved MS2 prefix-only run and Sheila's random and most recent controls.
-For controls, reuse the same `prepare` prompt builder with a ranking function
-that returns one score per candidate in the given order. Give all context
-conditions the same top-k, context budget, separator, and Qwen decoding settings.
-Report ROUGE-L and BERTScore on the same 150 test IDs.
-
-## Colab GPU from VS Code
-
-Open `notebooks/MS3_Retrieval_Colab.ipynb` and select a Google Colab GPU
-kernel. It bundles the project scripts and data, deduplicates the dev sweep
-before generation, and writes the selected BM25 settings, test scores, and
-retrieval records. Run the final export cell and save the notebook with
-outputs. In a local terminal at the project root, import the saved results:
-
-```sh
-python scripts/import_ms3_colab.py notebooks/MS3_Retrieval_Colab.ipynb
-```
-
-Results land in `results/ms3/`. You can export after dev as a checkpoint.
-Use `--output` to keep a separate run. The Colab runtime stays connected so
-you can verify the transfer before disconnecting.
-
-## Shared settings and top-k follow-up
-
-Use [ms3-config.json](ms3-config.json) as the shared configuration. In
-`notebooks/MS3_TopK_Colab.ipynb`, BM25 holds k1 and b fixed and compares
-top-1, top-2, and top-3 on dev within the same 256-token budget. Share
-`dev-selection.json` with Sheila before running the test comparison.
-BM25, dense, random, and recent should all use its selected passage count.
-Use the same prompt assembly and log the actual context length. Random
-selects distinct passages reproducibly with seed 5300, and recent selects
-the last k eligible passages. Put either selection in original paper order.
-
-This test run is a follow-up to the already reported top-1 MS3 results.
-To keep both runs locally, save the executed notebook and import with:
+| Notebook | Local output folder |
+|---|---|
+| [Top-k](notebooks/MS3_TopK_Colab.ipynb) | `results/ms3-topk` |
+| [Cross encoder](notebooks/MS3_Cross_Encoder_Colab.ipynb) | `results/ms3-cross-encoder` |
+| [Draft guided](notebooks/MS3_Draft_Guided_Colab.ipynb) | `results/ms3-draft` |
+| [7B generator](notebooks/MS3_Generator_7B_Colab.ipynb) | `results/ms3-generator-7b` |
 
 ```sh
 python scripts/import_ms3_colab.py notebooks/MS3_TopK_Colab.ipynb --output results/ms3-topk
 ```
+
+Choose a new output folder for a rerun if its files differ from the
+checked-in results. Use the linked summaries as the source of measured
+numbers, and add Sheila's results with their original artifacts when
+ready.

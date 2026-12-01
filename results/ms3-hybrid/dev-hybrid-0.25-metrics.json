@@ -1,0 +1,88 @@
+{
+  "primary_metric": "rougeL_f1",
+  "n": 150,
+  "rougeL_precision": 0.20728208542609955,
+  "rougeL_recall": 0.2080222865608066,
+  "rougeL_f1": 0.20690194832828956,
+  "exact_length": 0.9933333333333333,
+  "prediction_words": 30.38,
+  "empty": 0.0,
+  "by_domain": {
+    "cv": {
+      "n": 50,
+      "rougeL_precision": 0.18861948685422303,
+      "rougeL_recall": 0.1867649925923775,
+      "rougeL_f1": 0.187579901652202,
+      "exact_length": 0.98,
+      "prediction_words": 30.54,
+      "empty": 0.0
+    },
+    "ml": {
+      "n": 50,
+      "rougeL_precision": 0.22630160613218847,
+      "rougeL_recall": 0.23191093438438964,
+      "rougeL_f1": 0.2272948599835617,
+      "exact_length": 1.0,
+      "prediction_words": 29.0,
+      "empty": 0.0
+    },
+    "nlp": {
+      "n": 50,
+      "rougeL_precision": 0.20692516329188712,
+      "rougeL_recall": 0.2053909327056526,
+      "rougeL_f1": 0.205831083349105,
+      "exact_length": 1.0,
+      "prediction_words": 31.6,
+      "empty": 0.0
+    }
+  },
+  "by_target_words": {
+    "10": {
+      "n": 63,
+      "rougeL_precision": 0.20140475394928323,
+      "rougeL_recall": 0.20374378707712043,
+      "rougeL_f1": 0.20103311240659702,
+      "exact_length": 1.0,
+      "prediction_words": 10.0,
+      "empty": 0.0
+    },
+    "30": {
+      "n": 43,
+      "rougeL_precision": 0.21981725321168177,
+      "rougeL_recall": 0.21847511365261868,
+      "rougeL_f1": 0.2189380605108684,
+      "exact_length": 1.0,
+      "prediction_words": 30.0,
+      "empty": 0.0
+    },
+    "60": {
+      "n": 44,
+      "rougeL_precision": 0.20344707788654032,
+      "rougeL_recall": 0.20393305707272272,
+      "rougeL_f1": 0.20354249012864728,
+      "exact_length": 0.9772727272727273,
+      "prediction_words": 59.93181818181818,
+      "empty": 0.0
+    }
+  },
+  "calibration": {
+    "status": "not evaluated: no human acceptability labels supplied"
+  },
+  "confidence_intervals_95": {
+    "rougeL_f1": [
+      0.18446750394918018,
+      0.23091079581458648
+    ]
+  },
+  "configuration": {
+    "rouge_stemmer": true,
+    "bertscore": null,
+    "bootstrap_papers": 1000,
+    "seed": 5300,
+    "gold_sha256": "ec73d2b5c1b9fe93945dc65563fab4e6192e96966ef71249addd4b9028bd1021",
+    "predictions_sha256": "8262288f79a4c0d8c67bcf2a678a4cb82992d67a2229742d9ef66c61fc2b7207",
+    "versions": {
+      "rouge-score": "0.1.2"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "recency_weight": 0.25,
+  "top_k": 1,
+  "context_tokens": 256,
+  "dev_rougeL_f1": {
+    "dev-bm25": 0.21677027716673053,
+    "dev-recent": 0.2003469766573578,
+    "dev-hybrid-0.25": 0.20690194832828956,
+    "dev-hybrid-0.50": 0.19648689138963082,
+    "dev-hybrid-0.75": 0.19400263720486163
+  },
+  "dev_sha256": "ec73d2b5c1b9fe93945dc65563fab4e6192e96966ef71249addd4b9028bd1021",
+  "config_sha256": "ac909e515c3cc6ac5774f33b707e96c821509137dab081490c2a57425bfd7e5f",
+  "retriever_sha256": "87a3ad2c36d20b5b1b8efa578ba6e085421281ac9ed414014bc0508294f33307",
+  "selection_metric": "rougeL_f1"
+}

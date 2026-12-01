@@ -1,0 +1,14 @@
+{
+  "window_size": 3,
+  "context_tokens": 256,
+  "beats_paragraph": false,
+  "dev_rougeL_f1": {
+    "dev-bm25-paragraph": 0.21677027716673053,
+    "dev-bm25-window-1": 0.19516676705895525,
+    "dev-bm25-window-2": 0.19864175750923485,
+    "dev-bm25-window-3": 0.20284147289831317
+  },
+  "dev_sha256": "ec73d2b5c1b9fe93945dc65563fab4e6192e96966ef71249addd4b9028bd1021",
+  "retriever_sha256": "a889d6f0d74987894334f8c4ba61e0b026d088b8e3f6911266124fe756f8d2fe",
+  "selection_metric": "rougeL_f1"
+}

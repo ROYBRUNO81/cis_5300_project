@@ -1,0 +1,1502 @@
+[
+  {
+    "example_id": "2306.16710:0",
+    "retrieved": [
+      {
+        "paragraph_index": 1,
+        "score": 12.126689217008362
+      }
+    ],
+    "context_tokens": 117
+  },
+  {
+    "example_id": "2306.16710:1",
+    "retrieved": [
+      {
+        "paragraph_index": 7,
+        "score": 14.409331649608353
+      }
+    ],
+    "context_tokens": 129
+  },
+  {
+    "example_id": "2306.16710:2",
+    "retrieved": [
+      {
+        "paragraph_index": 7,
+        "score": 8.351932207255564
+      }
+    ],
+    "context_tokens": 129
+  },
+  {
+    "example_id": "2306.16710:3",
+    "retrieved": [
+      {
+        "paragraph_index": 16,
+        "score": 22.40584657296576
+      }
+    ],
+    "context_tokens": 138
+  },
+  {
+    "example_id": "2306.16710:4",
+    "retrieved": [
+      {
+        "paragraph_index": 22,
+        "score": 16.657840076858175
+      }
+    ],
+    "context_tokens": 254
+  },
+  {
+    "example_id": "2505.02862:0",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 13.936994171723171
+      }
+    ],
+    "context_tokens": 190
+  },
+  {
+    "example_id": "2505.02862:1",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 35.53195323542279
+      }
+    ],
+    "context_tokens": 190
+  },
+  {
+    "example_id": "2505.02862:2",
+    "retrieved": [
+      {
+        "paragraph_index": 13,
+        "score": 23.69105242808833
+      }
+    ],
+    "context_tokens": 182
+  },
+  {
+    "example_id": "2505.02862:3",
+    "retrieved": [
+      {
+        "paragraph_index": 13,
+        "score": 12.620458070764315
+      }
+    ],
+    "context_tokens": 182
+  },
+  {
+    "example_id": "2505.02862:4",
+    "retrieved": [
+      {
+        "paragraph_index": 56,
+        "score": 30.653490546417377
+      }
+    ],
+    "context_tokens": 56
+  },
+  {
+    "example_id": "2505.01761:0",
+    "retrieved": [
+      {
+        "paragraph_index": 2,
+        "score": 9.539258044435282
+      }
+    ],
+    "context_tokens": 191
+  },
+  {
+    "example_id": "2505.01761:1",
+    "retrieved": [
+      {
+        "paragraph_index": 3,
+        "score": 11.621720011108224
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2505.01761:2",
+    "retrieved": [
+      {
+        "paragraph_index": 1,
+        "score": 35.670724768903185
+      }
+    ],
+    "context_tokens": 169
+  },
+  {
+    "example_id": "2505.01761:3",
+    "retrieved": [
+      {
+        "paragraph_index": 19,
+        "score": 7.228549667711726
+      }
+    ],
+    "context_tokens": 79
+  },
+  {
+    "example_id": "2505.01761:4",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 14.285531074720808
+      }
+    ],
+    "context_tokens": 185
+  },
+  {
+    "example_id": "2502.11175:0",
+    "retrieved": [
+      {
+        "paragraph_index": 4,
+        "score": 15.825634820593741
+      }
+    ],
+    "context_tokens": 122
+  },
+  {
+    "example_id": "2502.11175:1",
+    "retrieved": [
+      {
+        "paragraph_index": 8,
+        "score": 10.588646944575187
+      }
+    ],
+    "context_tokens": 72
+  },
+  {
+    "example_id": "2502.11175:2",
+    "retrieved": [
+      {
+        "paragraph_index": 26,
+        "score": 9.703309388174828
+      }
+    ],
+    "context_tokens": 91
+  },
+  {
+    "example_id": "2502.11175:3",
+    "retrieved": [
+      {
+        "paragraph_index": 32,
+        "score": 15.749164060216023
+      }
+    ],
+    "context_tokens": 72
+  },
+  {
+    "example_id": "2502.11175:4",
+    "retrieved": [
+      {
+        "paragraph_index": 34,
+        "score": 32.38207450845485
+      }
+    ],
+    "context_tokens": 93
+  },
+  {
+    "example_id": "2204.09715:0",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 19.909838846813468
+      }
+    ],
+    "context_tokens": 142
+  },
+  {
+    "example_id": "2204.09715:1",
+    "retrieved": [
+      {
+        "paragraph_index": 3,
+        "score": 6.898873648849606
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2204.09715:2",
+    "retrieved": [
+      {
+        "paragraph_index": 13,
+        "score": 13.477112146576406
+      }
+    ],
+    "context_tokens": 114
+  },
+  {
+    "example_id": "2204.09715:3",
+    "retrieved": [
+      {
+        "paragraph_index": 12,
+        "score": 10.637096109391134
+      }
+    ],
+    "context_tokens": 227
+  },
+  {
+    "example_id": "2204.09715:4",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 18.722227538761572
+      }
+    ],
+    "context_tokens": 142
+  },
+  {
+    "example_id": "2212.03657:0",
+    "retrieved": [
+      {
+        "paragraph_index": 2,
+        "score": 7.459263773510464
+      }
+    ],
+    "context_tokens": 92
+  },
+  {
+    "example_id": "2212.03657:1",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 9.55678484139161
+      }
+    ],
+    "context_tokens": 220
+  },
+  {
+    "example_id": "2212.03657:2",
+    "retrieved": [
+      {
+        "paragraph_index": 1,
+        "score": 8.635761466761423
+      }
+    ],
+    "context_tokens": 67
+  },
+  {
+    "example_id": "2212.03657:3",
+    "retrieved": [
+      {
+        "paragraph_index": 4,
+        "score": 10.185141551373508
+      }
+    ],
+    "context_tokens": 162
+  },
+  {
+    "example_id": "2212.03657:4",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 14.953387284595362
+      }
+    ],
+    "context_tokens": 220
+  },
+  {
+    "example_id": "2412.14461:0",
+    "retrieved": [
+      {
+        "paragraph_index": 1,
+        "score": 25.829606300990722
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2412.14461:1",
+    "retrieved": [
+      {
+        "paragraph_index": 6,
+        "score": 28.81429066282817
+      }
+    ],
+    "context_tokens": 90
+  },
+  {
+    "example_id": "2412.14461:2",
+    "retrieved": [
+      {
+        "paragraph_index": 12,
+        "score": 19.830330846926348
+      }
+    ],
+    "context_tokens": 131
+  },
+  {
+    "example_id": "2412.14461:3",
+    "retrieved": [
+      {
+        "paragraph_index": 139,
+        "score": 18.25184758709527
+      }
+    ],
+    "context_tokens": 92
+  },
+  {
+    "example_id": "2412.14461:4",
+    "retrieved": [
+      {
+        "paragraph_index": 151,
+        "score": 74.59735869548827
+      }
+    ],
+    "context_tokens": 123
+  },
+  {
+    "example_id": "2412.14964:0",
+    "retrieved": [
+      {
+        "paragraph_index": 2,
+        "score": 22.6319040005745
+      }
+    ],
+    "context_tokens": 235
+  },
+  {
+    "example_id": "2412.14964:1",
+    "retrieved": [
+      {
+        "paragraph_index": 5,
+        "score": 45.97908201529105
+      }
+    ],
+    "context_tokens": 136
+  },
+  {
+    "example_id": "2412.14964:2",
+    "retrieved": [
+      {
+        "paragraph_index": 6,
+        "score": 22.174554750687175
+      }
+    ],
+    "context_tokens": 153
+  },
+  {
+    "example_id": "2412.14964:3",
+    "retrieved": [
+      {
+        "paragraph_index": 27,
+        "score": 33.89644018758692
+      }
+    ],
+    "context_tokens": 149
+  },
+  {
+    "example_id": "2412.14964:4",
+    "retrieved": [
+      {
+        "paragraph_index": 37,
+        "score": 28.75264870132454
+      }
+    ],
+    "context_tokens": 186
+  },
+  {
+    "example_id": "2310.20470:0",
+    "retrieved": [
+      {
+        "paragraph_index": 11,
+        "score": 18.27637790596241
+      }
+    ],
+    "context_tokens": 165
+  },
+  {
+    "example_id": "2310.20470:1",
+    "retrieved": [
+      {
+        "paragraph_index": 3,
+        "score": 21.122053151477626
+      }
+    ],
+    "context_tokens": 201
+  },
+  {
+    "example_id": "2310.20470:2",
+    "retrieved": [
+      {
+        "paragraph_index": 10,
+        "score": 9.440663412929567
+      }
+    ],
+    "context_tokens": 161
+  },
+  {
+    "example_id": "2310.20470:3",
+    "retrieved": [
+      {
+        "paragraph_index": 40,
+        "score": 25.938800307880253
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2310.20470:4",
+    "retrieved": [
+      {
+        "paragraph_index": 30,
+        "score": 40.46592914620343
+      }
+    ],
+    "context_tokens": 175
+  },
+  {
+    "example_id": "2310.20127:0",
+    "retrieved": [
+      {
+        "paragraph_index": 5,
+        "score": 25.72908589443682
+      }
+    ],
+    "context_tokens": 183
+  },
+  {
+    "example_id": "2310.20127:1",
+    "retrieved": [
+      {
+        "paragraph_index": 20,
+        "score": 15.823369617161447
+      }
+    ],
+    "context_tokens": 216
+  },
+  {
+    "example_id": "2310.20127:2",
+    "retrieved": [
+      {
+        "paragraph_index": 26,
+        "score": 14.888395021231997
+      }
+    ],
+    "context_tokens": 233
+  },
+  {
+    "example_id": "2310.20127:3",
+    "retrieved": [
+      {
+        "paragraph_index": 6,
+        "score": 21.427811637161312
+      }
+    ],
+    "context_tokens": 63
+  },
+  {
+    "example_id": "2310.20127:4",
+    "retrieved": [
+      {
+        "paragraph_index": 12,
+        "score": 17.913256278794645
+      }
+    ],
+    "context_tokens": 205
+  },
+  {
+    "example_id": "2202.03704:0",
+    "retrieved": [
+      {
+        "paragraph_index": 8,
+        "score": 10.117034487670145
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2202.03704:1",
+    "retrieved": [
+      {
+        "paragraph_index": 25,
+        "score": 32.10595036283679
+      }
+    ],
+    "context_tokens": 96
+  },
+  {
+    "example_id": "2202.03704:2",
+    "retrieved": [
+      {
+        "paragraph_index": 17,
+        "score": 30.02465638239219
+      }
+    ],
+    "context_tokens": 233
+  },
+  {
+    "example_id": "2202.03704:3",
+    "retrieved": [
+      {
+        "paragraph_index": 15,
+        "score": 26.463366781547865
+      }
+    ],
+    "context_tokens": 131
+  },
+  {
+    "example_id": "2202.03704:4",
+    "retrieved": [
+      {
+        "paragraph_index": 25,
+        "score": 21.794616162680835
+      }
+    ],
+    "context_tokens": 96
+  },
+  {
+    "example_id": "2503.11842:0",
+    "retrieved": [
+      {
+        "paragraph_index": 4,
+        "score": 9.395516565077386
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2503.11842:1",
+    "retrieved": [
+      {
+        "paragraph_index": 22,
+        "score": 17.552645613552816
+      }
+    ],
+    "context_tokens": 161
+  },
+  {
+    "example_id": "2503.11842:2",
+    "retrieved": [
+      {
+        "paragraph_index": 29,
+        "score": 21.703221136256595
+      }
+    ],
+    "context_tokens": 86
+  },
+  {
+    "example_id": "2503.11842:3",
+    "retrieved": [
+      {
+        "paragraph_index": 59,
+        "score": 15.763572327413268
+      }
+    ],
+    "context_tokens": 224
+  },
+  {
+    "example_id": "2503.11842:4",
+    "retrieved": [
+      {
+        "paragraph_index": 15,
+        "score": 15.966994350478679
+      }
+    ],
+    "context_tokens": 76
+  },
+  {
+    "example_id": "2407.00571:0",
+    "retrieved": [
+      {
+        "paragraph_index": 13,
+        "score": 22.799033059262563
+      }
+    ],
+    "context_tokens": 185
+  },
+  {
+    "example_id": "2407.00571:1",
+    "retrieved": [
+      {
+        "paragraph_index": 20,
+        "score": 21.77808963608554
+      }
+    ],
+    "context_tokens": 89
+  },
+  {
+    "example_id": "2407.00571:2",
+    "retrieved": [
+      {
+        "paragraph_index": 15,
+        "score": 16.719550114302987
+      }
+    ],
+    "context_tokens": 113
+  },
+  {
+    "example_id": "2407.00571:3",
+    "retrieved": [
+      {
+        "paragraph_index": 79,
+        "score": 33.086045479902545
+      }
+    ],
+    "context_tokens": 119
+  },
+  {
+    "example_id": "2407.00571:4",
+    "retrieved": [
+      {
+        "paragraph_index": 92,
+        "score": 33.11071821030837
+      }
+    ],
+    "context_tokens": 127
+  },
+  {
+    "example_id": "2304.03589:0",
+    "retrieved": [
+      {
+        "paragraph_index": 22,
+        "score": 7.909580077980323
+      }
+    ],
+    "context_tokens": 96
+  },
+  {
+    "example_id": "2304.03589:1",
+    "retrieved": [
+      {
+        "paragraph_index": 12,
+        "score": 13.903279472916376
+      }
+    ],
+    "context_tokens": 246
+  },
+  {
+    "example_id": "2304.03589:2",
+    "retrieved": [
+      {
+        "paragraph_index": 15,
+        "score": 47.51301740825937
+      }
+    ],
+    "context_tokens": 196
+  },
+  {
+    "example_id": "2304.03589:3",
+    "retrieved": [
+      {
+        "paragraph_index": 61,
+        "score": 16.259282259377258
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2304.03589:4",
+    "retrieved": [
+      {
+        "paragraph_index": 74,
+        "score": 54.80885770168956
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2305.08018:0",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 13.227986246053867
+      }
+    ],
+    "context_tokens": 173
+  },
+  {
+    "example_id": "2305.08018:1",
+    "retrieved": [
+      {
+        "paragraph_index": 18,
+        "score": 33.983804583864746
+      }
+    ],
+    "context_tokens": 168
+  },
+  {
+    "example_id": "2305.08018:2",
+    "retrieved": [
+      {
+        "paragraph_index": 11,
+        "score": 16.35324546427747
+      }
+    ],
+    "context_tokens": 107
+  },
+  {
+    "example_id": "2305.08018:3",
+    "retrieved": [
+      {
+        "paragraph_index": 38,
+        "score": 46.35451780099955
+      }
+    ],
+    "context_tokens": 194
+  },
+  {
+    "example_id": "2305.08018:4",
+    "retrieved": [
+      {
+        "paragraph_index": 2,
+        "score": 13.36011898981113
+      }
+    ],
+    "context_tokens": 61
+  },
+  {
+    "example_id": "2305.07892:0",
+    "retrieved": [
+      {
+        "paragraph_index": 11,
+        "score": 12.342293958034446
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2305.07892:1",
+    "retrieved": [
+      {
+        "paragraph_index": 14,
+        "score": 20.42169025130164
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2305.07892:2",
+    "retrieved": [
+      {
+        "paragraph_index": 36,
+        "score": 11.282229835635205
+      }
+    ],
+    "context_tokens": 54
+  },
+  {
+    "example_id": "2305.07892:3",
+    "retrieved": [
+      {
+        "paragraph_index": 50,
+        "score": 28.857340231531378
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2305.07892:4",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 42.075931964498714
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2506.15969:0",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 3.0782624076507137
+      }
+    ],
+    "context_tokens": 199
+  },
+  {
+    "example_id": "2506.15969:1",
+    "retrieved": [
+      {
+        "paragraph_index": 19,
+        "score": 13.398293675253797
+      }
+    ],
+    "context_tokens": 59
+  },
+  {
+    "example_id": "2506.15969:2",
+    "retrieved": [
+      {
+        "paragraph_index": 5,
+        "score": 16.92285322513589
+      }
+    ],
+    "context_tokens": 217
+  },
+  {
+    "example_id": "2506.15969:3",
+    "retrieved": [
+      {
+        "paragraph_index": 3,
+        "score": 31.068171185835723
+      }
+    ],
+    "context_tokens": 96
+  },
+  {
+    "example_id": "2506.15969:4",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 16.069469317844362
+      }
+    ],
+    "context_tokens": 199
+  },
+  {
+    "example_id": "2506.16404:0",
+    "retrieved": [
+      {
+        "paragraph_index": 10,
+        "score": 9.823423071599247
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2506.16404:1",
+    "retrieved": [
+      {
+        "paragraph_index": 2,
+        "score": 33.858717669967966
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2506.16404:2",
+    "retrieved": [
+      {
+        "paragraph_index": 5,
+        "score": 8.453038744051504
+      }
+    ],
+    "context_tokens": 187
+  },
+  {
+    "example_id": "2506.16404:3",
+    "retrieved": [
+      {
+        "paragraph_index": 19,
+        "score": 19.465525129222517
+      }
+    ],
+    "context_tokens": 166
+  },
+  {
+    "example_id": "2506.16404:4",
+    "retrieved": [
+      {
+        "paragraph_index": 42,
+        "score": 26.058536934861152
+      }
+    ],
+    "context_tokens": 199
+  },
+  {
+    "example_id": "2303.02421:0",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 30.484990156382924
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2303.02421:1",
+    "retrieved": [
+      {
+        "paragraph_index": 3,
+        "score": 16.736180523525643
+      }
+    ],
+    "context_tokens": 130
+  },
+  {
+    "example_id": "2303.02421:2",
+    "retrieved": [
+      {
+        "paragraph_index": 3,
+        "score": 15.38219202355984
+      }
+    ],
+    "context_tokens": 130
+  },
+  {
+    "example_id": "2303.02421:3",
+    "retrieved": [
+      {
+        "paragraph_index": 23,
+        "score": 27.707143617744745
+      }
+    ],
+    "context_tokens": 100
+  },
+  {
+    "example_id": "2303.02421:4",
+    "retrieved": [
+      {
+        "paragraph_index": 27,
+        "score": 20.142506352972845
+      }
+    ],
+    "context_tokens": 84
+  },
+  {
+    "example_id": "2208.11945:0",
+    "retrieved": [
+      {
+        "paragraph_index": 3,
+        "score": 13.414589536333223
+      }
+    ],
+    "context_tokens": 203
+  },
+  {
+    "example_id": "2208.11945:1",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 19.111948918672404
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2208.11945:2",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 25.428443134170585
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2208.11945:3",
+    "retrieved": [
+      {
+        "paragraph_index": 11,
+        "score": 17.933910152812565
+      }
+    ],
+    "context_tokens": 93
+  },
+  {
+    "example_id": "2208.11945:4",
+    "retrieved": [
+      {
+        "paragraph_index": 39,
+        "score": 73.02921377450912
+      }
+    ],
+    "context_tokens": 191
+  },
+  {
+    "example_id": "2505.05495:0",
+    "retrieved": [
+      {
+        "paragraph_index": 17,
+        "score": 10.91970957840089
+      }
+    ],
+    "context_tokens": 103
+  },
+  {
+    "example_id": "2505.05495:1",
+    "retrieved": [
+      {
+        "paragraph_index": 5,
+        "score": 14.870001844316374
+      }
+    ],
+    "context_tokens": 82
+  },
+  {
+    "example_id": "2505.05495:2",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 13.305896926336441
+      }
+    ],
+    "context_tokens": 216
+  },
+  {
+    "example_id": "2505.05495:3",
+    "retrieved": [
+      {
+        "paragraph_index": 10,
+        "score": 10.634106443020777
+      }
+    ],
+    "context_tokens": 66
+  },
+  {
+    "example_id": "2505.05495:4",
+    "retrieved": [
+      {
+        "paragraph_index": 9,
+        "score": 27.366939296195504
+      }
+    ],
+    "context_tokens": 182
+  },
+  {
+    "example_id": "2309.10711:0",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 7.814074267353542
+      }
+    ],
+    "context_tokens": 243
+  },
+  {
+    "example_id": "2309.10711:1",
+    "retrieved": [
+      {
+        "paragraph_index": 8,
+        "score": 14.302568797419212
+      }
+    ],
+    "context_tokens": 221
+  },
+  {
+    "example_id": "2309.10711:2",
+    "retrieved": [
+      {
+        "paragraph_index": 5,
+        "score": 12.535787028036149
+      }
+    ],
+    "context_tokens": 203
+  },
+  {
+    "example_id": "2309.10711:3",
+    "retrieved": [
+      {
+        "paragraph_index": 5,
+        "score": 13.483737551956034
+      }
+    ],
+    "context_tokens": 203
+  },
+  {
+    "example_id": "2309.10711:4",
+    "retrieved": [
+      {
+        "paragraph_index": 45,
+        "score": 19.098506942191975
+      }
+    ],
+    "context_tokens": 166
+  },
+  {
+    "example_id": "2508.20604:0",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 28.500632155573914
+      }
+    ],
+    "context_tokens": 234
+  },
+  {
+    "example_id": "2508.20604:1",
+    "retrieved": [
+      {
+        "paragraph_index": 45,
+        "score": 23.264191782091444
+      }
+    ],
+    "context_tokens": 63
+  },
+  {
+    "example_id": "2508.20604:2",
+    "retrieved": [
+      {
+        "paragraph_index": 52,
+        "score": 39.634907430965086
+      }
+    ],
+    "context_tokens": 135
+  },
+  {
+    "example_id": "2508.20604:3",
+    "retrieved": [
+      {
+        "paragraph_index": 49,
+        "score": 15.203117177476017
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2508.20604:4",
+    "retrieved": [
+      {
+        "paragraph_index": 52,
+        "score": 16.80237122671794
+      }
+    ],
+    "context_tokens": 135
+  },
+  {
+    "example_id": "2501.10736:0",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 21.156652152158617
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2501.10736:1",
+    "retrieved": [
+      {
+        "paragraph_index": 25,
+        "score": 19.30364887928453
+      }
+    ],
+    "context_tokens": 155
+  },
+  {
+    "example_id": "2501.10736:2",
+    "retrieved": [
+      {
+        "paragraph_index": 13,
+        "score": 38.11363729674749
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2501.10736:3",
+    "retrieved": [
+      {
+        "paragraph_index": 8,
+        "score": 40.78161978236287
+      }
+    ],
+    "context_tokens": 162
+  },
+  {
+    "example_id": "2501.10736:4",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 13.64437502723604
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2202.00908:0",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 5.864104423396253
+      }
+    ],
+    "context_tokens": 165
+  },
+  {
+    "example_id": "2202.00908:1",
+    "retrieved": [
+      {
+        "paragraph_index": 7,
+        "score": 6.490039181262101
+      }
+    ],
+    "context_tokens": 69
+  },
+  {
+    "example_id": "2202.00908:2",
+    "retrieved": [
+      {
+        "paragraph_index": 13,
+        "score": 7.30546903482811
+      }
+    ],
+    "context_tokens": 117
+  },
+  {
+    "example_id": "2202.00908:3",
+    "retrieved": [
+      {
+        "paragraph_index": 16,
+        "score": 14.126617857472324
+      }
+    ],
+    "context_tokens": 119
+  },
+  {
+    "example_id": "2202.00908:4",
+    "retrieved": [
+      {
+        "paragraph_index": 14,
+        "score": 6.484174653433545
+      }
+    ],
+    "context_tokens": 45
+  },
+  {
+    "example_id": "2511.18242:0",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 8.247919941344422
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2511.18242:1",
+    "retrieved": [
+      {
+        "paragraph_index": 0,
+        "score": 6.4861106002476605
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2511.18242:2",
+    "retrieved": [
+      {
+        "paragraph_index": 11,
+        "score": 14.350930152038806
+      }
+    ],
+    "context_tokens": 79
+  },
+  {
+    "example_id": "2511.18242:3",
+    "retrieved": [
+      {
+        "paragraph_index": 19,
+        "score": 18.348188215686633
+      }
+    ],
+    "context_tokens": 216
+  },
+  {
+    "example_id": "2511.18242:4",
+    "retrieved": [
+      {
+        "paragraph_index": 27,
+        "score": 18.25203271931499
+      }
+    ],
+    "context_tokens": 184
+  },
+  {
+    "example_id": "2409.19330:0",
+    "retrieved": [
+      {
+        "paragraph_index": 1,
+        "score": 24.37175124129456
+      }
+    ],
+    "context_tokens": 239
+  },
+  {
+    "example_id": "2409.19330:1",
+    "retrieved": [
+      {
+        "paragraph_index": 14,
+        "score": 25.201704604787924
+      }
+    ],
+    "context_tokens": 95
+  },
+  {
+    "example_id": "2409.19330:2",
+    "retrieved": [
+      {
+        "paragraph_index": 24,
+        "score": 19.498817436564483
+      }
+    ],
+    "context_tokens": 194
+  },
+  {
+    "example_id": "2409.19330:3",
+    "retrieved": [
+      {
+        "paragraph_index": 1,
+        "score": 15.502282616605092
+      }
+    ],
+    "context_tokens": 239
+  },
+  {
+    "example_id": "2409.19330:4",
+    "retrieved": [
+      {
+        "paragraph_index": 49,
+        "score": 80.88850956136685
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2510.25772:0",
+    "retrieved": [
+      {
+        "paragraph_index": 2,
+        "score": 13.810525004511991
+      }
+    ],
+    "context_tokens": 192
+  },
+  {
+    "example_id": "2510.25772:1",
+    "retrieved": [
+      {
+        "paragraph_index": 4,
+        "score": 37.303862561371986
+      }
+    ],
+    "context_tokens": 209
+  },
+  {
+    "example_id": "2510.25772:2",
+    "retrieved": [
+      {
+        "paragraph_index": 5,
+        "score": 16.25014924973324
+      }
+    ],
+    "context_tokens": 220
+  },
+  {
+    "example_id": "2510.25772:3",
+    "retrieved": [
+      {
+        "paragraph_index": 15,
+        "score": 59.65523240110753
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2510.25772:4",
+    "retrieved": [
+      {
+        "paragraph_index": 4,
+        "score": 21.680345183863555
+      }
+    ],
+    "context_tokens": 209
+  },
+  {
+    "example_id": "2507.05184:0",
+    "retrieved": [
+      {
+        "paragraph_index": 4,
+        "score": 14.723657527082922
+      }
+    ],
+    "context_tokens": 96
+  },
+  {
+    "example_id": "2507.05184:1",
+    "retrieved": [
+      {
+        "paragraph_index": 6,
+        "score": 24.82328632553405
+      }
+    ],
+    "context_tokens": 256
+  },
+  {
+    "example_id": "2507.05184:2",
+    "retrieved": [
+      {
+        "paragraph_index": 8,
+        "score": 27.545443254575083
+      }
+    ],
+    "context_tokens": 191
+  },
+  {
+    "example_id": "2507.05184:3",
+    "retrieved": [
+      {
+        "paragraph_index": 39,
+        "score": 22.947643297428442
+      }
+    ],
+    "context_tokens": 77
+  },
+  {
+    "example_id": "2507.05184:4",
+    "retrieved": [
+      {
+        "paragraph_index": 44,
+        "score": 15.94628673935075
+      }
+    ],
+    "context_tokens": 36
+  },
+  {
+    "example_id": "2507.04635:0",
+    "retrieved": [
+      {
+        "paragraph_index": 1,
+        "score": 5.7762486729753055
+      }
+    ],
+    "context_tokens": 249
+  },
+  {
+    "example_id": "2507.04635:1",
+    "retrieved": [
+      {
+        "paragraph_index": 8,
+        "score": 17.85795431874363
+      }
+    ],
+    "context_tokens": 208
+  },
+  {
+    "example_id": "2507.04635:2",
+    "retrieved": [
+      {
+        "paragraph_index": 1,
+        "score": 12.71957347037067
+      }
+    ],
+    "context_tokens": 249
+  },
+  {
+    "example_id": "2507.04635:3",
+    "retrieved": [
+      {
+        "paragraph_index": 53,
+        "score": 21.90803908138301
+      }
+    ],
+    "context_tokens": 63
+  },
+  {
+    "example_id": "2507.04635:4",
+    "retrieved": [
+      {
+        "paragraph_index": 10,
+        "score": 29.025392743705773
+      }
+    ],
+    "context_tokens": 256
+  }
+]
