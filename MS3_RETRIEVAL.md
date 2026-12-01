@@ -119,6 +119,31 @@ that every slide has speaker notes before submitting.
    [Draft query](results/ms3-draft/dev-summary.json) ·
    [7B follow-up](results/ms3-generator-7b/dev-summary.json)
 
+## Code map
+
+For the main MS3 result, follow the three steps in order: prepare prompts with
+`ms3-retrieve.py`, generate with `strong-baseline.py`, and evaluate with
+`score.py`. The other MS3 scripts reproduce follow-up experiments.
+
+| File | What it does |
+|---|---|
+| [ms3-config.json](ms3-config.json) | Records shared settings for the team runs: model revisions, passage count sweep, context cap, decoding, and scorer. |
+| [ms3-retrieve.py](ms3-retrieve.py) | Ranks earlier paragraphs with BM25, E5 cosine similarity, recency, or a blend of BM25 and recency. It also supports extracting sentence windows from the selected paragraph. It writes generation inputs and a retrieval manifest with settings and hashes. |
+| [strong-baseline.py](strong-baseline.py) | Loads frozen Qwen and generates a continuation for each input. The input can be just the prefix or a prepared prompt with context. It applies the original word stopping and trimming rules, writes predictions and run metadata, and can resume a matching run. |
+| [score.py](score.py) | Matches predictions to the original gold records by example ID and computes ROUGE-L, BERTScore, length statistics, and breakdowns. Use the original split as gold. |
+| [common.py](common.py) | Shared JSON and JSONL readers and writers, file hashing, input-only field selection, and evaluation helpers. |
+| [ms3-utility.py](ms3-utility.py) | Labels the union of BM25 and dense candidates on training papers using frozen Qwen's target-token log probability gain over prefix only. It fits a ridge ranker and can apply it to new papers using inference features alone. |
+| [ms3-pairwise.py](ms3-pairwise.py) | Reuses the saved teacher labels to learn which of two candidates is more useful for the same example. It adds overlap, novelty, and acronym features and writes five-fold, paper-disjoint comparisons against BM25 and the oracle. |
+| [ms3-cross-encoder.py](ms3-cross-encoder.py) | Scores the actual prefix and candidate text together with frozen MiniLM and adds that score to the pairwise ranker. It writes paper-fold results and only permits the calibrated ranker to prepare generation inputs if it beats BM25 on held-out teacher utility. |
+| [ms3-draft.py](ms3-draft.py) | Takes the first ten words of the saved prefix-only prediction and adds them to the BM25 search query. It writes matched plain and draft-guided prompts plus a file containing only examples that need regeneration. |
+| [scripts/import_ms3_colab.py](scripts/import_ms3_colab.py) | Checks the checksum of the results archive in a saved notebook output and imports its JSON, JSONL, and CSV files into a local results folder. It refuses to overwrite different files. |
+
+The inherited [dataset builder](scripts/build_dataset.py),
+[paper downloader](scripts/download_papers.py), and
+[model downloader](scripts/download_models.py) are setup utilities.
+The supplied notebooks bundle their input splits and fetch pinned model
+revisions, so the main Colab runs can start from the checked-in data.
+
 ## How to run
 
 Use a fresh Python environment and the MS2 requirements. Run from the
