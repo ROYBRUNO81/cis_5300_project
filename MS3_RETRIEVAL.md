@@ -11,6 +11,25 @@ Bruno can use the report text and table below to finish the hand-in.
 Sheila will add her control results separately. Leave any unmeasured row
 blank until its run is available.
 
+## Submission checklist
+
+| Requirement | Owner and status |
+|---|---|
+| Implement one extension to the MS2 baseline | **Hansheng: complete.** BM25 and dense retrieval are two passage selectors within the same retrieval extension. Both use the frozen Qwen baseline. |
+| Evaluate the extension and supply the results | **Hansheng: complete.** Both retrieval methods have predictions, retrieval records, and ROUGE-L and BERTScore on the same 150 test IDs. Three groups of alternatives and their outcomes are documented below. |
+| Submit code and usage Markdown | **Hansheng: ready for team submission.** The branch contains the extension scripts, runnable notebooks, shared settings, and this guide. The code map says which files are required for the main run and which reproduce follow-ups. |
+| Add random and most recent controls | **Sheila: team handoff pending.** The table includes our measured recent control. Add Sheila's separately reproduced controls and provenance when available. The random row remains pending. |
+| Submit the report, at most one page | **Bruno: final PDF pending.** Use the three-sentence draft and empirical table below. Add the final control results and check the page count before submission. |
+| Submit a Google Slides link with presenter notes | **Bruno: link and final slides pending.** The six-slide PPTX draft has notes on all six slides and opens with a real example before defining the task. Replace the pending-results slide and verify the Google Slides sharing link and notes after import. |
+
+Audit of the pushed files: the two main retrieval conditions cover exactly
+the same 150 IDs as the original gold split, use only earlier paragraphs,
+and stay within the 256-token context cap. BM25 ROUGE-L was independently
+recomputed from its saved predictions (0.2483089859). Saved per-example
+BERTScore values reproduce the reported aggregates. The notebook schemas,
+Python syntax, and local links were checked. This audit does not rerun
+GPU inference or submit the team's deliverables.
+
 ### Report text (three sentences)
 
 We extend the frozen Qwen2.5-1.5B baseline by selecting an earlier paragraph
