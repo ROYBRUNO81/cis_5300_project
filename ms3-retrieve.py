@@ -1,8 +1,10 @@
 """Prepare retrieval prompts and passage records for the MS2 generator."""
 import argparse
 from collections import Counter
+import hashlib
 from importlib.metadata import version
 import math
+import random
 import re
 
 from common import digest, input_only, read_jsonl, write_json, write_jsonl
@@ -11,6 +13,20 @@ QWEN = 'Qwen/Qwen2.5-1.5B'
 QWEN_REVISION = '8faed761d45a263340a0528343f099c05c9a4323'
 E5 = 'intfloat/e5-small-v2'
 E5_REVISION = 'ffb93f3bd4047442299a41ebb6fa998a38507c52'
+RANDOM_SEED = 5300  # matches random_control_seed in ms3-config.json
+
+
+def random_scores(query, passages, seed=RANDOM_SEED):
+    """Random control: score each candidate with a reproducible random number.
+
+    The top scorer is an arbitrary earlier paragraph of the same paper, so
+    comparing against BM25 shows whether gains come from relevance or from
+    any extra text. Seeding with the config seed plus a hash of the prefix
+    gives each example its own fixed choice on every rerun.
+    """
+    digest_bytes = hashlib.sha256(f'{seed}:{query}'.encode()).digest()
+    rng = random.Random(int.from_bytes(digest_bytes[:8], 'big'))
+    return [rng.random() for _ in passages]
 
 
 def tokens(text):
@@ -137,7 +153,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--inputs', required=True)
     parser.add_argument('--output', required=True)
-    parser.add_argument('--method', choices=['bm25', 'dense', 'recent', 'hybrid'], required=True)
+    parser.add_argument('--method', choices=['bm25', 'dense', 'recent', 'hybrid', 'random'], required=True)
     parser.add_argument('--top-k', type=int, default=1)
     parser.add_argument('--context-tokens', type=int, default=256)
     parser.add_argument('--max-input-tokens', type=int, default=2048)
@@ -162,6 +178,8 @@ def main():
         def rank(query, texts):
             if args.method == 'recent':
                 return list(range(len(texts)))
+            if args.method == 'random':
+                return random_scores(query, texts)
             scores = bm25(query, texts, args.k1, args.b)
             if args.method == 'hybrid':
                 return recency_relevance(scores, args.recency_weight)
