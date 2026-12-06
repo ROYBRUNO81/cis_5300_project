@@ -1,0 +1,73 @@
+[
+  {
+    "example_id": "2505.01761:1",
+    "url": "https://arxiv.org/html/2505.01761v2",
+    "reference": "1",
+    "matched_chars": 100,
+    "status": "table follows prefix"
+  },
+  {
+    "example_id": "2212.03657:3",
+    "url": "https://arxiv.org/html/2212.03657v1",
+    "reference": "1",
+    "matched_chars": 73,
+    "status": "eligible",
+    "context": "Table 1: Case-sensitive detokenized BLEU scores on MuST-C tst-COMMON set. \u201cSpeech\u201d denotes unlabeled speech data. \u201cText\u201d means unlabeled text data. \\dagger use external 40M OpenSubtitles [ 13 ] MT data. * and ** mean the improvements over W2V2-Transformer baseline is statistically significant (p <0.05 and p <0.01, respectively).\nModels | External Data |  |  |  | BLEU |  |  |  |  |  |  |  | \nModels | Speech | Text | ASR | MT | De | Es | Fr | It | Nl | Pt | Ro | Ru | Avg.\nPre-train w/o external MT data |  |  |  |  |  |  |  |  |  |  |  |  | \nPre-train w/ external MT data |  |  |  |  |  |  |  |  |  |  |  |  | ",
+    "rows_selected": 3,
+    "rows_available": 18
+  },
+  {
+    "example_id": "2412.14964:4",
+    "url": "https://arxiv.org/html/2412.14964v2",
+    "reference": "3",
+    "matched_chars": 100,
+    "status": "eligible",
+    "context": "Table 3: The average answer correctness (%) of prompt distillation (PD) and SFT with different-sized Llama-3 (8B & 70B) and Qwen2.5 (3B, 14B & 72B) models generating the answer tokens (expert) and target distributions (teacher). The top row for each subtable is the standard PD configuration. The uncertainty is two standard errors of the mean.\nBase Model: Llama-3-8B-Instruct |  |  |  |  |  |  |  |  |  | \u2014\nMethod | Expert | Teacher | Amazon |  | New Wiki |  | NYT |  | Reddit | \nBase Model: Qwen2.5-14B-Instruct |  |  |  |  |  |  |  |  |  | \u2014\nMethod | Expert | Teacher | Amazon |  | New Wiki |  | NYT |  | Reddit | \nBase Model: Qwen2.5-3B-Instruct |  |  |  |  |  |  |  |  |  | \u2014",
+    "rows_selected": 4,
+    "rows_available": 21
+  },
+  {
+    "example_id": "2305.08018:3",
+    "url": "https://arxiv.org/html/2305.08018v2",
+    "reference": "1",
+    "matched_chars": 96,
+    "status": "eligible",
+    "context": "Table 1 : Classical MPNN benchmarks vs their \\mathrm{DRew} variants (without positional encoding) across four LRGB tasks: (from left to right) graph classification, graph regression, link prediction and node classification. All results are for the given metric on test data.\nModel | Peptides-func | Peptides-struct | PCQM-Contact | PascalVOC-SP\nModel | AP \\uparrow | MAE \\downarrow | MRR \\uparrow | F1 \\uparrow\nGINE | 0.5498 \u00b10.0079 | 0.3547 \u00b10.0045 | 0.3180 \u00b10.0027 | 0.1265 \u00b10.0076\nGatedGCN | 0.5864 \u00b10.0077 | 0.3420 \u00b10.0013 | 0.3218 \u00b10.0011 | 0.2873 \u00b10.0219",
+    "rows_selected": 2,
+    "rows_available": 6
+  },
+  {
+    "example_id": "2501.10736:2",
+    "url": "https://arxiv.org/html/2501.10736v3",
+    "reference": "V",
+    "matched_chars": 100,
+    "status": "eligible",
+    "context": "TABLE V: Comparison results with SOTA methods on ISPRS-Potsdam dataset. The best results are highlighted in bold. IoU, mIoU, mF1, and Kappa are represented as percentages.\nRatio | Model | IoU |  |  |  |  | mIoU / mF1 / Kappa\n\u2014 | \u2014 | Building | Low vegetation | Tree | Car | Impervious surfaces | \u2014\n1% | Mean teacher [ 10 ] | 72.53 | 58.98 | 60.43 | 67.97 | 67.39 | 65.46 / 79.01 / 0.7187\n1% | UniMatch [ 18 ] | 76.52 | 70.99 | 65.44 | 66.62 | 72.64 | 70.44 / 82.59 / 0.7291",
+    "rows_selected": 3,
+    "rows_available": 35
+  },
+  {
+    "example_id": "2511.18242:4",
+    "url": "https://arxiv.org/html/2511.18242v3",
+    "reference": "4",
+    "matched_chars": 100,
+    "status": "table follows prefix"
+  },
+  {
+    "example_id": "2510.25772:3",
+    "url": "https://arxiv.org/html/2510.25772v1",
+    "reference": "1",
+    "matched_chars": 100,
+    "status": "table follows prefix"
+  },
+  {
+    "example_id": "2507.05184:4",
+    "url": "https://arxiv.org/html/2507.05184v1",
+    "reference": "5",
+    "matched_chars": 100,
+    "status": "eligible",
+    "context": "Table 5: Effectiveness of our approach on Graphene material of Masubuchi et al. flake classification benchmark [ 32 ] .\nColor Norm | Source Transform | \\mathcal{L}_{\\text{ent}} | \\tau_{\\text{neightbor}} | Accuracy (%)\n\u2014 | \u2014 | \u2014 | \u2014 | 41.4\n\u2014 | \u2014 | \u2713 | \u2014 | 73.5\n\u2014 | \u2713 | \u2713 | \u2014 | 80.2\n\u2014 | \u2713 | \u2713 | \u2713 | 83.4\n\u2713 | \u2014 | \u2713 | \u2014 | 79.7\n\u2713 | \u2713 | \u2713 | \u2014 | 84.3\n\u2713 | \u2713 | \u2713 | \u2713 | 87.6",
+    "rows_selected": 7,
+    "rows_available": 7
+  }
+]

@@ -1,0 +1,28 @@
+example,claim,first_support_rank,support_ranks,support_status,inspected_paragraphs
+2502.11175:2,High ranks above mid above low,,,no complete support found in earlier extracted text,27
+2502.11175:2,Authors attribute alignment to extensive pretraining on high resource languages,,,no complete support found in earlier extracted text,27
+2212.03657:1,Word mixing replaces a noun with a similar one,,,no complete support found in earlier extracted text,4
+2412.14461:0,Routing reveals performance versus cost tradeoff,,,no complete support found in earlier extracted text,18
+2412.14461:0,Gains diminish beyond threshold,,,no complete support found in earlier extracted text,18
+2310.20470:0,Lah or lor are discourse markers,,,no complete support found in earlier extracted text,12
+2503.11842:0,Pairs have domain R^d x R,,,no complete support found in earlier extracted text,8
+2407.00571:3,Has a variable per edge,,,no complete support found in earlier extracted text,86
+2305.07892:2,Parameters quantify augmentation strength,,,no complete support found in earlier extracted text,37
+2305.07892:2,Expansion capability characterizes augmentation strength,,,no complete support found in earlier extracted text,37
+2506.15969:1,Qwen reaches 8k on MATH500,,,no complete support found in earlier extracted text,20
+2506.15969:1,80 percent of tokens have MRI below 175,,,no complete support found in earlier extracted text,20
+2506.15969:1,Window covering most MRI identifies most recurring tokens,,,no complete support found in earlier extracted text,20
+2506.16404:1,Appended to node and edge features,,,no complete support found in earlier extracted text,18
+2303.02421:3,Clusters become more distinct after adding GAN features,,,no complete support found in earlier extracted text,26
+2208.11945:2,Experiments cover Transformer,,,no complete support found in earlier extracted text,6
+2505.05495:1,Initializes map from few images of unseen environment,,,no complete support found in earlier extracted text,27
+2505.05495:1,Simulates interaction trajectories there,3,"3,7",complete support found,27
+2309.10711:4,Method has socially beneficial uses,,,no complete support found in earlier extracted text,50
+2508.20604:3,Larger w increases noise influence,,,no complete support found in earlier extracted text,61
+2202.00908:3,Considers category mask areas,,,no complete support found in earlier extracted text,17
+2202.00908:3,Chooses largest mask,,,no complete support found in earlier extracted text,17
+2202.00908:3,Pastes the selected region,,,no complete support found in earlier extracted text,17
+2511.18242:2,Action outcome can be verified using later visual observations,4,"4,5,9,11",complete support found,13
+2507.05184:4,Accuracy rises from 73.5 to 79.7 percent,,,no complete support found in earlier extracted text,45
+2507.05184:4,Source transformation maps target distribution into source distribution,4,"4,7,34",complete support found,45
+2507.05184:4,Reports accuracies separately by color normalization condition,,,no complete support found in earlier extracted text,45

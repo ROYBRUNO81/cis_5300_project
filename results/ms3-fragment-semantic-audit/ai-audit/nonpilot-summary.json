@@ -1,0 +1,45 @@
+{
+  "n_examples": 21,
+  "excluded_no_gold_units": 3,
+  "systems": {
+    "bm25": {
+      "recall": 0.25,
+      "contradiction": 0.047619047619047616
+    },
+    "prefix": {
+      "recall": 0.1388888888888889,
+      "contradiction": 0.09523809523809523
+    },
+    "dense": {
+      "recall": 0.24206349206349206,
+      "contradiction": 0.09523809523809523
+    },
+    "fragment": {
+      "recall": 0.21031746031746032,
+      "contradiction": 0.09523809523809523
+    }
+  },
+  "bm25_paired_recall_differences": {
+    "prefix": {
+      "mean": 0.1111111111111111,
+      "paper_bootstrap_95": [
+        0.023809523809523808,
+        0.20634920634920634
+      ]
+    },
+    "dense": {
+      "mean": 0.007936507936507938,
+      "paper_bootstrap_95": [
+        -0.07142857142857142,
+        0.09523809523809523
+      ]
+    },
+    "fragment": {
+      "mean": 0.03968253968253968,
+      "paper_bootstrap_95": [
+        -0.047619047619047616,
+        0.12698412698412698
+      ]
+    }
+  }
+}

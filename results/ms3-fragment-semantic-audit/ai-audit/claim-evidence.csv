@@ -1,0 +1,85 @@
+example,system,claim,evidence,preserved
+2306.16710:4,bm25,Study covers extemporaneous child speech,1,1
+2306.16710:4,fragment,Study covers extemporaneous child speech,1,1
+2505.01761:4,bm25,Evaluation lacks length invariance,1,0
+2505.01761:4,fragment,Evaluation lacks length invariance,0,0
+2502.11175:2,bm25,Document language resources strongly influence preference,0,1
+2502.11175:2,bm25,High ranks above mid above low,0,0
+2502.11175:2,bm25,Authors attribute alignment to extensive pretraining on high resource languages,0,0
+2502.11175:2,fragment,Document language resources strongly influence preference,0,1
+2502.11175:2,fragment,High ranks above mid above low,0,0
+2502.11175:2,fragment,Authors attribute alignment to extensive pretraining on high resource languages,0,0
+2212.03657:1,bm25,Mixes at word sentence and frame levels,1,1
+2212.03657:1,bm25,Word mixing replaces a noun with a similar one,0,0
+2212.03657:1,fragment,Mixes at word sentence and frame levels,0,0
+2212.03657:1,fragment,Word mixing replaces a noun with a similar one,0,0
+2412.14461:0,bm25,Auxiliary models sometimes give no benefit,0,1
+2412.14461:0,bm25,Routing reveals performance versus cost tradeoff,0,0
+2412.14461:0,bm25,Gains diminish beyond threshold,0,0
+2412.14461:0,fragment,Auxiliary models sometimes give no benefit,0,1
+2412.14461:0,fragment,Routing reveals performance versus cost tradeoff,0,0
+2412.14461:0,fragment,Gains diminish beyond threshold,0,0
+2412.14964:2,bm25,Fine tuning targets closed book answer generation,1,0
+2412.14964:2,fragment,Fine tuning targets closed book answer generation,1,0
+2310.20470:0,bm25,Words come from Hokkien,0,1
+2310.20470:0,bm25,Lah or lor are discourse markers,0,0
+2310.20470:0,fragment,Words come from Hokkien,0,1
+2310.20470:0,fragment,Lah or lor are discourse markers,0,0
+2503.11842:0,bm25,Pairs have domain R^d x R,0,0
+2503.11842:0,bm25,Predicts query output from new input following demonstrations,0,1
+2503.11842:0,fragment,Pairs have domain R^d x R,0,0
+2503.11842:0,fragment,Predicts query output from new input following demonstrations,1,1
+2407.00571:3,bm25,Introduces linear program,0,1
+2407.00571:3,bm25,Has a variable per edge,0,0
+2407.00571:3,fragment,Introduces linear program,0,1
+2407.00571:3,fragment,Has a variable per edge,0,0
+2305.07892:2,bm25,Parameters quantify augmentation strength,0,0
+2305.07892:2,bm25,Expansion capability characterizes augmentation strength,0,0
+2305.07892:2,fragment,Parameters quantify augmentation strength,0,0
+2305.07892:2,fragment,Expansion capability characterizes augmentation strength,0,0
+2506.15969:1,bm25,Most MRI values remain relatively small,0,1
+2506.15969:1,bm25,Qwen reaches 8k on MATH500,0,0
+2506.15969:1,bm25,80 percent of tokens have MRI below 175,0,0
+2506.15969:1,bm25,Window covering most MRI identifies most recurring tokens,0,0
+2506.15969:1,fragment,Most MRI values remain relatively small,0,1
+2506.15969:1,fragment,Qwen reaches 8k on MATH500,0,0
+2506.15969:1,fragment,80 percent of tokens have MRI below 175,0,0
+2506.15969:1,fragment,Window covering most MRI identifies most recurring tokens,0,0
+2506.16404:1,bm25,Encodings include incoming connectivity,0,1
+2506.16404:1,bm25,Appended to node and edge features,0,0
+2506.16404:1,fragment,Encodings include incoming connectivity,1,1
+2506.16404:1,fragment,Appended to node and edge features,0,0
+2303.02421:3,bm25,Clusters become more distinct after adding GAN features,0,0
+2303.02421:3,fragment,Clusters become more distinct after adding GAN features,0,0
+2208.11945:2,bm25,Experiments cover CNNs,1,1
+2208.11945:2,bm25,Experiments cover Transformer,0,0
+2208.11945:2,fragment,Experiments cover CNNs,0,0
+2208.11945:2,fragment,Experiments cover Transformer,0,0
+2505.05495:1,bm25,Initializes map from few images of unseen environment,0,0
+2505.05495:1,bm25,Simulates interaction trajectories there,0,0
+2505.05495:1,fragment,Initializes map from few images of unseen environment,0,0
+2505.05495:1,fragment,Simulates interaction trajectories there,1,1
+2309.10711:4,bm25,Method has socially beneficial uses,0,0
+2309.10711:4,fragment,Method has socially beneficial uses,0,0
+2508.20604:3,bm25,Larger w increases noise influence,0,0
+2508.20604:3,fragment,Larger w increases noise influence,0,0
+2202.00908:3,bm25,Considers category mask areas,0,0
+2202.00908:3,bm25,Chooses largest mask,0,0
+2202.00908:3,bm25,Pastes the selected region,0,0
+2202.00908:3,fragment,Considers category mask areas,0,0
+2202.00908:3,fragment,Chooses largest mask,0,0
+2202.00908:3,fragment,Pastes the selected region,0,0
+2511.18242:2,bm25,Action outcome can be verified using later visual observations,0,0
+2511.18242:2,fragment,Action outcome can be verified using later visual observations,1,0
+2507.05184:4,bm25,Accuracy rises from 73.5 to 79.7 percent,0,0
+2507.05184:4,bm25,Source transformation maps target distribution into source distribution,0,0
+2507.05184:4,bm25,Reports accuracies separately by color normalization condition,0,0
+2507.05184:4,fragment,Accuracy rises from 73.5 to 79.7 percent,0,0
+2507.05184:4,fragment,Source transformation maps target distribution into source distribution,0,0
+2507.05184:4,fragment,Reports accuracies separately by color normalization condition,0,0
+2507.04635:1,bm25,Aligns features on a shared latent axis,1,0
+2507.04635:1,bm25,Aims to reduce modality gaps,1,0
+2507.04635:1,bm25,Aims to enable information exchange,1,1
+2507.04635:1,fragment,Aligns features on a shared latent axis,0,0
+2507.04635:1,fragment,Aims to reduce modality gaps,0,0
+2507.04635:1,fragment,Aims to enable information exchange,0,0

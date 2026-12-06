@@ -1,0 +1,1796 @@
+[
+  {
+    "example": "2502.11175:2",
+    "rank": 1,
+    "paragraph_index": 26,
+    "full": "4.2.2 Results Limited Impact of Query Language Resources. The resource level of the query language (Lq) has a limited effect on cross-lingual preference. As shown in Table 1, when Lq is high-resource (e.g., English), strong preference is observed only if Ld also matches a high-resource language. Otherwise, the MLRS scores remain similar regardless of whether Lq is high-, mid-, or low-resource.",
+    "head": "4.2.2 Results Limited Impact of Query Language Resources. The resource level of the query language (Lq) has a limited effect on cross-lingual preference. As shown in Table 1, when Lq is high-resource (e.g., English), strong preference is observed only if Ld also matches a high-resource language. Otherwise, the MLRS scores remain similar regardless of whether Lq is high-, mid-, or low-resource.",
+    "tokens": 91,
+    "spans": [
+      [
+        0,
+        57
+      ],
+      [
+        57,
+        153
+      ],
+      [
+        153,
+        296
+      ],
+      [
+        296,
+        396
+      ]
+    ]
+  },
+  {
+    "example": "2502.11175:2",
+    "rank": 2,
+    "paragraph_index": 25,
+    "full": "language resources affects MLRS. We categorize languages into three groups based on their distribution in the pre-training corpus of recent LLMs: high-resource (e.g., English), mid-resource (e.g., Spanish), and low-resource (e.g., Korean). We use the same query set across all setups while systematically varying Lq and Ld.",
+    "head": "language resources affects MLRS. We categorize languages into three groups based on their distribution in the pre-training corpus of recent LLMs: high-resource (e.g., English), mid-resource (e.g., Spanish), and low-resource (e.g., Korean). We use the same query set across all setups while systematically varying Lq and Ld.",
+    "tokens": 71,
+    "spans": [
+      [
+        0,
+        32
+      ],
+      [
+        32,
+        239
+      ],
+      [
+        239,
+        323
+      ]
+    ]
+  },
+  {
+    "example": "2502.11175:2",
+    "rank": 3,
+    "paragraph_index": 4,
+    "full": "To address these questions, we present a comprehensive evaluation of language preferences throughout the entire mRAG pipeline across multiple languages. To systematically investigate the language preference problem of multilingual retrievers, we propose MultiLingualRankShift (MLRS), a novel metric that quantifies language preference at the retriever level by measuring the shift in document rankings when non-query-language passages are translated into the query language. Our extensive experiments with diverse language combinations demonstrate that the retriever strongly prefers documents that are in high-resource languages and also share the same language as the query, confirming the presence of significant preference (\u00a74).",
+    "head": "To address these questions, we present a comprehensive evaluation of language preferences throughout the entire mRAG pipeline across multiple languages. To systematically investigate the language preference problem of multilingual retrievers, we propose MultiLingualRankShift (MLRS), a novel metric that quantifies language preference at the retriever level by measuring the shift in document rankings when non-query-language passages are translated into the query language. Our extensive experiments with diverse language combinations demonstrate that the retriever strongly prefers documents that are in high-resource languages and also share the same language as the query, confirming the presence of significant preference (\u00a74).",
+    "tokens": 122,
+    "spans": [
+      [
+        0,
+        152
+      ],
+      [
+        152,
+        474
+      ],
+      [
+        474,
+        732
+      ]
+    ]
+  },
+  {
+    "example": "2212.03657:1",
+    "rank": 1,
+    "paragraph_index": 0,
+    "full": "How to solve the data scarcity problem for end-to-end speechto-text translation (ST)? It\u2019s well known that data augmentation is an efficient method to improve performance for many tasks by enlarging the dataset. In this paper, we propose Mix at three levels for Speech Translation (M3ST) method to increase the diversity of the augmented training corpus. Specifically, we conduct two phases of fine-tuning based on a pretrained model using external machine translation (MT) data. In the first stage of fine-tuning, we mix the training corpus at three levels, including word level, sentence level and frame level, and fine-tune the entire model with mixed data. At the second stage of fine-tuning, we take both original speech sequences and original text sequences in parallel into the model to fine-tune the network, and use Jensen-Shannon divergence to regularize their outputs. Experiments on MuST-C speech translation benchmark and analysis show M3ST outperforms current strong baselines and achieves state-of-the-art results on eight directions with an average BLEU of 29.9.",
+    "head": "How to solve the data scarcity problem for end-to-end speechto-text translation (ST)? It\u2019s well known that data augmentation is an efficient method to improve performance for many tasks by enlarging the dataset. In this paper, we propose Mix at three levels for Speech Translation (M3ST) method to increase the diversity of the augmented training corpus. Specifically, we conduct two phases of fine-tuning based on a pretrained model using external machine translation (MT) data. In the first stage of fine-tuning, we mix the training corpus at three levels, including word level, sentence level and frame level, and fine-tune the entire model with mixed data. At the second stage of fine-tuning, we take both original speech sequences and original text sequences in parallel into the model to fine-tune the network, and use Jensen-Shannon divergence to regularize their outputs. Experiments on MuST-C speech translation benchmark and analysis show M3ST outperforms current strong baselines and achieves state-of-the-art results on eight directions with an average BLEU of 29.9.",
+    "tokens": 220,
+    "spans": [
+      [
+        0,
+        85
+      ],
+      [
+        85,
+        211
+      ],
+      [
+        211,
+        354
+      ],
+      [
+        354,
+        479
+      ],
+      [
+        479,
+        660
+      ],
+      [
+        660,
+        879
+      ],
+      [
+        879,
+        1078
+      ]
+    ]
+  },
+  {
+    "example": "2212.03657:1",
+    "rank": 2,
+    "paragraph_index": 2,
+    "full": "One of the major challenges in training an end-to-end ST model is the data scarcity. For example, there are only a few hundreds hours in MuST-C corpus whose size is far smaller than the data of automatic speech recognition (ASR) or machine translation (MT). How to make better use of limited labeled data and other parallel corpora from MT is promising but still a problem. Besides, data augmentation has been proven effective in alleviating this problem.",
+    "head": "One of the major challenges in training an end-to-end ST model is the data scarcity. For example, there are only a few hundreds hours in MuST-C corpus whose size is far smaller than the data of automatic speech recognition (ASR) or machine translation (MT). How to make better use of limited labeled data and other parallel corpora from MT is promising but still a problem. Besides, data augmentation has been proven effective in alleviating this problem.",
+    "tokens": 92,
+    "spans": [
+      [
+        0,
+        84
+      ],
+      [
+        84,
+        257
+      ],
+      [
+        257,
+        373
+      ],
+      [
+        373,
+        455
+      ]
+    ]
+  },
+  {
+    "example": "2212.03657:1",
+    "rank": 3,
+    "paragraph_index": 3,
+    "full": "There are also some work investigating methods of data augmentation for ST, including DropDim[3], SkinAugment[4], STR[5], etc. However, existing work usually makes augmentations from a single level and has not been verified on strong baselines. Our work proposes a augmentation strategy in multiple levels, while demonstrating that there is a superposition of performance when used concurrently. Inspired by MixSpeech[6] for ASR, we introduce Mixup as data augmentation technique for ST and extend the original implementation.",
+    "head": "There are also some work investigating methods of data augmentation for ST, including DropDim[3], SkinAugment[4], STR[5], etc. However, existing work usually makes augmentations from a single level and has not been verified on strong baselines. Our work proposes a augmentation strategy in multiple levels, while demonstrating that there is a superposition of performance when used concurrently. Inspired by MixSpeech[6] for ASR, we introduce Mixup as data augmentation technique for ST and extend the original implementation.",
+    "tokens": 104,
+    "spans": [
+      [
+        0,
+        126
+      ],
+      [
+        126,
+        244
+      ],
+      [
+        244,
+        395
+      ],
+      [
+        395,
+        526
+      ]
+    ]
+  },
+  {
+    "example": "2412.14461:0",
+    "rank": 1,
+    "paragraph_index": 1,
+    "full": "Hence, the ability to reproduce annotation results when the original model becomes unavailable, i.e., robust reproducibility, is a central methodological challenge for LLM-based annotation. Achieving robust repro- ducibility requires first controlling measurement error. We develop an analytical framework that decomposes measurement error into four sources: guideline-induced error from inconsistent annotation criteria, baseline- induced error from unreliable human references, prompt-induced error from suboptimal meta-instruction, and model-induced error from architectural differences across LLMs. We develop the SILICON workflow that instantiates the analytical framework, prescribing targeted interventions at each error source. Empirical val- idation across nine management research tasks confirms that these interventions reduce measurement error, and simulations show that the resulting error reduction yields more accurate downstream statistical esti- mates. With measurement error controlled, we address two further aspects of robust reproducibility. First, we propose a regression-based methodology to establish backup open-weight models, which are permanently accessible. Every tested task has at least one open-weight model with no statistically detectable performance difference. Second, we quantify the upper bound of annotation quality attainable from the current set of available models by proposing a routing procedure that selectively sends low-confidence items to auxiliary models, revealing when model aggregation improves performance and when that may adversely affect label- ing quality. An open-source toolkit will be released upon publication.",
+    "head": "Hence, the ability to reproduce annotation results when the original model becomes unavailable, i.e., robust reproducibility, is a central methodological challenge for LLM-based annotation. Achieving robust repro- ducibility requires first controlling measurement error. We develop an analytical framework that decomposes measurement error into four sources: guideline-induced error from inconsistent annotation criteria, baseline- induced error from unreliable human references, prompt-induced error from suboptimal meta-instruction, and model-induced error from architectural differences across LLMs. We develop the SILICON workflow that instantiates the analytical framework, prescribing targeted interventions at each error source. Empirical val- idation across nine management research tasks confirms that these interventions reduce measurement error, and simulations show that the resulting error reduction yields more accurate downstream statistical esti- mates. With measurement error controlled, we address two further aspects of robust reproducibility. First, we propose a regression-based methodology to establish backup open-weight models, which are permanently accessible. Every tested task has at least one open-weight model with no statistically detectable performance difference. Second, we quantify the upper bound of annotation quality attainable from the current set of available models by proposing a routing procedure that selectively sends low-confidence items to auxiliary models, revealing when model aggregation improves performance",
+    "tokens": 277,
+    "spans": [
+      [
+        0,
+        189
+      ],
+      [
+        189,
+        270
+      ],
+      [
+        270,
+        602
+      ],
+      [
+        602,
+        735
+      ],
+      [
+        735,
+        969
+      ],
+      [
+        969,
+        1062
+      ],
+      [
+        1062,
+        1185
+      ],
+      [
+        1185,
+        1295
+      ],
+      [
+        1295,
+        1612
+      ],
+      [
+        1612,
+        1670
+      ]
+    ]
+  },
+  {
+    "example": "2412.14461:0",
+    "rank": 2,
+    "paragraph_index": 15,
+    "full": "Once measurement error sources are controlled, we address two further aspects of robust repro- ducibility. First, we propose a regression-based methodology to establish backup open-weight mod- els, which are permanently accessible in case of model retirement. When the focal model is closed- weight, we compare it against available open-weight models for the same task. If the performance gap is not statistically distinguishable, then the task is reproducible using open infrastructure; a large gap indicates dependence on a model that may be deprecated or inaccessible over time.",
+    "head": "Once measurement error sources are controlled, we address two further aspects of robust repro- ducibility. First, we propose a regression-based methodology to establish backup open-weight mod- els, which are permanently accessible in case of model retirement. When the focal model is closed- weight, we compare it against available open-weight models for the same task. If the performance gap is not statistically distinguishable, then the task is reproducible using open infrastructure; a large gap indicates dependence on a model that may be deprecated or inaccessible over time.",
+    "tokens": 106,
+    "spans": [
+      [
+        0,
+        106
+      ],
+      [
+        106,
+        259
+      ],
+      [
+        259,
+        369
+      ],
+      [
+        369,
+        581
+      ]
+    ]
+  },
+  {
+    "example": "2412.14461:0",
+    "rank": 3,
+    "paragraph_index": 17,
+    "full": "2025) and propose a routing procedure that selectively sends low-confidence items to auxiliary models. Sweeping the routing threshold from focal-model-only to full integration reveals whether aggregation is helpful for a given task and, if so, which threshold yields the greatest improvement.",
+    "head": "2025) and propose a routing procedure that selectively sends low-confidence items to auxiliary models. Sweeping the routing threshold from focal-model-only to full integration reveals whether aggregation is helpful for a given task and, if so, which threshold yields the greatest improvement.",
+    "tokens": 53,
+    "spans": [
+      [
+        0,
+        102
+      ],
+      [
+        102,
+        292
+      ]
+    ]
+  },
+  {
+    "example": "2310.20470:0",
+    "rank": 1,
+    "paragraph_index": 11,
+    "full": "To evaluate the variation reflected on the CSW patterns between ASCEND and SEAME data sets, we trained Automatic Speech Recognition (ASR) models on both ASCEND and SEAME (see Appendix A for the details of the experimental setup) data sets. As shown in Table 1, we observe a substantial performance gap between 25% and 35% in Match Error Rate (MER) and Character Error Rate (CER) when the models were trained and evaluated on different data sets. Even if both data sets claim to cover the same language pair (i.e., MandarinEnglish), our results indicate that the CSW data collected from one region (e.g., Hong Kong) does not represent the CSW data collected from another region (e.g., Singapore) and ignoring this variation leads to system failures.",
+    "head": "To evaluate the variation reflected on the CSW patterns between ASCEND and SEAME data sets, we trained Automatic Speech Recognition (ASR) models on both ASCEND and SEAME (see Appendix A for the details of the experimental setup) data sets. As shown in Table 1, we observe a substantial performance gap between 25% and 35% in Match Error Rate (MER) and Character Error Rate (CER) when the models were trained and evaluated on different data sets. Even if both data sets claim to cover the same language pair (i.e., MandarinEnglish), our results indicate that the CSW data collected from one region (e.g., Hong Kong) does not represent the CSW data collected from another region (e.g., Singapore) and ignoring this variation leads to system failures.",
+    "tokens": 165,
+    "spans": [
+      [
+        0,
+        239
+      ],
+      [
+        239,
+        445
+      ],
+      [
+        445,
+        748
+      ]
+    ]
+  },
+  {
+    "example": "2310.20470:0",
+    "rank": 2,
+    "paragraph_index": 10,
+    "full": "Within computational approaches to CSW, there is a tendency to group different varieties of the same language pairs together. However, this approach ignores the linguistic variation across locations and regions. To support this argument, we provide empirical evidence using the ASCEND (Lovenia et al., 2021) and SEAME speech data sets (Lyu et al., 2010). Both of these data sets are grouped under Mandarin-English CSW in a recent survey (Winata et al., 2022). However, the data sets were collected in different locations (Hong Kong and Singapore) and there is variation between these two locations in terms of the historical backgrounds and language choices about multilingualism and CSW (Ng and Cavallaro, 2019).",
+    "head": "Within computational approaches to CSW, there is a tendency to group different varieties of the same language pairs together. However, this approach ignores the linguistic variation across locations and regions. To support this argument, we provide empirical evidence using the ASCEND (Lovenia et al., 2021) and SEAME speech data sets (Lyu et al., 2010). Both of these data sets are grouped under Mandarin-English CSW in a recent survey (Winata et al., 2022). However, the data sets were collected in different locations (Hong Kong and Singapore) and there is variation between these two locations in terms of the historical backgrounds and language choices about multilingualism and CSW (Ng and Cavallaro, 2019).",
+    "tokens": 161,
+    "spans": [
+      [
+        0,
+        125
+      ],
+      [
+        125,
+        211
+      ],
+      [
+        211,
+        354
+      ],
+      [
+        354,
+        459
+      ],
+      [
+        459,
+        713
+      ]
+    ]
+  },
+  {
+    "example": "2310.20470:0",
+    "rank": 3,
+    "paragraph_index": 6,
+    "full": "Although we analyze CSW data sets in depth, we do not aim for a literature survey describing all the tasks, experiments and their results about CSW across language pairs. Considering that labelled data is still necessary for fine-tuning MLLMs, we only focus on the data collection and preparation stages to assess the issues about representativeness before the modeling stage. This assessment is not only relevant for ethical and scientific purposes but it is also a necessity for product related issues in industrial and/or social good applications which target multilingual speakers/users and their communities.",
+    "head": "Although we analyze CSW data sets in depth, we do not aim for a literature survey describing all the tasks, experiments and their results about CSW across language pairs. Considering that labelled data is still necessary for fine-tuning MLLMs, we only focus on the data collection and preparation stages to assess the issues about representativeness before the modeling stage. This assessment is not only relevant for ethical and scientific purposes but it is also a necessity for product related issues in industrial and/or social good applications which target multilingual speakers/users and their communities.",
+    "tokens": 110,
+    "spans": [
+      [
+        0,
+        170
+      ],
+      [
+        170,
+        376
+      ],
+      [
+        376,
+        613
+      ]
+    ]
+  },
+  {
+    "example": "2503.11842:0",
+    "rank": 1,
+    "paragraph_index": 4,
+    "full": "Contributions. As our central contribution, we address this question by providing a comprehensive theoretical study of test-time training for one-layer linear transformers. Focusing on prompts following a linear dataset model, we provide a precise risk characterization of TTT with one gradient step update rule. This characterization is established in terms of three ingredients: (i) context length (number of in-context examples during inference), (ii) target sample size available for TTT in Section 4, and (iii) alignment between the pre-trained model and target task in Section 5. We show that, as sample size increases, TTT can alleviate the distribution shift bottlenecks that arise in standard ICL. This also reveals regimes where TTT with zero or small initialization is preferable to TTT with the pre-trained model (i.e. cold vs. warm start). Interestingly, our experiments with the GPT2 architecture Radford et al. (2019) show that multilayer transformers exhibit behavior in line with our theory. Our theory and experiments demonstrate that one step of TTT yields significant performance gains with less computation, consistent with recent empirical observations (Aky\u00fcrek et al., 2024) that only a few gradient steps offer substantial test-time improvements. Additionally, while standard ICL requires \u03a9(d) context length under an isotropic task prior, with d denoting feature dimension, we prove that TTT can succeed with o(d) context length by effectively memorizing the target task. Our technical novelty stems from accurately capturing the statistical benefit of TTT during in-context learning. Specifically, while the transformer is trained on a single prompt, we characterize how the sample complexity benefit of TTT is proportional to the number of target examples within the prompt.",
+    "head": "Contributions. As our central contribution, we address this question by providing a comprehensive theoretical study of test-time training for one-layer linear transformers. Focusing on prompts following a linear dataset model, we provide a precise risk characterization of TTT with one gradient step update rule. This characterization is established in terms of three ingredients: (i) context length (number of in-context examples during inference), (ii) target sample size available for TTT in Section 4, and (iii) alignment between the pre-trained model and target task in Section 5. We show that, as sample size increases, TTT can alleviate the distribution shift bottlenecks that arise in standard ICL. This also reveals regimes where TTT with zero or small initialization is preferable to TTT with the pre-trained model (i.e. cold vs. warm start). Interestingly, our experiments with the GPT2 architecture Radford et al. (2019) show that multilayer transformers exhibit behavior in line with our theory. Our theory and experiments demonstrate that one step of TTT yields significant performance gains with less computation, consistent with recent empirical observations (Aky\u00fcrek et al., 2024) that only a few gradient steps offer substantial test-time improvements. Additionally,",
+    "tokens": 354,
+    "spans": [
+      [
+        0,
+        14
+      ],
+      [
+        14,
+        172
+      ],
+      [
+        172,
+        312
+      ],
+      [
+        312,
+        585
+      ],
+      [
+        585,
+        706
+      ],
+      [
+        706,
+        830
+      ],
+      [
+        830,
+        839
+      ],
+      [
+        839,
+        852
+      ],
+      [
+        852,
+        925
+      ],
+      [
+        925,
+        1008
+      ],
+      [
+        1008,
+        1270
+      ],
+      [
+        1270,
+        1496
+      ],
+      [
+        1496,
+        1609
+      ],
+      [
+        1609,
+        1801
+      ]
+    ]
+  },
+  {
+    "example": "2503.11842:0",
+    "rank": 2,
+    "paragraph_index": 6,
+    "full": "In-context learning. In-context learning has received significant interest during the past few years (Brown et al., 2020; Liu et al., 2023; Agarwal et al., 2024). This has also motivated works toward a stronger theoretical understanding of ICL (Zhang et al., 2024; Mahankali et al., 2024; Ahn et al., 2023b; Xie et al., 2022; Garg et al., 2022; Li et al., 2023). Closer to us, Mahankali et al. (2024); Ahn et al. (2023b); Zhang et al. (2024) study the optimization landscape of a one-layer linear attention model and show that the optimized model implements a single step of projected gradient descent over the in-context demonstrations. More recent works Lu et al. (2024); Wu et al. (2023) extend these to characterize the pretraining task sample complexity of ICL. While these works focus on pretraining capabilities, we focus on the adaptation of the pretrained model to the target task. Additionally, rather than empirical risk minimization, we use gradient descent for adaptation and characterize its risk when the sample size is determined by the target prompt length. In our theoretical model, each token represents a data point containing input features and the target label. Remarkably, TabPFN Hollmann et al. (2023, 2025) shows that, using this simple encoding and pretraining the model with sufficiently rich data priors, transformers can accomplish state-of-the-art classification on tabular datasets via in-context learning. There have been also efforts (Thomas et al., 2024) to fine-tune in-context tabular models like TabPFN at the dataset level using retrieval-based local context selection. Test-time training. Test-time training Sun et al. (2020); Liu et al. (2021); Gandelsman et al. (2022) and related test-time adaptation Wang et al. (2021); Niu et al. (2022); Yuan et al. (2023) methods aim to overcome distribution shift bottlenecks. This is typically accomplished by adapting the model with the test example using self-supervised or unsupervised objectives. These methods can work with just a single text example or admit a minibatch of examples. For sequence/language modeling tasks, one can utilize TTT on the test sequence via the next-token prediction objective Sun et al. (2024); Hardt & Sun (2024); H\u00fcbotter et al. (2025). Specifically, during in-context learning, the query is unlabeled (e.g. math problem to solve), but we are provided with related examples and associated labels (e.g. through retrieval). Thus, we can fit to these labels as the source of supervision (essentially fine-tuning the model on the dataset of in-context examples). For instance, the training objective in Aky\u00fcrek et al. (2024) utilizes this approach boosted by additional data augmentation. Finally, the computational efficiency of TTT is an important consideration which motivates our investigation of TTT with a single gradient update.",
+    "head": "In-context learning. In-context learning has received significant interest during the past few years (Brown et al., 2020; Liu et al., 2023; Agarwal et al., 2024). This has also motivated works toward a stronger theoretical understanding of ICL (Zhang et al., 2024; Mahankali et al., 2024; Ahn et al., 2023b; Xie et al., 2022; Garg et al., 2022; Li et al., 2023). Closer to us, Mahankali et al. (2024); Ahn et al. (2023b); Zhang et al. (2024) study the optimization landscape of a one-layer linear attention model and show that the optimized model implements a single step of projected gradient descent over the in-context demonstrations. More recent works Lu et al. (2024); Wu et al. (2023) extend these to characterize the pretraining task sample complexity of ICL. While these works focus on pretraining capabilities, we focus on the adaptation of the pretrained model to",
+    "tokens": 707,
+    "spans": [
+      [
+        0,
+        20
+      ],
+      [
+        20,
+        162
+      ],
+      [
+        162,
+        362
+      ],
+      [
+        362,
+        393
+      ],
+      [
+        393,
+        412
+      ],
+      [
+        412,
+        434
+      ],
+      [
+        434,
+        637
+      ],
+      [
+        637,
+        665
+      ],
+      [
+        665,
+        683
+      ],
+      [
+        683,
+        766
+      ],
+      [
+        766,
+        890
+      ],
+      [
+        890,
+        1074
+      ],
+      [
+        1074,
+        1183
+      ],
+      [
+        1183,
+        1218
+      ],
+      [
+        1218,
+        1437
+      ],
+      [
+        1437,
+        1607
+      ],
+      [
+        1607,
+        1627
+      ],
+      [
+        1627,
+        1657
+      ],
+      [
+        1657,
+        1676
+      ],
+      [
+        1676,
+        1702
+      ],
+      [
+        1702,
+        1754
+      ],
+      [
+        1754,
+        1773
+      ],
+      [
+        1773,
+        1793
+      ],
+      [
+        1793,
+        1856
+      ],
+      [
+        1856,
+        1981
+      ],
+      [
+        1981,
+        2070
+      ],
+      [
+        2070,
+        2200
+      ],
+      [
+        2200,
+        2244
+      ],
+      [
+        2244,
+        2252
+      ],
+      [
+        2252,
+        2323
+      ],
+      [
+        2323,
+        2417
+      ],
+      [
+        2417,
+        2437
+      ],
+      [
+        2437,
+        2574
+      ],
+      [
+        2574,
+        2629
+      ],
+      [
+        2629,
+        2700
+      ],
+      [
+        2700,
+        2847
+      ]
+    ]
+  },
+  {
+    "example": "2503.11842:0",
+    "rank": 3,
+    "paragraph_index": 1,
+    "full": "Modern language models can be viewed as general-purpose, addressing a diverse range of user queries in a zero-shot fashion Kojima et al. (2022); Wei et al. (2022). However, as the complexity or novelty of the query increases, such as in complex multi-step reasoning scenarios, the pretrained model may falter. This has motivated two popular approaches: in-context learning and test-time computation. In-context learning (ICL) incorporates demonstrations related to the query as part of the prompt facilitating better inference by the model Brown et al. (2020); Min et al. (2022). Test-time computation methods explicitly increase the inference-time compute to elicit higher quality responses Snell et al. (2024); Jaech et al. (2024). An important instance of test-time computation is test-time training (TTT) where the weights of a model are explicitly updated to adapt to specific test instances Sun et al. (2020); Liu et al. (2021). A gradient-based TTT approach can be described as follows: Given a test prompt and a pretrained sequence model, we update the pretrained",
+    "head": "Modern language models can be viewed as general-purpose, addressing a diverse range of user queries in a zero-shot fashion Kojima et al. (2022); Wei et al. (2022). However, as the complexity or novelty of the query increases, such as in complex multi-step reasoning scenarios, the pretrained model may falter. This has motivated two popular approaches: in-context learning and test-time computation. In-context learning (ICL) incorporates demonstrations related to the query as part of the prompt facilitating better inference by the model Brown et al. (2020); Min et al. (2022). Test-time computation methods explicitly increase the inference-time compute to elicit higher quality responses Snell et al. (2024); Jaech et al. (2024). An important instance of test-time computation is test-time training (TTT) where the weights of a model are explicitly updated to adapt to specific test instances Sun et al. (2020); Liu et al. (2021). A gradient-based TTT approach can be described as follows: Given a test prompt and a pretrained sequence model, we update the pretrained",
+    "tokens": 245,
+    "spans": [
+      [
+        0,
+        136
+      ],
+      [
+        136,
+        155
+      ],
+      [
+        155,
+        163
+      ],
+      [
+        163,
+        309
+      ],
+      [
+        309,
+        399
+      ],
+      [
+        399,
+        552
+      ],
+      [
+        552,
+        571
+      ],
+      [
+        571,
+        579
+      ],
+      [
+        579,
+        704
+      ],
+      [
+        704,
+        725
+      ],
+      [
+        725,
+        733
+      ],
+      [
+        733,
+        907
+      ],
+      [
+        907,
+        926
+      ],
+      [
+        926,
+        934
+      ],
+      [
+        934,
+        1071
+      ]
+    ]
+  },
+  {
+    "example": "2407.00571:3",
+    "rank": 1,
+    "paragraph_index": 79,
+    "full": "Now, note that C(\u03bc\u2217) consists of all directed paths P where \u2211t\u2208P \u03bc2 t = 1. We can use the same dynamic program to show that C(\u03bc\u2217) simply contains all paths in a subgraph S\u2032 of S that start in a source set src(S\u2032) and end in a target set dest(S\u2032). For each node t \u2208[T ], let Vt be the maximum value of \u2211s\u2208P \u03bc2 s over any directed path P ending at t. We can use the following procedure to construct S\u2032:",
+    "head": "Now, note that C(\u03bc\u2217) consists of all directed paths P where \u2211t\u2208P \u03bc2 t = 1. We can use the same dynamic program to show that C(\u03bc\u2217) simply contains all paths in a subgraph S\u2032 of S that start in a source set src(S\u2032) and end in a target set dest(S\u2032). For each node t \u2208[T ], let Vt be the maximum value of \u2211s\u2208P \u03bc2 s over any directed path P ending at t. We can use the following procedure to construct S\u2032:",
+    "tokens": 119,
+    "spans": [
+      [
+        0,
+        74
+      ],
+      [
+        74,
+        246
+      ],
+      [
+        246,
+        348
+      ],
+      [
+        348,
+        400
+      ]
+    ]
+  },
+  {
+    "example": "2407.00571:3",
+    "rank": 2,
+    "paragraph_index": 85,
+    "full": "Proof. By Lemma 6, we can efficiently construct a dual solution \u03bc\u2217and corresponding set C(\u03bc\u2217). Our approach will be to use this to find a sparse solution to the linear program (10) in the proof of Lemma 4 in the \u03c1c random variables (recall that such a solution characterizes an optimal primal solution via \u03bb\u2217",
+    "head": "Proof. By Lemma 6, we can efficiently construct a dual solution \u03bc\u2217and corresponding set C(\u03bc\u2217). Our approach will be to use this to find a sparse solution to the linear program (10) in the proof of Lemma 4 in the \u03c1c random variables (recall that such a solution characterizes an optimal primal solution via \u03bb\u2217",
+    "tokens": 73,
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        6,
+        94
+      ],
+      [
+        94,
+        308
+      ]
+    ]
+  },
+  {
+    "example": "2407.00571:3",
+    "rank": 3,
+    "paragraph_index": 48,
+    "full": "Proof. By Lemma 3, we can restrict our attention to optimal solutions \u03bb\u2217where \u03bb\u2217 t for c \u2208C(\u03bc\u2217) (for some collection of values \u03c1c \u22650) and \u03bb\u2217 t )2 = 1 for all c \u2208C(\u03bc\u2217), we can rewrite the original upper bound primal program as the following linear program in the \u03c1c:",
+    "head": "Proof. By Lemma 3, we can restrict our attention to optimal solutions \u03bb\u2217where \u03bb\u2217 t for c \u2208C(\u03bc\u2217) (for some collection of values \u03c1c \u22650) and \u03bb\u2217 t )2 = 1 for all c \u2208C(\u03bc\u2217), we can rewrite the original upper bound primal program as the following linear program in the \u03c1c:",
+    "tokens": 79,
+    "spans": [
+      [
+        0,
+        6
+      ],
+      [
+        6,
+        265
+      ]
+    ]
+  },
+  {
+    "example": "2305.07892:2",
+    "rank": 1,
+    "paragraph_index": 36,
+    "full": "Eq.(7) presents a quantitative formulation of distribution shift between S and Q [117]. To capture connectivity of the data distribution, we further introduce the expansion property [117], [118] on the mixed distribution S \u222aQ below:",
+    "head": "Eq.(7) presents a quantitative formulation of distribution shift between S and Q [117]. To capture connectivity of the data distribution, we further introduce the expansion property [117], [118] on the mixed distribution S \u222aQ below:",
+    "tokens": 54,
+    "spans": [
+      [
+        0,
+        87
+      ],
+      [
+        87,
+        232
+      ]
+    ]
+  },
+  {
+    "example": "2305.07892:2",
+    "rank": 2,
+    "paragraph_index": 14,
+    "full": "In this paper, we consider the following bi-level optimization formulation of meta-learning [9]: where \u03b8 and \u03c6 denote the parameters of task-specific model f : X \u2192Y and meta-model h : T \u2192\u03a9, respectively, and X, Y are the feature and label spaces, respectively, T , \u03a9are the task and meta-model output spaces, respectively, and F, H are the function classes of model and meta-model, respectively. We assume that a set of M training tasks D are sampled from task distribution p(T ), and the i-th training task Di = (D(s) i ) consisting of task training data D(s) i and meta data D(q) i . We denote x \u2208X as input feature, and y \u2208Y as its label (or response), and D(q) j=1, where m, n are the sizes of D(s) i , respectively. The train and meta datasets here are also respectively called support and query sets in the meta-learning literatures [19]. \u03c9 \u2208\u03a9are the hyperparameters in the machine learning [9], [10], which are often pre-specified in the conventional assumption, while are meta-learned by meta-model h\u03c6 from training tasks D in the meta-learning framework, i.e., w = h\u03c6(D). We will drop explicit dependence of h\u03c6 on D for brevity in the following. Lmeta and Ltask refer to the outer and inner learning objectives, respectively, such as cross entropy or mean square loss in the case of classification or regression tasks, and Ltask(D(s) m",
+    "head": "In this paper, we consider the following bi-level optimization formulation of meta-learning [9]: where \u03b8 and \u03c6 denote the parameters of task-specific model f : X \u2192Y and meta-model h : T \u2192\u03a9, respectively, and X, Y are the feature and label spaces, respectively, T , \u03a9are the task and meta-model output spaces, respectively, and F, H are the function classes of model and meta-model, respectively. We assume that a set of M training tasks D are sampled from task distribution p(T ), and the i-th training task Di = (D(s) i ) consisting of task training data D(s) i and meta data D(q) i . We denote x \u2208X as input feature, and y \u2208Y as its label (or response), and D(q) j=1, where m, n are the sizes of D(s) i , respectively. The train and meta datasets here are also respectively called support and query sets in the meta-learning literatures [19]. \u03c9 \u2208\u03a9are the hyperparameters in the machine learning [9], [10], which are often pre-specified in the conventional assumption, while are meta-learned by meta-model h\u03c6 from training tasks D in the meta-learning framework",
+    "tokens": 324,
+    "spans": [
+      [
+        0,
+        395
+      ],
+      [
+        395,
+        585
+      ],
+      [
+        585,
+        720
+      ],
+      [
+        720,
+        844
+      ],
+      [
+        844,
+        1080
+      ],
+      [
+        1080,
+        1154
+      ],
+      [
+        1154,
+        1344
+      ]
+    ]
+  },
+  {
+    "example": "2305.07892:2",
+    "rank": 3,
+    "paragraph_index": 33,
+    "full": "By comparing two complexities, we can see that DACMR is efficient to reduce the complexity of the meta-model, which decreases the dimensions from d to d \u2212ddac by enforcing DAC-MR. In particular, consider the scenario that data augmentations well perturb the data, e.g., ddac = d \u2212c, c \u226ad, and then the vanilla meta-learning gives a complexity that scales as q dr2 Mn, while our DAC-MR yields a dimension-free error q cr2 Mn. In practice, we often instantiate A with strong data augmentations as in [52], which can ensure that ddac = d \u2212c holds. Besides, the dimension of X could be large for many real applications, and hence such dimension-free error is promising to bring expected fine improvements. We further empirically demonstrate that incorporating such DAC-MR can generally benefit existing meta-learning algorithms in \u00a74.1, \u00a75.3, \u00a76.1,\u00a76.2.",
+    "head": "By comparing two complexities, we can see that DACMR is efficient to reduce the complexity of the meta-model, which decreases the dimensions from d to d \u2212ddac by enforcing DAC-MR. In particular, consider the scenario that data augmentations well perturb the data, e.g., ddac = d \u2212c, c \u226ad, and then the vanilla meta-learning gives a complexity that scales as q dr2 Mn, while our DAC-MR yields a dimension-free error q cr2 Mn. In practice, we often instantiate A with strong data augmentations as in [52], which can ensure that ddac = d \u2212c holds. Besides, the dimension of X could be large for many real applications, and hence such dimension-free error is promising to bring expected fine improvements. We further empirically demonstrate that incorporating such DAC-MR can generally benefit existing meta-learning algorithms in \u00a74.1, \u00a75.3, \u00a76.1,\u00a76.2.",
+    "tokens": 199,
+    "spans": [
+      [
+        0,
+        179
+      ],
+      [
+        179,
+        424
+      ],
+      [
+        424,
+        544
+      ],
+      [
+        544,
+        701
+      ],
+      [
+        701,
+        849
+      ]
+    ]
+  },
+  {
+    "example": "2506.15969:1",
+    "rank": 1,
+    "paragraph_index": 19,
+    "full": "secutive re-activations of a token \u2014 across multiple reasoning models on the GSM8K and MATH500 datasets. Results show that over 95% of tokens exhibit importance recurrence (MRI > 1), confirming its ubiquity in reasoning tasks (Fig. 3(c)).",
+    "head": "secutive re-activations of a token \u2014 across multiple reasoning models on the GSM8K and MATH500 datasets. Results show that over 95% of tokens exhibit importance recurrence (MRI > 1), confirming its ubiquity in reasoning tasks (Fig. 3(c)).",
+    "tokens": 59,
+    "spans": [
+      [
+        0,
+        104
+      ],
+      [
+        104,
+        231
+      ],
+      [
+        231,
+        238
+      ]
+    ]
+  },
+  {
+    "example": "2506.15969:1",
+    "rank": 2,
+    "paragraph_index": 18,
+    "full": "1\u20dd\u2013 6\u20ddfrom Fig. 3(a) in both the input prompt and output CoT shown in Fig. 3(b). These recurring tokens contain critical information required for reasoning steps, such as the initial problem conditions (tokens 1\u20dd) in the prompt, which are repeatedly referenced in subsequent reasoning steps. Additionally, intermediate results (tokens 3\u20dd\u2013 6\u20dd) generated during reasoning are reactivated in later steps.",
+    "head": "1\u20dd\u2013 6\u20ddfrom Fig. 3(a) in both the input prompt and output CoT shown in Fig. 3(b). These recurring tokens contain critical information required for reasoning steps, such as the initial problem conditions (tokens 1\u20dd) in the prompt, which are repeatedly referenced in subsequent reasoning steps. Additionally, intermediate results (tokens 3\u20dd\u2013 6\u20dd) generated during reasoning are reactivated in later steps.",
+    "tokens": 95,
+    "spans": [
+      [
+        0,
+        15
+      ],
+      [
+        15,
+        74
+      ],
+      [
+        74,
+        80
+      ],
+      [
+        80,
+        291
+      ],
+      [
+        291,
+        401
+      ]
+    ]
+  },
+  {
+    "example": "2506.15969:1",
+    "rank": 3,
+    "paragraph_index": 13,
+    "full": "Recent works R-KV [37] and RPC [38] utilize token similarity to identify and evict redundant tokens in long reasoning tasks. Instead, LazyEviction directly focuses on the attention patterns in reasoning path. Our goal is to use the compressed KV cache to closely approximate the full KV attention map, ensuring the theoretical interpretability of performance. Long Reasoning Compression. Recent works have focused on compressing the output of reasoning models. For instance, TALE [24] and SoT [26] adopt prompt engineering to control the length of CoT outputs. TokenSkip [25] achieves output compression through fine-tuning on condensed CoT data. InftyThink [27] and LightThinker [28] equip models with summarization capabilities to reduce tokens during the reasoning step. Distinctively, LazyEviction maintains the original output length of LLMs while enhancing memory and computational efficiency through optimized KV cache usage, demonstrating compatibility with these compression approaches. System-level Optimizations. By optimizing GPU memory usage and batch processing, vLLM [33] and FlashDecoding [35] imporve both time and memory efficiency in decoding. Additionally, QUEST [21] and OmniKV [22] store KV caches in CPU and dynamically schedule them during the decoding phase. Our method is based on an eviction strategy that prioritizes the importance of tokens in the future, and it is parallel and compatible with the above methods.",
+    "head": "Recent works R-KV [37] and RPC [38] utilize token similarity to identify and evict redundant tokens in long reasoning tasks. Instead, LazyEviction directly focuses on the attention patterns in reasoning path. Our goal is to use the compressed KV cache to closely approximate the full KV attention map, ensuring the theoretical interpretability of performance. Long Reasoning Compression. Recent works have focused on compressing the output of reasoning models. For instance, TALE [24] and SoT [26] adopt prompt engineering to control the length of CoT outputs. TokenSkip [25] achieves output compression through fine-tuning on condensed CoT data. InftyThink [27] and LightThinker [28] equip models with summarization capabilities to reduce tokens during the reasoning step. Distinctively, LazyEviction maintains the original output length of LLMs while enhancing memory and computational efficiency through optimized KV cache usage, demonstrating compatibility with these compression approaches. System-level Optimizations. By optimizing GPU memory usage and batch processing, vLLM [33] and FlashDecoding [35] imporve both time and memory efficiency in decoding. Additionally, QUEST [21] and OmniKV [22] store KV",
+    "tokens": 298,
+    "spans": [
+      [
+        0,
+        124
+      ],
+      [
+        124,
+        208
+      ],
+      [
+        208,
+        359
+      ],
+      [
+        359,
+        387
+      ],
+      [
+        387,
+        460
+      ],
+      [
+        460,
+        560
+      ],
+      [
+        560,
+        646
+      ],
+      [
+        646,
+        773
+      ],
+      [
+        773,
+        995
+      ],
+      [
+        995,
+        1023
+      ],
+      [
+        1023,
+        1162
+      ],
+      [
+        1162,
+        1283
+      ],
+      [
+        1283,
+        1442
+      ]
+    ]
+  },
+  {
+    "example": "2506.16404:1",
+    "rank": 1,
+    "paragraph_index": 2,
+    "full": "Graph generative models have shown strong potential in diverse applications, including drug discovery (Mercado et al., 2020; Vignac et al., 2023b), finance (Li et al., 2023), social network modeling (Tsai et al., 2023), and medicine (Nikolentzos et al., 2023). However, most generative models focus on undirected graphs (Liao et al., 2019; Martinkus et al., 2022; Vignac et al., 2023a; Siraudin et al., 2024; Xu et al., 2024; Eijkelboom et al., 2024; Qin et al., 2025a), with only limited efforts on directed settings where recent works propose auto-regressive models for DAGs (Zhang et al., 2019; Li et al., 2025) and, more recently, for general digraphs (Law et al., 2025). We identify two main factors limiting progress in this direction. First, at the modeling level, the directed setting is inherently more challenging than its undirected counterpart, as edge directionality greatly enlarges the learnable space (see Figure 1a: for graphs with 4 nodes, there are 218 possible digraphs, compared to only 11 undirected ones). We will see that simply extending undirected architectures without explicit directional components fails on this larger space of digraphs. This is further amplified in settings where domain-specific structural constraints must be respected, such as directed acyclic graphs (DAGs). Second, beyond these technical challenges, we identify the lack of standardized benchmarks for directed graph generation as a barrier to rigorous evaluation and fair comparison. Current DAG methods (Li et al., 2025) typically rely only on proxy metrics derived from downstream tasks, with no established benchmarks to evaluate digraph generative quality systematically.",
+    "head": "Graph generative models have shown strong potential in diverse applications, including drug discovery (Mercado et al., 2020; Vignac et al., 2023b), finance (Li et al., 2023), social network modeling (Tsai et al., 2023), and medicine (Nikolentzos et al., 2023). However, most generative models focus on undirected graphs (Liao et al., 2019; Martinkus et al., 2022; Vignac et al., 2023a; Siraudin et al., 2024; Xu et al., 2024; Eijkelboom et al., 2024; Qin et al., 2025a), with only limited efforts on directed settings where recent works propose auto-regressive models for DAGs (Zhang et al., 2019; Li et al., 2025) and, more recently, for general digraphs (Law et al., 2025). We identify two main factors limiting progress in this direction. First, at the modeling level",
+    "tokens": 431,
+    "spans": [
+      [
+        0,
+        260
+      ],
+      [
+        260,
+        675
+      ],
+      [
+        675,
+        741
+      ],
+      [
+        741,
+        1028
+      ],
+      [
+        1028,
+        1167
+      ],
+      [
+        1167,
+        1309
+      ],
+      [
+        1309,
+        1487
+      ],
+      [
+        1487,
+        1679
+      ]
+    ]
+  },
+  {
+    "example": "2506.16404:1",
+    "rank": 2,
+    "paragraph_index": 4,
+    "full": "To address the first challenge, we introduce DIRECTO1, the first iterative refinement-based generative model for directed graphs of small to medium scale (from a few up to 200 nodes on average). Our approach brings together three core components of expressive graph generative modeling: (i) an expressive neural architecture, (ii) a robust generative framework, and (iii) informative input features. For the architecture, we employ a dual attention mechanism that performs cross-attention between edge features and their reversed counterparts, capturing both source-to-target and targetto-source information flow. All this is integrated within a robust discrete-state flow matching framework that enables efficient generation with state-of-the-art performance and more efficiently than diffusion-based alternatives, and which is also readily extendable to conditional generation tasks through classifier-free guidance (Ho & Salimans, 2022). Finally, the network\u2019s input features include positional encodings designed for asymmetric adjacency matrices, which we show outperform directionality-agnostic alternatives. Figure 1b gives an overview of our method and its components.",
+    "head": "To address the first challenge, we introduce DIRECTO1, the first iterative refinement-based generative model for directed graphs of small to medium scale (from a few up to 200 nodes on average). Our approach brings together three core components of expressive graph generative modeling: (i) an expressive neural architecture, (ii) a robust generative framework, and (iii) informative input features. For the architecture, we employ a dual attention mechanism that performs cross-attention between edge features and their reversed counterparts, capturing both source-to-target and targetto-source information flow. All this is integrated within a robust discrete-state flow matching framework that enables efficient generation with state-of-the-art performance and more efficiently than diffusion-based alternatives, and which is also readily extendable to conditional generation tasks through classifier-free guidance (Ho & Salimans, 2022). Finally, the network\u2019s input features include positional encodings designed for asymmetric adjacency matrices, which we show outperform directionality-agnostic alternatives. Figure 1b gives an overview of our method and its components.",
+    "tokens": 216,
+    "spans": [
+      [
+        0,
+        194
+      ],
+      [
+        194,
+        399
+      ],
+      [
+        399,
+        613
+      ],
+      [
+        613,
+        940
+      ],
+      [
+        940,
+        1114
+      ],
+      [
+        1114,
+        1176
+      ]
+    ]
+  },
+  {
+    "example": "2506.16404:1",
+    "rank": 3,
+    "paragraph_index": 0,
+    "full": "Directed graphs naturally model systems with asymmetric, ordered relationships, essential to applications in biology, transportation, social networks, or visual understanding. Generating such graphs enables simulation, data augmentation and novel instance discovery; however, this task remains underexplored. We identify two key reasons: first, modeling edge directionality introduces a substantially larger dependency space, making the underlying distribution harder to learn; second, the absence of standardized benchmarks hinders rigorous evaluation. Addressing the former limitation requires more expressive models that are sensitive to directional topologies. Thus, we propose DIRECTO, the first generative model for directed graphs built upon the discrete flow matching framework. Our approach combines: (i) a dual-attention mechanism distinctly capturing incoming and outgoing dependencies, (ii) a robust, discrete generative framework, and (iii) principled positional encodings tailored to asymmetric pairwise relations. To address the second limitation and support evaluation, we introduce a novel and extensive benchmark suite covering synthetic and real-world datasets. Experiments show that our method outperforms existing directed graph generation approaches across diverse settings and competes with specialized models for particular classes, such as directed acyclic graphs. These results highlight the effectiveness and generality of our approach, establishing a solid foundation for future research in directed graph generation.",
+    "head": "Directed graphs naturally model systems with asymmetric, ordered relationships, essential to applications in biology, transportation, social networks, or visual understanding. Generating such graphs enables simulation, data augmentation and novel instance discovery; however, this task remains underexplored. We identify two key reasons: first, modeling edge directionality introduces a substantially larger dependency space, making the underlying distribution harder to learn; second, the absence of standardized benchmarks hinders rigorous evaluation. Addressing the former limitation requires more expressive models that are sensitive to directional topologies. Thus, we propose DIRECTO, the first generative model for directed graphs built upon the discrete flow matching framework. Our approach combines: (i) a dual-attention mechanism distinctly capturing incoming and outgoing dependencies, (ii) a robust, discrete generative framework, and (iii) principled positional encodings tailored to asymmetric pairwise relations. To address the second limitation and support evaluation, we introduce a novel and extensive benchmark suite covering synthetic and real-world datasets. Experiments show that our method outperforms existing directed graph generation approaches across diverse settings and competes with specialized models for particular classes, such as directed acyclic graphs. These results highlight the effectiveness and generality of our approach, establishing a solid foundation for future research in directed graph generation.",
+    "tokens": 254,
+    "spans": [
+      [
+        0,
+        175
+      ],
+      [
+        175,
+        308
+      ],
+      [
+        308,
+        553
+      ],
+      [
+        553,
+        664
+      ],
+      [
+        664,
+        786
+      ],
+      [
+        786,
+        1028
+      ],
+      [
+        1028,
+        1180
+      ],
+      [
+        1180,
+        1389
+      ],
+      [
+        1389,
+        1545
+      ]
+    ]
+  },
+  {
+    "example": "2303.02421:3",
+    "rank": 1,
+    "paragraph_index": 23,
+    "full": "We visualize our datasets using the popular visualization technique, t-SNE [31], to view the internal structure of each dataset following various embeddings. Like, the plots for the Influenza A Virus dataset are reported in Figure 4. We can observe that for Spike2Vec and Minimizer based plots , the addition of GANs-based features is causing two big clusters along with the small scattered clusters for each, unlike their original t-SNEs which only consist of small scattered groups.",
+    "head": "We visualize our datasets using the popular visualization technique, t-SNE [31], to view the internal structure of each dataset following various embeddings. Like, the plots for the Influenza A Virus dataset are reported in Figure 4. We can observe that for Spike2Vec and Minimizer based plots , the addition of GANs-based features is causing two big clusters along with the small scattered clusters for each, unlike their original t-SNEs which only consist of small scattered groups.",
+    "tokens": 100,
+    "spans": [
+      [
+        0,
+        157
+      ],
+      [
+        157,
+        233
+      ],
+      [
+        233,
+        484
+      ]
+    ]
+  },
+  {
+    "example": "2303.02421:3",
+    "rank": 2,
+    "paragraph_index": 25,
+    "full": "Moreover, the t-SNE plots for PALMdb dataset corresponding to different embeddings are shown in Figure 5. We can observe that this dataset shows similar kinds of cluster patterns corresponding to both without GANs and with GANs based embeddings. As the original dataset is already portraying clear distinct clusters for various species, therefore adding GANsbased embedding to it is not affecting the cluster structure much.",
+    "head": "Moreover, the t-SNE plots for PALMdb dataset corresponding to different embeddings are shown in Figure 5. We can observe that this dataset shows similar kinds of cluster patterns corresponding to both without GANs and with GANs based embeddings. As the original dataset is already portraying clear distinct clusters for various species, therefore adding GANsbased embedding to it is not affecting the cluster structure much.",
+    "tokens": 81,
+    "spans": [
+      [
+        0,
+        105
+      ],
+      [
+        105,
+        245
+      ],
+      [
+        245,
+        424
+      ]
+    ]
+  },
+  {
+    "example": "2303.02421:3",
+    "rank": 3,
+    "paragraph_index": 16,
+    "full": "The GAN model is trained using cross-entropy loss function, ADAM optimizer, 32 batch size, and 1000 iterations. The steps followed to obtain the synthetic data after the training GAN model is illustrated in the Algorithm 1. As given in the algorithm, firstly generator and discriminator models are created in steps 1-2. Then the discriminator model is complied for training with cross-entropy loss and ADAM optimizer in step 3. After that, the count and length of synthetic sequences along with the number of training epochs and batch size are mentioned in steps 4-6. Then the training of the models is happening in 7-12 steps, where each of the models is finetuned for the given number of iterations. Once the GAN model is trained, its generator part is employed to synthesize new embedding data which resembles real-world data. This synthesized data can eliminate the data imbalance problem, improving the analytical performance. Moreover, the workflow of GAN is shown in Figure 3.",
+    "head": "The GAN model is trained using cross-entropy loss function, ADAM optimizer, 32 batch size, and 1000 iterations. The steps followed to obtain the synthetic data after the training GAN model is illustrated in the Algorithm 1. As given in the algorithm, firstly generator and discriminator models are created in steps 1-2. Then the discriminator model is complied for training with cross-entropy loss and ADAM optimizer in step 3. After that, the count and length of synthetic sequences along with the number of training epochs and batch size are mentioned in steps 4-6. Then the training of the models is happening in 7-12 steps, where each of the models is finetuned for the given number of iterations. Once the GAN model is trained, its generator part is employed to synthesize new embedding data which resembles real-world data. This synthesized data can eliminate the data imbalance problem, improving the analytical performance. Moreover, the workflow of GAN is shown in Figure 3.",
+    "tokens": 210,
+    "spans": [
+      [
+        0,
+        111
+      ],
+      [
+        111,
+        223
+      ],
+      [
+        223,
+        319
+      ],
+      [
+        319,
+        427
+      ],
+      [
+        427,
+        567
+      ],
+      [
+        567,
+        701
+      ],
+      [
+        701,
+        829
+      ],
+      [
+        829,
+        931
+      ],
+      [
+        931,
+        983
+      ]
+    ]
+  },
+  {
+    "example": "2208.11945:2",
+    "rank": 1,
+    "paragraph_index": 0,
+    "full": "Post-training quantization attracts increasing attention due to its convenience in deploying quantized neural networks. Although rounding-to-nearest remains the prevailing method for DNN quantization, prior research has demonstrated its suboptimal nature when applied to weight quantization. They propose optimizing weight rounding schemes by leveraging output error rather than the traditional weight quantization error. Our study reveals that similar rounding challenges also extend to activation quantization. Despite the easy generalization, the challenges lie in the dynamic nature of activation. Adaptive rounding is expected for varying activations and the method is subjected to runtime overhead. To tackle this, we propose the AQuant quantization framework with a novel perspective to reduce output error by adjusting rounding schemes of activations. Instead of using the constant rounding border 0.5 of the rounding-to-nearest operation, we make the border become a function w.r.t. the activation value to change the activation rounding by the adaptive border. To deal with the runtime overhead, we use a coarse-grained version of the border function. Finally, we introduce our framework to optimize the border function. Extensive experiments show that AQuant achieves notable improvements compared to stateof-the-art works and pushes the accuracy of ResNet-18 up to 60.31% under the 2-bit weight and activation quantization.",
+    "head": "Post-training quantization attracts increasing attention due to its convenience in deploying quantized neural networks. Although rounding-to-nearest remains the prevailing method for DNN quantization, prior research has demonstrated its suboptimal nature when applied to weight quantization. They propose optimizing weight rounding schemes by leveraging output error rather than the traditional weight quantization error. Our study reveals that similar rounding challenges also extend to activation quantization. Despite the easy generalization, the challenges lie in the dynamic nature of activation. Adaptive rounding is expected for varying activations and the method is subjected to runtime overhead. To tackle this, we propose the AQuant quantization framework with a novel perspective to reduce output error by adjusting rounding schemes of activations. Instead of using the constant rounding border 0.5 of the rounding-to-nearest operation, we make the border become a function w.r.t. the activation value to change the activation rounding by the adaptive border. To deal with the runtime overhead, we use a coarse-grained version of the border function. Finally, we introduce our framework to optimize the border function. Extensive experiments show that AQuant achieves notable improvements compared to stateof-the-art works and pushes the accuracy of ResNet-18 up to 60.31% under the 2-bit",
+    "tokens": 262,
+    "spans": [
+      [
+        0,
+        119
+      ],
+      [
+        119,
+        291
+      ],
+      [
+        291,
+        421
+      ],
+      [
+        421,
+        512
+      ],
+      [
+        512,
+        601
+      ],
+      [
+        601,
+        704
+      ],
+      [
+        704,
+        859
+      ],
+      [
+        859,
+        991
+      ],
+      [
+        991,
+        1070
+      ],
+      [
+        1070,
+        1161
+      ],
+      [
+        1161,
+        1230
+      ],
+      [
+        1230,
+        1435
+      ]
+    ]
+  },
+  {
+    "example": "2208.11945:2",
+    "rank": 2,
+    "paragraph_index": 5,
+    "full": "Motivated by this observation, we propose AQuant, a new perspective of PTQ by adaptively rounding activations. However, different from weights with fixed rounding schemes, the dynamic nature of activations poses challenges. First, given a weight value, it is reckless to force all activations that multiplied to it to be rounded down or up. To understand how adjust activation rounding can benefit the output error, we dive into the error of the elementwise multiplication of the dot product error. We find the expected value of the element-wise multiplication error can be manipulated to reduce the dot product error by chang- ing the rounding border. Prior works (Nagel et al. 2020; Li et al. 2021; Wei et al. 2022) can also be explained by the rounding border. The traditional rounding-to-nearest operation uses a rounding border of 0.5, and learning weight rounding schemes can be viewed as learning another constant border offline. For activations, as illustrated in Figure 1, using a 0.3 rounding border for 5.4 achieves the expected adjustment. Moreover, unlike offline-learned weight rounding schemes, a predefined rounding border may not be optimal for every activation, so an adaptive border related to weights and activations is desirable. This raises the second challenge that adjusting activation rounding during inference requires an efficient solution in terms of computation and memory.",
+    "head": "Motivated by this observation, we propose AQuant, a new perspective of PTQ by adaptively rounding activations. However, different from weights with fixed rounding schemes, the dynamic nature of activations poses challenges. First, given a weight value, it is reckless to force all activations that multiplied to it to be rounded down or up. To understand how adjust activation rounding can benefit the output error, we dive into the error of the elementwise multiplication of the dot product error. We find the expected value of the element-wise multiplication error can be manipulated to reduce the dot product error by chang- ing the rounding border. Prior works (Nagel et al. 2020; Li et al. 2021; Wei et al. 2022) can also be explained by the rounding border. The traditional rounding-to-nearest operation uses a rounding border of 0.5, and learning weight rounding schemes can be viewed as learning another constant border offline. For activations, as illustrated in Figure 1, using a 0.3 rounding border for 5.4 achieves the expected adjustment. Moreover, unlike offline-learned weight rounding schemes, a predefined rounding border may not be optimal for every activation, so an adaptive border related to weights",
+    "tokens": 283,
+    "spans": [
+      [
+        0,
+        110
+      ],
+      [
+        110,
+        223
+      ],
+      [
+        223,
+        340
+      ],
+      [
+        340,
+        498
+      ],
+      [
+        498,
+        652
+      ],
+      [
+        652,
+        678
+      ],
+      [
+        678,
+        694
+      ],
+      [
+        694,
+        711
+      ],
+      [
+        711,
+        763
+      ],
+      [
+        763,
+        936
+      ],
+      [
+        936,
+        1051
+      ],
+      [
+        1051,
+        1250
+      ],
+      [
+        1250,
+        1402
+      ]
+    ]
+  },
+  {
+    "example": "2208.11945:2",
+    "rank": 3,
+    "paragraph_index": 3,
+    "full": "The operation of rounding-to-nearest is commonplace in both weights and activations quantization, aiming to minimize per-value rounding errors. However, recent works (Nagel et al. 2020; Li et al. 2021; Wei et al. 2022) have unveiled that rounding weights to the nearest integers is suboptimal for the final output error, also referred to as the dot-product error. In contrast, they propose learning weight rounding schemes using output error as the optimization objective. This novel rounding scheme flips to a direction opposite the original, such as rounding 3.2 up to 4.0 rather than to the nearest 3.0. Although this may introduce greater errors for each element, it can ultimately reduce the final output error, allowing for quantization to 4 bits or even lower. Notably, while they adopt a new rounding scheme for weight quantization, these methods continue to employ the rounding-to-nearest quantization for activations.",
+    "head": "The operation of rounding-to-nearest is commonplace in both weights and activations quantization, aiming to minimize per-value rounding errors. However, recent works (Nagel et al. 2020; Li et al. 2021; Wei et al. 2022) have unveiled that rounding weights to the nearest integers is suboptimal for the final output error, also referred to as the dot-product error. In contrast, they propose learning weight rounding schemes using output error as the optimization objective. This novel rounding scheme flips to a direction opposite the original, such as rounding 3.2 up to 4.0 rather than to the nearest 3.0. Although this may introduce greater errors for each element, it can ultimately reduce the final output error, allowing for quantization to 4 bits or even lower. Notably, while they adopt a new rounding scheme for weight quantization, these methods continue to employ the rounding-to-nearest quantization for activations.",
+    "tokens": 203,
+    "spans": [
+      [
+        0,
+        143
+      ],
+      [
+        143,
+        179
+      ],
+      [
+        179,
+        195
+      ],
+      [
+        195,
+        212
+      ],
+      [
+        212,
+        363
+      ],
+      [
+        363,
+        472
+      ],
+      [
+        472,
+        606
+      ],
+      [
+        606,
+        767
+      ],
+      [
+        767,
+        927
+      ]
+    ]
+  },
+  {
+    "example": "2505.05495:1",
+    "rank": 1,
+    "paragraph_index": 5,
+    "full": "In summary, our contributions are as follows: \u2022 We propose the Persistent Embodied World Models, an embodied world model system which incorporates 3D memory into video diffusion models, enabling persistent video generation. \u2022 We empirically demonstrate that our model offers significant improvement for both the visual quality and consistency of video generation. \u2022 We show how our model can be used in downstream embodied application such as planning and policy training.",
+    "head": "In summary, our contributions are as follows: \u2022 We propose the Persistent Embodied World Models, an embodied world model system which incorporates 3D memory into video diffusion models, enabling persistent video generation. \u2022 We empirically demonstrate that our model offers significant improvement for both the visual quality and consistency of video generation. \u2022 We show how our model can be used in downstream embodied application such as planning and policy training.",
+    "tokens": 82,
+    "spans": [
+      [
+        0,
+        223
+      ],
+      [
+        223,
+        363
+      ],
+      [
+        363,
+        472
+      ]
+    ]
+  },
+  {
+    "example": "2505.05495:1",
+    "rank": 2,
+    "paragraph_index": 26,
+    "full": "To enable an agent to accurately choose actions in an environment, we can combine our model with model predictive control. Given a reward function r(s) that the agent is optimizing, we can optimize an action a\u2217= arg max which we then execute in the environment. The above optimization objective searches for sequences of actions a so that the image observations in the generated video V from our method maximizes the reward function r(s). When optimizing Equation 5, we can either use sampled action chunks from a pre-trained policy [22] or directly search in the space of the actions using optimization methods such as the cross entropy method [9]. In comparison to directly learning a policy, using MPC to obtain actions enables the agent to more precisely select actions subject to the dynamics of the world, where the addition of memory in our model enables more faithful optimization in partially observable embodied environments.",
+    "head": "To enable an agent to accurately choose actions in an environment, we can combine our model with model predictive control. Given a reward function r(s) that the agent is optimizing, we can optimize an action a\u2217= arg max which we then execute in the environment. The above optimization objective searches for sequences of actions a so that the image observations in the generated video V from our method maximizes the reward function r(s). When optimizing Equation 5, we can either use sampled action chunks from a pre-trained policy [22] or directly search in the space of the actions using optimization methods such as the cross entropy method [9]. In comparison to directly learning a policy, using MPC to obtain actions enables the agent to more precisely select actions subject to the dynamics of the world, where the addition of memory in our model enables more faithful optimization in partially observable embodied environments.",
+    "tokens": 174,
+    "spans": [
+      [
+        0,
+        122
+      ],
+      [
+        122,
+        261
+      ],
+      [
+        261,
+        438
+      ],
+      [
+        438,
+        649
+      ],
+      [
+        649,
+        935
+      ]
+    ]
+  },
+  {
+    "example": "2505.05495:1",
+    "rank": 3,
+    "paragraph_index": 0,
+    "full": "The ability to simulate the effects of future actions on the world is a crucial ability of intelligent embodied agents, enabling agents to anticipate the effects of their actions and make plans accordingly. While a large body of existing work has explored how to construct such world models using video models, they are often myopic in nature, without any memory of a scene not captured by currently observed images, preventing agents from making consistent longhorizon plans in complex environments where many parts of the scene are partially observed. We introduce a new persistent embodied world model with an explicit memory of previously generated content, enabling much more consistent long-horizon simulation. During generation time, our video diffusion model predicts RGB-D video of the future observations of the agent. This generation is then aggregated into a persistent 3D map of the environment. By conditioning the video model on this 3D spatial map, we illustrate how this enables video world models to faithfully simulate both seen and unseen parts of the world. Finally, we illustrate the efficacy of such a world model in downstream embodied applications, enabling effective planning and policy learning.",
+    "head": "The ability to simulate the effects of future actions on the world is a crucial ability of intelligent embodied agents, enabling agents to anticipate the effects of their actions and make plans accordingly. While a large body of existing work has explored how to construct such world models using video models, they are often myopic in nature, without any memory of a scene not captured by currently observed images, preventing agents from making consistent longhorizon plans in complex environments where many parts of the scene are partially observed. We introduce a new persistent embodied world model with an explicit memory of previously generated content, enabling much more consistent long-horizon simulation. During generation time, our video diffusion model predicts RGB-D video of the future observations of the agent. This generation is then aggregated into a persistent 3D map of the environment. By conditioning the video model on this 3D spatial map, we illustrate how this enables video world models to faithfully simulate both seen and unseen parts of the world. Finally, we illustrate the efficacy of such a world model in downstream embodied applications, enabling effective planning and policy learning.",
+    "tokens": 216,
+    "spans": [
+      [
+        0,
+        206
+      ],
+      [
+        206,
+        553
+      ],
+      [
+        553,
+        716
+      ],
+      [
+        716,
+        828
+      ],
+      [
+        828,
+        908
+      ],
+      [
+        908,
+        1078
+      ],
+      [
+        1078,
+        1222
+      ]
+    ]
+  },
+  {
+    "example": "2309.10711:4",
+    "rank": 1,
+    "paragraph_index": 45,
+    "full": "Fine-grained Visual Generation In Table 3, we report the FID metric for evaluating the quality of generated images. They show that the quality of generated images by our model can be improved when utilizing the StylwSwin generator, which is a state-of-the-art ViT-based generator. When using the same DCGAN generator, our method is still better than the baseline SVEBM on the DeepFashion dataset and comparable FID scores on the CUB dataset. Besides, part of the generated images by sampling from the EBM prior p\u03b1(z) are visualized in Fig. 5. Our model could generate photo-realistic images with high resolution (256 \u00d7 256), which is practically nontrivial for JEM to perform MCMC sampling in such a high-dimensional space.",
+    "head": "Fine-grained Visual Generation In Table 3, we report the FID metric for evaluating the quality of generated images. They show that the quality of generated images by our model can be improved when utilizing the StylwSwin generator, which is a state-of-the-art ViT-based generator. When using the same DCGAN generator, our method is still better than the baseline SVEBM on the DeepFashion dataset and comparable FID scores on the CUB dataset. Besides, part of the generated images by sampling from the EBM prior p\u03b1(z) are visualized in Fig. 5. Our model could generate photo-realistic images with high resolution (256 \u00d7 256), which is practically nontrivial for JEM to perform MCMC sampling in such a high-dimensional space.",
+    "tokens": 166,
+    "spans": [
+      [
+        0,
+        115
+      ],
+      [
+        115,
+        280
+      ],
+      [
+        280,
+        441
+      ],
+      [
+        441,
+        539
+      ],
+      [
+        539,
+        542
+      ],
+      [
+        542,
+        723
+      ]
+    ]
+  },
+  {
+    "example": "2309.10711:4",
+    "rank": 2,
+    "paragraph_index": 0,
+    "full": "Fine-grained open-set recognition (FineOSR) aims to recognize images belonging to classes with subtle appearance differences while rejecting images of unknown classes. A recent trend in OSR shows the benefit of generative models to discriminative unknown detection. As a type of generative model, energy-based models (EBM) are the potential for hybrid modeling of generative and discriminative tasks. However, most existing EBMs suffer from density estimation in high-dimensional space, which is critical to recognizing images from fine-grained classes. In this paper, we explore the low-dimensional latent space with energy-based prior distribution for OSR in a fine-grained visual world. Specifically, based on the latent space EBM, we propose an attribute-aware information bottleneck (AIB), a residual attribute feature aggregation (RAFA) module, and an uncertainty-based virtual outlier synthesis (UVOS) module to improve the expressivity, granularity, and density of the samples in fine-grained classes, respectively. Our method is flexible to take advantage of recent vision transformers for powerful visual classification and generation. The method is validated on both fine-grained and general visual classification datasets while preserving the capability of generating photo-realistic fake images with high resolution.",
+    "head": "Fine-grained open-set recognition (FineOSR) aims to recognize images belonging to classes with subtle appearance differences while rejecting images of unknown classes. A recent trend in OSR shows the benefit of generative models to discriminative unknown detection. As a type of generative model, energy-based models (EBM) are the potential for hybrid modeling of generative and discriminative tasks. However, most existing EBMs suffer from density estimation in high-dimensional space, which is critical to recognizing images from fine-grained classes. In this paper, we explore the low-dimensional latent space with energy-based prior distribution for OSR in a fine-grained visual world. Specifically, based on the latent space EBM, we propose an attribute-aware information bottleneck (AIB), a residual attribute feature aggregation (RAFA) module, and an uncertainty-based virtual outlier synthesis (UVOS) module to improve the expressivity, granularity, and density of the samples in fine-grained classes, respectively. Our method is flexible to take advantage of recent vision transformers for powerful visual classification and generation. The method is validated on both fine-grained and general visual classification datasets while preserving the capability of generating photo-realistic fake images with high resolution.",
+    "tokens": 243,
+    "spans": [
+      [
+        0,
+        167
+      ],
+      [
+        167,
+        265
+      ],
+      [
+        265,
+        400
+      ],
+      [
+        400,
+        553
+      ],
+      [
+        553,
+        689
+      ],
+      [
+        689,
+        1023
+      ],
+      [
+        1023,
+        1145
+      ],
+      [
+        1145,
+        1329
+      ]
+    ]
+  },
+  {
+    "example": "2309.10711:4",
+    "rank": 3,
+    "paragraph_index": 38,
+    "full": "Image Generation To generate photo-realistic images, our model can achieve this by sampling the features in the latent space as the input of the trained generator. In practice, the sampling can be performed in three ways, i.e., 1) random sampling from N(0, 1), 2) sampling from the variational posterior distribution q\u03c6(z|x) by reparametrization trick given an input image x, and 3) sampling from the energy-based prior distribution p\u03b1(z) by the SGLD sampler. We empirically found that sampling from energybased prior produces the most realistic images.",
+    "head": "Image Generation To generate photo-realistic images, our model can achieve this by sampling the features in the latent space as the input of the trained generator. In practice, the sampling can be performed in three ways, i.e., 1) random sampling from N(0, 1), 2) sampling from the variational posterior distribution q\u03c6(z|x) by reparametrization trick given an input image x, and 3) sampling from the energy-based prior distribution p\u03b1(z) by the SGLD sampler. We empirically found that sampling from energybased prior produces the most realistic images.",
+    "tokens": 123,
+    "spans": [
+      [
+        0,
+        163
+      ],
+      [
+        163,
+        459
+      ],
+      [
+        459,
+        553
+      ]
+    ]
+  },
+  {
+    "example": "2508.20604:3",
+    "rank": 1,
+    "paragraph_index": 49,
+    "full": "\u2022 Multimodality (MModality). For one text description, we generate 30 motion sequences forming 10 pairs of motion. We extract motion features and compute the average Euclidean distances of the pairs. We finally report the average over all the text descriptions. Experimental Settings. We implemented our Diverse-T2M in PyTorch [56] by performing all experiments on 1\u00d73090 GPUs. In our experiments, the downsampling rate of encoder and the residual lay number are set to 4 and 6 respectively. The size of codebook is 512 \u00d7 512, i.e., 512 512-dimension dictionary vectors. Following [47], [14], [15], the dataset HumanML3D and KIT-ML are extracted into motion features with dimensions 263 and 251 respectively, which related to local joints position, velocity, and rotations in root space as well as global translation and rotations. The features are calculated from SMPL [45] joints. And the joint number for these two datasets is set to 22 and 21. During inference, the mixing ratio w for the generation of the noise signal and text signal results is set to 3. During training, the KL divergence is multiplied by 1e-5 when supervised.",
+    "head": "\u2022 Multimodality (MModality). For one text description, we generate 30 motion sequences forming 10 pairs of motion. We extract motion features and compute the average Euclidean distances of the pairs. We finally report the average over all the text descriptions. Experimental Settings. We implemented our Diverse-T2M in PyTorch [56] by performing all experiments on 1\u00d73090 GPUs. In our experiments, the downsampling rate of encoder and the residual lay number are set to 4 and 6 respectively. The size of codebook is 512 \u00d7 512, i.e., 512 512-dimension dictionary vectors. Following [47], [14], [15], the dataset HumanML3D and KIT-ML are extracted into motion features with dimensions 263 and 251 respectively, which related to local joints position, velocity, and rotations in root space as well as global translation and rotations. The features are calculated from SMPL [45] joints. And the joint number for these two datasets is set to 22 and 21. During inference, the mixing ratio w for the generation of the noise signal",
+    "tokens": 283,
+    "spans": [
+      [
+        0,
+        28
+      ],
+      [
+        28,
+        114
+      ],
+      [
+        114,
+        199
+      ],
+      [
+        199,
+        261
+      ],
+      [
+        261,
+        284
+      ],
+      [
+        284,
+        377
+      ],
+      [
+        377,
+        491
+      ],
+      [
+        491,
+        570
+      ],
+      [
+        570,
+        831
+      ],
+      [
+        831,
+        882
+      ],
+      [
+        882,
+        947
+      ],
+      [
+        947,
+        1060
+      ],
+      [
+        1060,
+        1134
+      ]
+    ]
+  },
+  {
+    "example": "2508.20604:3",
+    "rank": 2,
+    "paragraph_index": 29,
+    "full": "Similar to classifier-free diffusion guidance, we fuse the probability distributions obtained from the text signal and the noise signal as follows: w is the fusion weight, which can balance the diversity and semantic consistency with text description. Then, we select the code sequence {ci}T/l i=1 that matches the text signal through the probability distribution I.",
+    "head": "Similar to classifier-free diffusion guidance, we fuse the probability distributions obtained from the text signal and the noise signal as follows: w is the fusion weight, which can balance the diversity and semantic consistency with text description. Then, we select the code sequence {ci}T/l i=1 that matches the text signal through the probability distribution I.",
+    "tokens": 68,
+    "spans": [
+      [
+        0,
+        251
+      ],
+      [
+        251,
+        366
+      ]
+    ]
+  },
+  {
+    "example": "2508.20604:3",
+    "rank": 3,
+    "paragraph_index": 60,
+    "full": "Effectiveness of Noise Signal. Table III shows that the noise signal can significantly improve the generation diversity while maintaining a high level of text control accuracy(+2.143 MultiModality for VQ-VAE setting and + 2.085 MultiModality for RVQ-VAE setting). Diversity must be carried by diverse information, and noise can assume such a random source of information, for example, in diffusion-based methods, the input noise is sampled randomly, which keeps the generated images diverse. As an example, when we design diverse-T2M to generate thirty motions for the same text that match its description, although the text signals are all the same, the noise signals are different for each inference, and the noise carries a diversity of information carriers. As an example, when we design diverse-T2M to generate thirty motions for the same text that match its description, although the text signals are all the same, the noise signals are different for each inference, and the noise carries the diversity of information carriers, which enables the thirty inference to generate motions that are diverse and match the text description.",
+    "head": "Effectiveness of Noise Signal. Table III shows that the noise signal can significantly improve the generation diversity while maintaining a high level of text control accuracy(+2.143 MultiModality for VQ-VAE setting and + 2.085 MultiModality for RVQ-VAE setting). Diversity must be carried by diverse information, and noise can assume such a random source of information, for example, in diffusion-based methods, the input noise is sampled randomly, which keeps the generated images diverse. As an example, when we design diverse-T2M to generate thirty motions for the same text that match its description, although the text signals are all the same, the noise signals are different for each inference, and the noise carries a diversity of information carriers. As an example, when we design diverse-T2M to generate thirty motions for the same text that match its description, although the text signals are all the same, the noise signals are different for each inference, and the noise carries the diversity of information carriers, which enables the thirty inference to generate motions that are diverse and match the text description.",
+    "tokens": 225,
+    "spans": [
+      [
+        0,
+        30
+      ],
+      [
+        30,
+        263
+      ],
+      [
+        263,
+        491
+      ],
+      [
+        491,
+        761
+      ],
+      [
+        761,
+        1137
+      ]
+    ]
+  },
+  {
+    "example": "2202.00908:3",
+    "rank": 1,
+    "paragraph_index": 16,
+    "full": "For the forgery detection tasks, large natural image datasets required to train CNNs, are not available (except for face forgeries in the deepfake domain). Hence, we generate synthetic datasets for inpainting and copy-move forgery using COCO dataset. Fig. 1 shows some synthetically generated images. COCO (Common Object in Context) dataset is publicly available for multiple purpose tasks in computer vision such as object detection, semantic segmentation, and key-point detection [15]. To generate our forgery dataset, we use the pixel-level object mask information provided in the COCO data.",
+    "head": "For the forgery detection tasks, large natural image datasets required to train CNNs, are not available (except for face forgeries in the deepfake domain). Hence, we generate synthetic datasets for inpainting and copy-move forgery using COCO dataset. Fig. 1 shows some synthetically generated images. COCO (Common Object in Context) dataset is publicly available for multiple purpose tasks in computer vision such as object detection, semantic segmentation, and key-point detection [15]. To generate our forgery dataset, we use the pixel-level object mask information provided in the COCO data.",
+    "tokens": 119,
+    "spans": [
+      [
+        0,
+        155
+      ],
+      [
+        155,
+        250
+      ],
+      [
+        250,
+        255
+      ],
+      [
+        255,
+        300
+      ],
+      [
+        300,
+        487
+      ],
+      [
+        487,
+        594
+      ]
+    ]
+  },
+  {
+    "example": "2202.00908:3",
+    "rank": 2,
+    "paragraph_index": 6,
+    "full": "\u2013 We first use an in-house convolutional neural network (CNN) to classify forged and real images, separately for copy-move forgery and inpainting forgeries. We then use it for an integrated forgery detection, without much drop in performance. \u2013 Further, via Gradient Class Activation Map (Grad-CAM) we interpret the forgery detection by this network, and show that the heat maps correctly detect the locations of forgeries, even in cases of relatively small forged regions. We believe that this analysis is important as it makes the forgery detection approach more reliable.",
+    "head": "\u2013 We first use an in-house convolutional neural network (CNN) to classify forged and real images, separately for copy-move forgery and inpainting forgeries. We then use it for an integrated forgery detection, without much drop in performance. \u2013 Further, via Gradient Class Activation Map (Grad-CAM) we interpret the forgery detection by this network, and show that the heat maps correctly detect the locations of forgeries, even in cases of relatively small forged regions. We believe that this analysis is important as it makes the forgery detection approach more reliable.",
+    "tokens": 114,
+    "spans": [
+      [
+        0,
+        156
+      ],
+      [
+        156,
+        242
+      ],
+      [
+        242,
+        473
+      ],
+      [
+        473,
+        574
+      ]
+    ]
+  },
+  {
+    "example": "2202.00908:3",
+    "rank": 3,
+    "paragraph_index": 15,
+    "full": "For this purpose, we use a forged dataset that we synthesize ourselves. We then use an in-house convolutional neural network (CNN) for classification, and finally employ Grad-CAM to interpret the results, which also yields approximate forgery locations. We describe these in the three subsections below:",
+    "head": "For this purpose, we use a forged dataset that we synthesize ourselves. We then use an in-house convolutional neural network (CNN) for classification, and finally employ Grad-CAM to interpret the results, which also yields approximate forgery locations. We describe these in the three subsections below:",
+    "tokens": 60,
+    "spans": [
+      [
+        0,
+        71
+      ],
+      [
+        71,
+        253
+      ],
+      [
+        253,
+        303
+      ]
+    ]
+  },
+  {
+    "example": "2511.18242:2",
+    "rank": 1,
+    "paragraph_index": 11,
+    "full": "We formulate egocentric video reasoning as a sequential decision-making prob- lem, where a multimodal large language model (MLLM) acts as a policy \u03c0\u03b8 parameterized by weights \u03b8. Given a video V and a text prompt X, the policy autoregressively generates a reasoning trajectory where each yt is a generated token. We structure the reasoning trajectory Y into three contiguous segments:",
+    "head": "We formulate egocentric video reasoning as a sequential decision-making prob- lem, where a multimodal large language model (MLLM) acts as a policy \u03c0\u03b8 parameterized by weights \u03b8. Given a video V and a text prompt X, the policy autoregressively generates a reasoning trajectory where each yt is a generated token. We structure the reasoning trajectory Y into three contiguous segments:",
+    "tokens": 79,
+    "spans": [
+      [
+        0,
+        177
+      ],
+      [
+        177,
+        311
+      ],
+      [
+        311,
+        383
+      ]
+    ]
+  },
+  {
+    "example": "2511.18242:2",
+    "rank": 2,
+    "paragraph_index": 3,
+    "full": "We hypothesize that these failures stem not from insufficient visual information but from the lack of explicit mechanisms to validate first-person predictions against broader scene constraints. When a model plans from an egocentric view (e.g., \u201cI will reach for the cup\u201d), it must also assess whether that plan is physically plausible (e.g., \u201ca cup is within arm\u2019s reach on the counter\u201d). Such validation requires reasoning about scene layout, object affordances, and spatial relationships from a complementary third-person perspective. Recent work suggests that MLLMs can reason across viewpoints, demonstrating perspective-taking and perspective transformation abilities [4,23,50]. For instance, given a first-person video, a model may reinterpret the scene from an external observer\u2019s perspective (e.g., \u201cA person is reaching toward a cup on the counter\u201d), indicating the ability to shift between egocentric and exocentric descriptions.",
+    "head": "We hypothesize that these failures stem not from insufficient visual information but from the lack of explicit mechanisms to validate first-person predictions against broader scene constraints. When a model plans from an egocentric view (e.g., \u201cI will reach for the cup\u201d), it must also assess whether that plan is physically plausible (e.g., \u201ca cup is within arm\u2019s reach on the counter\u201d). Such validation requires reasoning about scene layout, object affordances, and spatial relationships from a complementary third-person perspective. Recent work suggests that MLLMs can reason across viewpoints, demonstrating perspective-taking and perspective transformation abilities [4,23,50]. For instance, given a first-person video, a model may reinterpret the scene from an external observer\u2019s perspective (e.g., \u201cA person is reaching toward a cup on the counter\u201d), indicating the ability to shift between egocentric and exocentric descriptions.",
+    "tokens": 179,
+    "spans": [
+      [
+        0,
+        193
+      ],
+      [
+        193,
+        388
+      ],
+      [
+        388,
+        536
+      ],
+      [
+        536,
+        683
+      ],
+      [
+        683,
+        939
+      ]
+    ]
+  },
+  {
+    "example": "2511.18242:2",
+    "rank": 3,
+    "paragraph_index": 4,
+    "full": "Building on this, we introduce EgoVITA (Egocentric Video Intelligence and Thinking Agent), a framework that decomposes egocentric reasoning into two distinct stages: (1) an egocentric planning stage that predicts a causal sequence of first-person actions, and (2) an exocentric verification stage that audits this plan using third-person reasoning over the same egocentric video, without requiring exocentric input. This separation provides two advantages. First, the planning stage can specialize in egocentric procedural reasoning. Second, by retaining a dedicated verification component grounded in third-person reasoning, the framework preserves exocentric performance and mitigates catastrophic forgetting without requiring synchronized ego-exo video pairs [18].",
+    "head": "Building on this, we introduce EgoVITA (Egocentric Video Intelligence and Thinking Agent), a framework that decomposes egocentric reasoning into two distinct stages: (1) an egocentric planning stage that predicts a causal sequence of first-person actions, and (2) an exocentric verification stage that audits this plan using third-person reasoning over the same egocentric video, without requiring exocentric input. This separation provides two advantages. First, the planning stage can specialize in egocentric procedural reasoning. Second, by retaining a dedicated verification component grounded in third-person reasoning, the framework preserves exocentric performance and mitigates catastrophic forgetting without requiring synchronized ego-exo video pairs [18].",
+    "tokens": 145,
+    "spans": [
+      [
+        0,
+        415
+      ],
+      [
+        415,
+        456
+      ],
+      [
+        456,
+        533
+      ],
+      [
+        533,
+        767
+      ]
+    ]
+  },
+  {
+    "example": "2507.05184:4",
+    "rank": 1,
+    "paragraph_index": 44,
+    "full": "Our ablation experiments study the effectiveness of our proposed approach on the Graphene material of Masubuchi et al. [32] classification benchmark as shown in Table 5.",
+    "head": "Our ablation experiments study the effectiveness of our proposed approach on the Graphene material of Masubuchi et al. [32] classification benchmark as shown in Table 5.",
+    "tokens": 36,
+    "spans": [
+      [
+        0,
+        118
+      ],
+      [
+        118,
+        169
+      ]
+    ]
+  },
+  {
+    "example": "2507.05184:4",
+    "rank": 2,
+    "paragraph_index": 23,
+    "full": "t (xt)) is the estimated reflection factor of xt. While A\u22121 t are intractible, we propose novel learnable modules: ColorNorm G\u22121 t to estimate the color factors, e.g., white balance and gamma factors, and SpecInv A\u22121 t to estimate spectrum parameters.",
+    "head": "t (xt)) is the estimated reflection factor of xt. While A\u22121 t are intractible, we propose novel learnable modules: ColorNorm G\u22121 t to estimate the color factors, e.g., white balance and gamma factors, and SpecInv A\u22121 t to estimate spectrum parameters.",
+    "tokens": 62,
+    "spans": [
+      [
+        0,
+        49
+      ],
+      [
+        49,
+        251
+      ]
+    ]
+  },
+  {
+    "example": "2507.05184:4",
+    "rank": 3,
+    "paragraph_index": 43,
+    "full": "Thickness Estimation. To demonstrate the robustness of our proposed approach, we collect and measure real flake instances to evaluate thickness estimation. In general, the domain adaptation for thickness estimation has two folds. First, we quantize the thicknesses of the flakes and adapt the model similarly to flake classification. Then, we train a new linear regression head upon the trained backbone for the thickness estimation. Table 4 illustrates the experimental results of our approach compared to prior methods [41, 48, 19]. In detail, the proposed approach achieves an error of 5.8nm, 9.1nm less than the previous domain adaptation methods.",
+    "head": "Thickness Estimation. To demonstrate the robustness of our proposed approach, we collect and measure real flake instances to evaluate thickness estimation. In general, the domain adaptation for thickness estimation has two folds. First, we quantize the thicknesses of the flakes and adapt the model similarly to flake classification. Then, we train a new linear regression head upon the trained backbone for the thickness estimation. Table 4 illustrates the experimental results of our approach compared to prior methods [41, 48, 19]. In detail, the proposed approach achieves an error of 5.8nm, 9.1nm less than the previous domain adaptation methods.",
+    "tokens": 134,
+    "spans": [
+      [
+        0,
+        21
+      ],
+      [
+        21,
+        155
+      ],
+      [
+        155,
+        229
+      ],
+      [
+        229,
+        333
+      ],
+      [
+        333,
+        433
+      ],
+      [
+        433,
+        534
+      ],
+      [
+        534,
+        651
+      ]
+    ]
+  }
+]

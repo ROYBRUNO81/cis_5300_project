@@ -1,0 +1,73 @@
+[
+  {
+    "example_id": "2505.01761:1",
+    "url": "https://arxiv.org/html/2505.01761v2",
+    "reference": "1",
+    "matched_chars": 100,
+    "status": "table follows prefix"
+  },
+  {
+    "example_id": "2212.03657:3",
+    "url": "https://arxiv.org/html/2212.03657v1",
+    "reference": "1",
+    "matched_chars": 73,
+    "status": "eligible",
+    "context": "Pre-train w/o external MT data: Fairseq S2T \u2032 20 [ 14 ], average BLEU 24.8\nPre-train w/o external MT data: XSTNet \u2032 21 [ 1 ], average BLEU 27.5\nPre-train w/o external MT data: TDA \u2032 21 [ 15 ], average BLEU 27.2\nPre-train w/o external MT data: Revisit ST \u2032 22 [ 16 ], average BLEU 25.2\nPre-train w/o external MT data: STEMM \u2032 22 [ 12 ], average BLEU 27.5\nPre-train w/o external MT data: W2V2-Transformer, average BLEU 26.7\nPre-train w/o external MT data: M 3 ST, average BLEU 28.6\nPre-train w/ external MT data: XSTNet \u2032 21 [ 1 ], average BLEU 28.8\nPre-train w/ external MT data: M 3 ST, average BLEU 29.9",
+    "rows_selected": 3,
+    "rows_available": 18
+  },
+  {
+    "example_id": "2412.14964:4",
+    "url": "https://arxiv.org/html/2412.14964v2",
+    "reference": "3",
+    "matched_chars": 100,
+    "status": "eligible",
+    "context": "Base Model: Llama-3-8B-Instruct: PD, expert 8B, teacher 8B, Amazon correctness (%) 86.1\nBase Model: Llama-3-8B-Instruct: PD, expert 70B, teacher 8B, Amazon correctness (%) 84.8\nBase Model: Llama-3-8B-Instruct: PD, expert 70B, teacher 70B, Amazon correctness (%) 84.0\nBase Model: Llama-3-8B-Instruct: PD, expert 72B (Qwen2.5), teacher 8B, Amazon correctness (%) 84.8\nBase Model: Llama-3-8B-Instruct: SFT, expert 8B, teacher \u2013, Amazon correctness (%) 75.9\nBase Model: Llama-3-8B-Instruct: SFT, expert 70B, teacher \u2013, Amazon correctness (%) 75.6\nBase Model: Llama-3-8B-Instruct: SFT, expert 72B (Qwen2.5), teacher \u2013, Amazon correctness (%) 74.2",
+    "rows_selected": 4,
+    "rows_available": 22
+  },
+  {
+    "example_id": "2305.08018:3",
+    "url": "https://arxiv.org/html/2305.08018v2",
+    "reference": "1",
+    "matched_chars": 96,
+    "status": "eligible",
+    "context": "GCN: Peptides-func AP 0.5930 \u00b10.0023, Peptides-struct MAE 0.3496 \u00b10.0013\nGCN + \\mathrm{DRew}: Peptides-func AP 0.6996 \u00b10.0076, Peptides-struct MAE 0.2781 \u00b10.0028\nGINE: Peptides-func AP 0.5498 \u00b10.0079, Peptides-struct MAE 0.3547 \u00b10.0045\nGINE + \\mathrm{DRew}: Peptides-func AP 0.6940 \u00b10.0074, Peptides-struct MAE 0.2882 \u00b10.0025\nGatedGCN + \\mathrm{DRew}: Peptides-func AP 0.6733 \u00b10.0094, Peptides-struct MAE 0.2699 \u00b10.0018",
+    "rows_selected": 2,
+    "rows_available": 6
+  },
+  {
+    "example_id": "2501.10736:2",
+    "url": "https://arxiv.org/html/2501.10736v3",
+    "reference": "V",
+    "matched_chars": 100,
+    "status": "eligible",
+    "context": "Labeled ratio 1%, model OnlySup, mIoU / mF1 / Kappa: 62.21 / 76.58 / 0.6531\nLabeled ratio 1%, model CutMix [ 62 ], mIoU / mF1 / Kappa: 47.52 / 64.21 / 0.5121\nLabeled ratio 1%, model CCT [ 43 ], mIoU / mF1 / Kappa: 55.59 / 71.34 / 0.5761\nLabeled ratio 1%, model Our (MUCA), mIoU / mF1 / Kappa: 71.33 / 82.92 / 0.7880\nLabeled ratio 5%, model OnlySup, mIoU / mF1 / Kappa: 72.01 / 83.10 / 0.7371",
+    "rows_selected": 3,
+    "rows_available": 35
+  },
+  {
+    "example_id": "2511.18242:4",
+    "url": "https://arxiv.org/html/2511.18242v3",
+    "reference": "4",
+    "matched_chars": 100,
+    "status": "table follows prefix"
+  },
+  {
+    "example_id": "2510.25772:3",
+    "url": "https://arxiv.org/html/2510.25772v1",
+    "reference": "1",
+    "matched_chars": 100,
+    "status": "table follows prefix"
+  },
+  {
+    "example_id": "2507.05184:4",
+    "url": "https://arxiv.org/html/2507.05184v1",
+    "reference": "5",
+    "matched_chars": 100,
+    "status": "eligible",
+    "context": "Graphene classification, source transform off, entropy loss on, neighbor regularization off: color normalization off, accuracy 73.5%; color normalization on, accuracy 79.7%.\nGraphene classification, source transform on, entropy loss on, neighbor regularization off: color normalization off, accuracy 80.2%; color normalization on, accuracy 84.3%.\nGraphene classification, source transform on, entropy loss on, neighbor regularization on: color normalization off, accuracy 83.4%; color normalization on, accuracy 87.6%.",
+    "rows_selected": 7,
+    "rows_available": 7
+  }
+]

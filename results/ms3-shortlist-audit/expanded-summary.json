@@ -1,0 +1,15 @@
+{
+  "n_missing_claims": 27,
+  "n_papers": 17,
+  "n_paragraphs": 475,
+  "coverage_by_bm25_depth": {
+    "1": 0,
+    "3": 1,
+    "5": 3,
+    "10": 3
+  },
+  "all_earlier_complete_support_found": 3,
+  "no_complete_support_found": 24,
+  "supported_claims_lost_to_head_cap": 0,
+  "scope": "Earlier extracted paragraphs only; one AI reviewer; negative findings are search judgments, not proof of absence."
+}

@@ -1,0 +1,14 @@
+{
+  "method": "dense_fragment",
+  "sentence_window": 2,
+  "top_k": 1,
+  "context_tokens": 256,
+  "max_input_tokens": 2048,
+  "n": 150,
+  "input_sha256": "ec73d2b5c1b9fe93945dc65563fab4e6192e96966ef71249addd4b9028bd1021",
+  "output_sha256": "1fdf823651f175df069b0c1f06742881ac80f6e22afbbade611da99d7498ec99",
+  "script_sha256": "c280e35d001561babaa3969d425101a456b421d5578e2d6eccedf6a39c71c1e9",
+  "dense_model": "intfloat/e5-small-v2",
+  "dense_revision": "ffb93f3bd4047442299a41ebb6fa998a38507c52",
+  "tokenizer_revision": "8faed761d45a263340a0528343f099c05c9a4323"
+}

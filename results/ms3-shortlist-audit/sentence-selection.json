@@ -1,0 +1,138 @@
+[
+  {
+    "example": "2202.00908:3",
+    "selected_rank": 1,
+    "paragraph_index": 16,
+    "sentence_start": 155,
+    "sentence_end": 250,
+    "selected_context": "For the forgery detection tasks, large natural image datasets required to train CNNs, are not available (except for face forgeries in the deepfake domain). Hence, we generate synthetic datasets for inpainting and copy-move forgery using COCO dataset. Fig."
+  },
+  {
+    "example": "2208.11945:2",
+    "selected_rank": 1,
+    "paragraph_index": 0,
+    "sentence_start": 1070,
+    "sentence_end": 1161,
+    "selected_context": " the activation value to change the activation rounding by the adaptive border. To deal with the runtime overhead, we use a coarse-grained version of the border function. Finally, we introduce our framework to optimize the border function."
+  },
+  {
+    "example": "2212.03657:1",
+    "selected_rank": 1,
+    "paragraph_index": 0,
+    "sentence_start": 211,
+    "sentence_end": 354,
+    "selected_context": " It\u2019s well known that data augmentation is an efficient method to improve performance for many tasks by enlarging the dataset. In this paper, we propose Mix at three levels for Speech Translation (M3ST) method to increase the diversity of the augmented training corpus. Specifically, we conduct two phases of fine-tuning based on a pretrained model using external machine translation (MT) data."
+  },
+  {
+    "example": "2303.02421:3",
+    "selected_rank": 1,
+    "paragraph_index": 23,
+    "sentence_start": 233,
+    "sentence_end": 484,
+    "selected_context": " Like, the plots for the Influenza A Virus dataset are reported in Figure 4. We can observe that for Spike2Vec and Minimizer based plots , the addition of GANs-based features is causing two big clusters along with the small scattered clusters for each, unlike their original t-SNEs which only consist of small scattered groups."
+  },
+  {
+    "example": "2305.07892:2",
+    "selected_rank": 1,
+    "paragraph_index": 36,
+    "sentence_start": 87,
+    "sentence_end": 232,
+    "selected_context": "Eq.(7) presents a quantitative formulation of distribution shift between S and Q [117]. To capture connectivity of the data distribution, we further introduce the expansion property [117], [118] on the mixed distribution S \u222aQ below:"
+  },
+  {
+    "example": "2309.10711:4",
+    "selected_rank": 3,
+    "paragraph_index": 38,
+    "sentence_start": 163,
+    "sentence_end": 459,
+    "selected_context": "Image Generation To generate photo-realistic images, our model can achieve this by sampling the features in the latent space as the input of the trained generator. In practice, the sampling can be performed in three ways, i.e., 1) random sampling from N(0, 1), 2) sampling from the variational posterior distribution q\u03c6(z|x) by reparametrization trick given an input image x, and 3) sampling from the energy-based prior distribution p\u03b1(z) by the SGLD sampler. We empirically found that sampling from energybased prior produces the most realistic images."
+  },
+  {
+    "example": "2310.20470:0",
+    "selected_rank": 1,
+    "paragraph_index": 11,
+    "sentence_start": 445,
+    "sentence_end": 748,
+    "selected_context": " As shown in Table 1, we observe a substantial performance gap between 25% and 35% in Match Error Rate (MER) and Character Error Rate (CER) when the models were trained and evaluated on different data sets. Even if both data sets claim to cover the same language pair (i.e., MandarinEnglish), our results indicate that the CSW data collected from one region (e.g., Hong Kong) does not represent the CSW data collected from another region (e.g., Singapore) and ignoring this variation leads to system failures."
+  },
+  {
+    "example": "2407.00571:3",
+    "selected_rank": 1,
+    "paragraph_index": 79,
+    "sentence_start": 74,
+    "sentence_end": 246,
+    "selected_context": "Now, note that C(\u03bc\u2217) consists of all directed paths P where \u2211t\u2208P \u03bc2 t = 1. We can use the same dynamic program to show that C(\u03bc\u2217) simply contains all paths in a subgraph S\u2032 of S that start in a source set src(S\u2032) and end in a target set dest(S\u2032). For each node t \u2208[T ], let Vt be the maximum value of \u2211s\u2208P \u03bc2 s over any directed path P ending at t."
+  },
+  {
+    "example": "2412.14461:0",
+    "selected_rank": 1,
+    "paragraph_index": 1,
+    "sentence_start": 1185,
+    "sentence_end": 1295,
+    "selected_context": " First, we propose a regression-based methodology to establish backup open-weight models, which are permanently accessible. Every tested task has at least one open-weight model with no statistically detectable performance difference. Second, we quantify the upper bound of annotation quality attainable from the current set of available models by proposing a routing procedure that selectively sends low-confidence items to auxiliary models, revealing when model aggregation improves performance and when that may adversely affect label- ing quality."
+  },
+  {
+    "example": "2502.11175:2",
+    "selected_rank": 3,
+    "paragraph_index": 4,
+    "sentence_start": 152,
+    "sentence_end": 474,
+    "selected_context": "To address these questions, we present a comprehensive evaluation of language preferences throughout the entire mRAG pipeline across multiple languages. To systematically investigate the language preference problem of multilingual retrievers, we propose MultiLingualRankShift (MLRS), a novel metric that quantifies language preference at the retriever level by measuring the shift in document rankings when non-query-language passages are translated into the query language. Our extensive experiments with diverse language combinations demonstrate that the retriever strongly prefers documents that are in high-resource languages and also share the same language as the query, confirming the presence of significant preference (\u00a74)."
+  },
+  {
+    "example": "2503.11842:0",
+    "selected_rank": 2,
+    "paragraph_index": 6,
+    "sentence_start": 2252,
+    "sentence_end": 2323,
+    "selected_context": " (2025). Specifically, during in-context learning, the query is unlabeled (e.g. math problem to solve), but we are provided with related examples and associated labels (e.g."
+  },
+  {
+    "example": "2505.05495:1",
+    "selected_rank": 1,
+    "paragraph_index": 5,
+    "sentence_start": 363,
+    "sentence_end": 472,
+    "selected_context": " \u2022 We empirically demonstrate that our model offers significant improvement for both the visual quality and consistency of video generation. \u2022 We show how our model can be used in downstream embodied application such as planning and policy training."
+  },
+  {
+    "example": "2506.15969:1",
+    "selected_rank": 2,
+    "paragraph_index": 18,
+    "sentence_start": 15,
+    "sentence_end": 74,
+    "selected_context": "1\u20dd\u2013 6\u20ddfrom Fig. 3(a) in both the input prompt and output CoT shown in Fig. 3(b)."
+  },
+  {
+    "example": "2506.16404:1",
+    "selected_rank": 1,
+    "paragraph_index": 2,
+    "sentence_start": 260,
+    "sentence_end": 675,
+    "selected_context": "Graph generative models have shown strong potential in diverse applications, including drug discovery (Mercado et al., 2020; Vignac et al., 2023b), finance (Li et al., 2023), social network modeling (Tsai et al., 2023), and medicine (Nikolentzos et al., 2023). However, most generative models focus on undirected graphs (Liao et al., 2019; Martinkus et al., 2022; Vignac et al., 2023a; Siraudin et al., 2024; Xu et al., 2024; Eijkelboom et al., 2024; Qin et al., 2025a), with only limited efforts on directed settings where recent works propose auto-regressive models for DAGs (Zhang et al., 2019; Li et al., 2025) and, more recently, for general digraphs (Law et al., 2025). We identify two main factors limiting progress in this direction."
+  },
+  {
+    "example": "2507.05184:4",
+    "selected_rank": 1,
+    "paragraph_index": 44,
+    "sentence_start": 118,
+    "sentence_end": 169,
+    "selected_context": "Our ablation experiments study the effectiveness of our proposed approach on the Graphene material of Masubuchi et al. [32] classification benchmark as shown in Table 5."
+  },
+  {
+    "example": "2508.20604:3",
+    "selected_rank": 2,
+    "paragraph_index": 29,
+    "sentence_start": 0,
+    "sentence_end": 251,
+    "selected_context": "Similar to classifier-free diffusion guidance, we fuse the probability distributions obtained from the text signal and the noise signal as follows: w is the fusion weight, which can balance the diversity and semantic consistency with text description. Then, we select the code sequence {ci}T/l i=1 that matches the text signal through the probability distribution I."
+  },
+  {
+    "example": "2511.18242:2",
+    "selected_rank": 3,
+    "paragraph_index": 4,
+    "sentence_start": 0,
+    "sentence_end": 415,
+    "selected_context": "Building on this, we introduce EgoVITA (Egocentric Video Intelligence and Thinking Agent), a framework that decomposes egocentric reasoning into two distinct stages: (1) an egocentric planning stage that predicts a causal sequence of first-person actions, and (2) an exocentric verification stage that audits this plan using third-person reasoning over the same egocentric video, without requiring exocentric input. This separation provides two advantages."
+  }
+]

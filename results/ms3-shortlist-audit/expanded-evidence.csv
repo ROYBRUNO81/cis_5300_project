@@ -1,0 +1,10 @@
+example,claim,rank,paragraph_index,support_quote,paragraph_tokens,head_256_contains_quote
+2505.05495:1,Simulates interaction trajectories there,3,0,"By conditioning the video model on this 3D spatial map, we illustrate how this enables video world models to faithfully simulate both seen and unseen parts of the world.",216,True
+2505.05495:1,Simulates interaction trajectories there,7,25,"Overall, our model with memory serves as a temporally consistent dynamics model to simulate agent-environment interactions.",56,True
+2511.18242:2,Action outcome can be verified using later visual observations,4,0,one that grounds anticipated actions in subsequent visual observations and another that reinforces consistent third-person verification,262,True
+2511.18242:2,Action outcome can be verified using later visual observations,5,10,encourages visual and temporal alignment between anticipated actions and subsequent visual observations,162,True
+2511.18242:2,Action outcome can be verified using later visual observations,9,5,grounds anticipated actions by encouraging their visual and temporal consistency with subsequent observations,119,True
+2511.18242:2,Action outcome can be verified using later visual observations,11,12,signals encouraging alignment with future visual observations and consistency of third-person validation,81,True
+2507.05184:4,Source transformation maps target distribution into source distribution,4,22,"Once we know these factors, we can transform the xt to xs using Eqn. (6).",112,True
+2507.05184:4,Source transformation maps target distribution into source distribution,7,19,transfer the real image into the source style,97,True
+2507.05184:4,Source transformation maps target distribution into source distribution,34,27,the source-style image xt→s can be generated according to Eqn. (6).,60,True

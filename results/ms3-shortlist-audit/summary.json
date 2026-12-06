@@ -1,0 +1,13 @@
+{
+  "missing_claims": 27,
+  "papers": 17,
+  "candidate_paragraphs": 51,
+  "claim_candidate_pairs": 81,
+  "claims_supported_in_full_top3": 1,
+  "claims_supported_in_top3_heads": 1,
+  "claims_lost_to_head_truncation": 0,
+  "claims_supported_in_original_top1": 0,
+  "claims_supported_after_fixed_sentence_selection": 0,
+  "reviewer": "Single AI reviewer; exploratory development subset",
+  "scope": "BM25 top 3 only. Dense top 3 was not reconstructed."
+}
