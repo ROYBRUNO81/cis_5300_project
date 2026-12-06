@@ -32,7 +32,7 @@ blank until its run is available.
 | Implement one extension to the MS2 baseline | **Hansheng: complete.** BM25 and dense retrieval are two passage selectors within the same retrieval extension. Both use the frozen Qwen baseline. |
 | Evaluate the extension and supply the results | **Hansheng: complete.** Both retrieval methods have predictions, retrieval records, and ROUGE-L and BERTScore on the same 150 test IDs. Three groups of alternatives and their outcomes are documented below. |
 | Submit code and usage Markdown | **Hansheng: ready for team submission.** The branch contains the extension scripts, runnable notebooks, shared settings, and this guide. The code map says which files are required for the main run and which reproduce follow-ups. |
-| Add random and most recent controls | **Sheila: team handoff pending.** The table includes our measured recent control. Add Sheila's separately reproduced controls and provenance when available. The random row remains pending. |
+| Add random and most recent controls | **Sheila: complete.** Seeded random and most recent were both run on the same 150 test IDs with [the controls notebook](notebooks/MS3_Controls_Colab.ipynb). Predictions, scores, and retrieval records are in `results/ms3-controls/`. The recent rerun reproduces the earlier 0.2354 ROUGE-L and selects identical passages. |
 | Submit the report, at most one page | **Bruno: final PDF pending.** Use the three-sentence draft and empirical table below. Add the final control results and check the page count before submission. |
 | Submit a Google Slides link with presenter notes | **Bruno: link and final slides pending.** The six-slide PPTX draft has notes on all six slides and opens with a real example before defining the task. Replace the pending-results slide and verify the Google Slides sharing link and notes after import. |
 
@@ -60,7 +60,7 @@ bootstrap by paper.
 | **BM25 top-1** | **0.2483** | 0.7924 | [original MS3 comparison](results/ms3/test-summary.csv) |
 | E5 dense top-1 | 0.2454 | **0.7929** | [original MS3 comparison](results/ms3/test-summary.csv) |
 | Most recent top-1 | 0.2354 | 0.7905 | [our matched follow-up](results/ms3-hybrid/test-summary.csv) |
-| Seeded random top-1 | Pending | Pending | Sheila's control |
+| Seeded random top-1 | 0.2264 | 0.7884 | [Sheila's controls](results/ms3-controls/test-summary.csv) |
 
 Use the immediate paragraph prefix and one retrieved passage as the
 opening slides example. Then define the 10-, 30-, and 60-word prediction
@@ -213,6 +213,7 @@ and save with outputs. Export and import locally as follows:
 
 | Notebook | Local output folder |
 |---|---|
+| [Controls](notebooks/MS3_Controls_Colab.ipynb) | `results/ms3-controls` |
 | [Top-k](notebooks/MS3_TopK_Colab.ipynb) | `results/ms3-topk` |
 | [Cross encoder](notebooks/MS3_Cross_Encoder_Colab.ipynb) | `results/ms3-cross-encoder` |
 | [Draft guided](notebooks/MS3_Draft_Guided_Colab.ipynb) | `results/ms3-draft` |
