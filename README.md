@@ -20,3 +20,7 @@ here for matched comparisons. Baseline ROUGE-L F1 and BERTScore F1 were
 0.2262 and 0.7865. The simple trigram baseline scored 0.1079 and 0.7137.
 The full MS2 report, simple baseline implementation, and packaging tools
 are on the [ms2 branch](https://github.com/ROYBRUNO81/cis_5300_project/tree/ms2).
+
+## Milestone 4
+
+Retrieval extension final results (LoRA fine-tuning + BM25, 2x2 ablation, test results): [MS4_RETRIEVAL.md](MS4_RETRIEVAL.md).

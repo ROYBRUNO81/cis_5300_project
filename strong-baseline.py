@@ -55,6 +55,9 @@ def main():
     parser.add_argument('--max-new-tokens', type=int, default=256)
     parser.add_argument('--seed', type=int, default=5300)
     parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--adapter', help='MS4: LoRA adapter directory from ms4-finetune.py')
+    parser.add_argument('--repetition-penalty', type=float, default=1.0, help='MS4 decoding sweep')
+    parser.add_argument('--no-repeat-ngram-size', type=int, default=0, help='MS4 decoding sweep')
     args = parser.parse_args()
     rows = [input_only(row) for row in read_jsonl(args.inputs)]
     device = args.device
@@ -68,6 +71,9 @@ def main():
     model = AutoModelForCausalLM.from_pretrained(args.model, revision=args.revision, dtype=dtype,
                                                low_cpu_mem_usage=True, device_map={'': device},
                                                attn_implementation='sdpa')
+    if args.adapter:
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, args.adapter).merge_and_unload()
     model.eval().requires_grad_(False)
     revision = args.revision or getattr(model.config, '_commit_hash', None)
     model_id = args.model
@@ -81,6 +87,14 @@ def main():
               'seed': args.seed, 'inputs_sha256': digest(args.inputs), 'script_sha256': digest(__file__),
               'versions': {package: version(package) for package in ['torch', 'transformers', 'tokenizers']},
               'prompt': 'raw paragraph prefix; no instruction, retrieval, target, or chat template'}
+    # MS4 options are recorded only when used, so MS2/MS3 run configs are unchanged.
+    if args.adapter:
+        config['adapter'] = args.adapter
+        config['adapter_sha256'] = digest(str(Path(args.adapter) / 'adapter_model.safetensors'))
+    if args.repetition_penalty != 1.0:
+        config['repetition_penalty'] = args.repetition_penalty
+    if args.no_repeat_ngram_size:
+        config['no_repeat_ngram_size'] = args.no_repeat_ngram_size
     run_id = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
     predictions = []
     if Path(args.output).exists():
@@ -105,6 +119,8 @@ def main():
         with torch.inference_mode():
             output = model.generate(**encoded, max_new_tokens=args.max_new_tokens,
                                     do_sample=False, num_beams=1, return_dict_in_generate=True,
+                                    repetition_penalty=args.repetition_penalty,
+                                    no_repeat_ngram_size=args.no_repeat_ngram_size,
                                     output_scores=True, pad_token_id=tokenizer.eos_token_id,
                                     stopping_criteria=StoppingCriteriaList([WordBudget(tokenizer, prefix_tokens, row['target_words'])]))
         generated = output.sequences[0, prefix_tokens:].tolist()

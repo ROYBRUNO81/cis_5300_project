@@ -1,0 +1,122 @@
+{
+  "primary_metric": "rougeL_f1",
+  "n": 150,
+  "rougeL_precision": 0.21865307067872147,
+  "rougeL_recall": 0.21760341440268727,
+  "rougeL_f1": 0.21787551149241555,
+  "bertscore_precision": 0.7937043750286102,
+  "bertscore_recall": 0.7795068029562632,
+  "bertscore_f1": 0.786262796719869,
+  "exact_length": 0.9933333333333333,
+  "prediction_words": 30.30666666666667,
+  "empty": 0.0,
+  "by_domain": {
+    "cv": {
+      "n": 50,
+      "rougeL_precision": 0.20495711146165696,
+      "rougeL_recall": 0.20297438267764523,
+      "rougeL_f1": 0.20374009628309786,
+      "bertscore_precision": 0.7873701751232147,
+      "bertscore_recall": 0.7745163595676422,
+      "bertscore_f1": 0.7806877207756042,
+      "exact_length": 0.98,
+      "prediction_words": 30.32,
+      "empty": 0.0
+    },
+    "ml": {
+      "n": 50,
+      "rougeL_precision": 0.24141634575344098,
+      "rougeL_recall": 0.24244869469661368,
+      "rougeL_f1": 0.2417093461592915,
+      "bertscore_precision": 0.8014681434631348,
+      "bertscore_recall": 0.7836974382400512,
+      "bertscore_f1": 0.792171630859375,
+      "exact_length": 1.0,
+      "prediction_words": 29.0,
+      "empty": 0.0
+    },
+    "nlp": {
+      "n": 50,
+      "rougeL_precision": 0.20958575482106642,
+      "rougeL_recall": 0.20738716583380284,
+      "rougeL_f1": 0.20817709203485735,
+      "bertscore_precision": 0.7922748064994812,
+      "bertscore_recall": 0.7803066110610962,
+      "bertscore_f1": 0.7859290385246277,
+      "exact_length": 1.0,
+      "prediction_words": 31.6,
+      "empty": 0.0
+    }
+  },
+  "by_target_words": {
+    "10": {
+      "n": 63,
+      "rougeL_precision": 0.21154876869162584,
+      "rougeL_recall": 0.21133557800224467,
+      "rougeL_f1": 0.21113161220385804,
+      "bertscore_precision": 0.7807441174037872,
+      "bertscore_recall": 0.7736759337167891,
+      "bertscore_f1": 0.776937653147985,
+      "exact_length": 1.0,
+      "prediction_words": 10.0,
+      "empty": 0.0
+    },
+    "30": {
+      "n": 43,
+      "rougeL_precision": 0.24176460344077616,
+      "rougeL_recall": 0.24125158548916006,
+      "rougeL_f1": 0.24129152185082714,
+      "bertscore_precision": 0.8097877738087677,
+      "bertscore_recall": 0.7969627948694451,
+      "bertscore_f1": 0.8031884639762169,
+      "exact_length": 1.0,
+      "prediction_words": 30.0,
+      "empty": 0.0
+    },
+    "60": {
+      "n": 44,
+      "rougeL_precision": 0.20623886877914585,
+      "rougeL_recall": 0.20346710386881342,
+      "rougeL_f1": 0.20464772080531154,
+      "bertscore_precision": 0.7965432405471802,
+      "bertscore_recall": 0.7707962827249006,
+      "bertscore_f1": 0.7830737138336356,
+      "exact_length": 0.9772727272727273,
+      "prediction_words": 59.68181818181818,
+      "empty": 0.0
+    }
+  },
+  "calibration": {
+    "status": "not evaluated: no human acceptability labels supplied"
+  },
+  "confidence_intervals_95": {
+    "rougeL_f1": [
+      0.19435132946794692,
+      0.24359368412348778
+    ],
+    "bertscore_f1": [
+      0.7780022034843763,
+      0.7948203003108502
+    ]
+  },
+  "configuration": {
+    "rouge_stemmer": true,
+    "bertscore": {
+      "model": "distilbert/distilbert-base-uncased",
+      "layers": 5,
+      "idf": false,
+      "rescale_with_baseline": false,
+      "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be"
+    },
+    "bootstrap_papers": 1000,
+    "seed": 5300,
+    "gold_sha256": "ec73d2b5c1b9fe93945dc65563fab4e6192e96966ef71249addd4b9028bd1021",
+    "predictions_sha256": "337f15068afc836e95a33851644e6b51bb4ca8d2ce7817f193434d3defcadd81",
+    "versions": {
+      "rouge-score": "0.1.2",
+      "bert-score": "0.3.13",
+      "transformers": "4.57.3",
+      "torch": "2.14.1+cu130"
+    }
+  }
+}
