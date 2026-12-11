@@ -24,7 +24,7 @@ python strong-baseline.py --inputs data/processed/test.jsonl --output results/st
 python score.py --gold data/processed/test.jsonl --predictions results/strong-test.jsonl --bert-model .models/bertscore --device cuda --output results/strong-test-metrics.json --per-example results/strong-test-scores.jsonl
 ```
 
-Use `--device auto`/`mps`/`cpu` where appropriate. A Colab GPU is recommended; the local 8 GB Mac encountered memory/swap pressure. `notebooks/MS2_Colab.ipynb` runs the complete workflow. `--resume` continues the **same** saved configuration; a changed model, input hash, or script is rejected. Output is saved atomically after each example. Keep outputs before disconnecting Colab. Downloaded weights are not committed.
+Use `--device auto`/`mps`/`cpu` where appropriate. A Colab GPU is recommended; the local 8 GB Mac encountered memory/swap pressure. `notebooks/archive/MS2_Colab.ipynb` runs the complete workflow. `--resume` continues the **same** saved configuration; a changed model, input hash, or script is rejected. Output is saved atomically after each example. Keep outputs before disconnecting Colab. Downloaded weights are not committed.
 
 ## Measured full-test results
 

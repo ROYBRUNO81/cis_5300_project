@@ -6,7 +6,7 @@ Our task is to complete an unfinished scientific paragraph. With the same frozen
 
 * **What was missing?** In the [claim audit](results/ms3-fragment-semantic-audit/ai-audit/README.md), a single AI reviewer scored one continuation per paper. Across the 21 scorable nonpilot dev papers, mean claim recall was 13.9% with prefix only and 25.0% with BM25. This is exploratory evidence.
 * **Would deeper retrieval fix it?** Among 27 claims both missing from the top paragraph and omitted by Qwen, the [expanded search](results/ms3-shortlist-audit/README.md) found complete support for one in the top three and three in the top five. Searching all 475 eligible earlier paragraphs yielded the same three. Some details may occur in source tables or figures.
-* **Would better evidence presentation help?** Five of 150 dev prefixes explicitly referenced an eligible earlier table. In the [matched-row comparison](notebooks/MS3_Matched_Table_Colab.ipynb), labeling which settings were fixed helped 1.5B correctly attribute a graphene accuracy change from 73.5% to 79.7% to color normalization. The next sentence still reversed the transformation direction. Other examples missed comparators or listed scores without expressing the finding. Table row selection was tailored to these dev schemas. Treat graphene as a worked example, with performance across unseen tables still open.
+* **Would better evidence presentation help?** Five of 150 dev prefixes explicitly referenced an eligible earlier table. In the [matched-row comparison](notebooks/archive/MS3_Matched_Table_Colab.ipynb), labeling which settings were fixed helped 1.5B correctly attribute a graphene accuracy change from 73.5% to 79.7% to color normalization. The next sentence still reversed the transformation direction. Other examples missed comparators or listed scores without expressing the finding. Table row selection was tailored to these dev schemas. Treat graphene as a worked example, with performance across unseen tables still open.
 * **Reproduction.** The saved notebooks include outputs. To rebuild the shortlist contexts and obtain the pinned tokenizer, run `python scripts/audit_ms3_shortlist.py` before `python scripts/prepare_ms3_table_comparison.py --matched` from the repository root.
 
 ### Extension 2 confidence preview
@@ -32,7 +32,7 @@ blank until its run is available.
 | Implement one extension to the MS2 baseline | **Hansheng: complete.** BM25 and dense retrieval are two passage selectors within the same retrieval extension. Both use the frozen Qwen baseline. |
 | Evaluate the extension and supply the results | **Hansheng: complete.** Both retrieval methods have predictions, retrieval records, and ROUGE-L and BERTScore on the same 150 test IDs. Three groups of alternatives and their outcomes are documented below. |
 | Submit code and usage Markdown | **Hansheng: ready for team submission.** The branch contains the extension scripts, runnable notebooks, shared settings, and this guide. The code map says which files are required for the main run and which reproduce follow-ups. |
-| Add random and most recent controls | **Sheila: complete.** Seeded random and most recent were both run on the same 150 test IDs with [the controls notebook](notebooks/MS3_Controls_Colab.ipynb). Predictions, scores, and retrieval records are in `results/ms3-controls/`. The recent rerun reproduces the earlier 0.2354 ROUGE-L and selects identical passages. |
+| Add random and most recent controls | **Sheila: complete.** Seeded random and most recent were both run on the same 150 test IDs with [the controls notebook](notebooks/archive/MS3_Controls_Colab.ipynb). Predictions, scores, and retrieval records are in `results/ms3-controls/`. The recent rerun reproduces the earlier 0.2354 ROUGE-L and selects identical passages. |
 | Submit the report, at most one page | **Bruno: final PDF pending.** Use the three-sentence draft and empirical table below. Add the final control results and check the page count before submission. |
 | Submit a Google Slides link with presenter notes | **Bruno: link and final slides pending.** The six-slide PPTX draft has notes on all six slides and opens with a real example before defining the task. Replace the pending-results slide and verify the Google Slides sharing link and notes after import. |
 
@@ -213,14 +213,14 @@ and save with outputs. Export and import locally as follows:
 
 | Notebook | Local output folder |
 |---|---|
-| [Controls](notebooks/MS3_Controls_Colab.ipynb) | `results/ms3-controls` |
-| [Top-k](notebooks/MS3_TopK_Colab.ipynb) | `results/ms3-topk` |
-| [Cross encoder](notebooks/MS3_Cross_Encoder_Colab.ipynb) | `results/ms3-cross-encoder` |
-| [Draft guided](notebooks/MS3_Draft_Guided_Colab.ipynb) | `results/ms3-draft` |
-| [7B generator](notebooks/MS3_Generator_7B_Colab.ipynb) | `results/ms3-generator-7b` |
+| [Controls](notebooks/archive/MS3_Controls_Colab.ipynb) | `results/ms3-controls` |
+| [Top-k](notebooks/archive/MS3_TopK_Colab.ipynb) | `results/ms3-topk` |
+| [Cross encoder](notebooks/archive/MS3_Cross_Encoder_Colab.ipynb) | `results/ms3-cross-encoder` |
+| [Draft guided](notebooks/archive/MS3_Draft_Guided_Colab.ipynb) | `results/ms3-draft` |
+| [7B generator](notebooks/archive/MS3_Generator_7B_Colab.ipynb) | `results/ms3-generator-7b` |
 
 ```sh
-python scripts/import_ms3_colab.py notebooks/MS3_TopK_Colab.ipynb --output results/ms3-topk
+python scripts/import_ms3_colab.py notebooks/archive/MS3_TopK_Colab.ipynb --output results/ms3-topk
 ```
 
 Choose a new output folder for a rerun if its files differ from the
@@ -339,7 +339,7 @@ fallback. Select any settings on dev before reporting a test follow-up.
   differences. Availability strata and new-claim support are coded and
   summarized separately from the free-text notes.
 - **Stage 2, dev fragment pilot.** Run
-  `notebooks/MS3_Semantic_Fragments_Colab.ipynb` on a Colab GPU.
+  `notebooks/archive/MS3_Semantic_Fragments_Colab.ipynb` on a Colab GPU.
   E5 ranks overlapping two-sentence windows from every eligible earlier
   paragraph against the unchanged prefix. Short paragraphs contribute one
   fragment. Use one fragment, at most 256 Qwen tokens, and the same
@@ -358,7 +358,7 @@ fallback. Select any settings on dev before reporting a test follow-up.
 Save the export cell's output and import locally:
 
 ```sh
-python scripts/import_ms3_colab.py notebooks/MS3_Semantic_Fragments_Colab.ipynb --output results/ms3-fragments
+python scripts/import_ms3_colab.py notebooks/archive/MS3_Semantic_Fragments_Colab.ipynb --output results/ms3-fragments
 ```
 
 ### Fragment claim audit on dev

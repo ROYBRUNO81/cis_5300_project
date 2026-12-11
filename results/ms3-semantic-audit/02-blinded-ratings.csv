@@ -1,0 +1,183 @@
+example_id,candidate,continuation,preserved_unit_ids,omitted_unit_ids,contradicted_unit_ids,new_claims_and_support,notes
+2311.04391:3,A,"respectively. We also compare our approach to the state-of-the-art 3D detection method, 3D-NeRF (Xu et al., 2023b), which uses a 3D-aware diffusion model for 3D reconstruction and 3D-NeRF-Det (Xu et al., 2023b) for 3D detection. 3DiffTection achieves a 1.5% margin over 3D-NeRF-Det on the AP3D metric, demonstrating the effectiveness of our approach in bridging the domain gap between 2D and",,,,,
+2311.04391:3,B,"respectively. We also compare our approach to the state-of-the-art 3D object detection method, 3D-PointNet (Zhou et al., 2017), which is a point-based approach that does not utilize any geometric information. We report the AP3D metric on the ARKitScenes dataset, which is the only dataset that contains 3D ground truth. We observe that 3DiffTection outperforms 3D-PointNet by 1.2% on the AP3D",,,,,
+2311.04391:3,C,"respectively. We also compare our approach to the state-of-the-art 3D detection method, 3D-Net (Zhang et al., 2022), which is trained on the 3D-Net dataset (Zhang et al., 2022). 3DiffTection achieves 1.5% higher AP3D@15 than 3D-Net on the 3D-Net dataset. We also compare our approach to the state-of-the-art 3D detection method, 3D-Net (Zhang et al., 2022), which is trained on the",,,,,
+2311.04391:3,D,"respectively. We also compare our approach to the state-of-the-art method for 3D object detection, 3D-RCNN (Zhou et al., 2021), which is trained on 3D point clouds. We find that 3DiffTection achieves a 1.2% improvement in AP3D over 3D-RCNN, which is the best result reported in the literature for 3D object detection on the AP3D dataset. We also compare our approach",,,,,
+2504.06669:2,A,attacks and Adversarial attacks being the most common. We also,,,,,
+2504.06669:2,B,attacks and Adversarial attacks being the most common. We also,,,,,
+2504.06669:2,C,Attacks and Adversarial Data Reconstruction more likely to explicitly mention,,,,,
+2504.06669:2,D,attacks and adversarial data reconstruction focusing on the potential harm,,,,,
+2202.04770:4,A,representations in a fusion-and-squeeze manner with S2T and T2S Aggregation,,,,,
+2202.04770:4,B,representations in a fusion-and-squeeze manner with S2T and T2S Aggregation,,,,,
+2202.04770:4,C,feature representation by fusing the temporal and spectral information. We,,,,,
+2202.04770:4,D,representation by fusing the temporal and spectral features. We show,,,,,
+2509.09729:4,A,"the appropriate transformer model, and (iii) specifying the desired training settings. We also include a custom training script that leverages the Trainer class to train the model. This script allows users to customize the training process by specifying the desired hyperparameters and optimization settings.",,,,,
+2509.09729:4,B,"the appropriate model architecture, and (iii) fine-tuning the model on the dataset. We use the same model architecture as Uthus et al. (2023), which is a linear projection layer followed by an mT5-base model (Xue et al., 2021). We fine-tune the model on the dataset using the same hyperparameters as Uthus et al. (2023), which are: 1) learning rate 0.0001,",,,,,
+2509.09729:4,C,"the appropriate modality-specific processor, and (iii) running the model on the preprocessed data. We also provide a simple example of how to use the framework to load and preprocess a custom multimodal dataset (§3.3).
+
+Figure 2: MultimodalHugs is a unified framework for multimodal data processing. (a) MultimodalHugs uses a TSV format to standardize multimodal data. (b) MultimodalHugs provides a unified",,,,,
+2509.09729:4,D,"the appropriate model, and (iii) running the model on the dataset. We also compare our results with the results of the original paper. The code is available at https://github.com/zhengyuanliu/MLHugs.
+The dataset is organized in the TSV format required by the framework. The TSV format is a tab-separated value format that is commonly used in data analysis and machine learning. It",,,,,
+2402.03750:0,A,represents the spatial relationship between nodes. It’s a temporal graph,,,,,
+2402.03750:0,B,represents the spatial relationship between nodes in the transportation network.,,,,,
+2402.03750:0,C,"represents the spatial relationship between nodes, and it’s a temporal",,,,,
+2402.03750:0,D,"represents the spatial relationship between nodes, and it’s a temporal",,,,,
+2410.00718:1,A,"and only if i1 ≤ j1, . . . ,",,,,,
+2410.00718:1,B,"and only if i1 ≤ j1, . . . ,",,,,,
+2410.00718:1,C,"and only if i1 ≤ j1, . . . ,",,,,,
+2410.00718:1,D,"and only if i1 ≤ j1, . . . ,",,,,,
+2211.10435:2,A,"_balls = 2 * 3. Roger now has 11 tennis balls. tennis_balls = 5 + 6 tennis_balls = 11
+
+Q: Roger has 20 baseball cards, and Malcolm has 8 fewer",,,,,
+2211.10435:2,B,"_balls = 2 * 3. Roger now has 11 tennis balls. tennis_balls = 5 + 6 tennis_balls = 11
+
+Q: Roger has 20 baseball cards, and Malcolm has 8 fewer",,,,,
+2211.10435:2,C,= 2. This is done to make the NL step more concrete and to make it easier to understand and to implement. The NL step is also augmented with the,,,,,
+2211.10435:2,D,= 2 * 3. This is done to make the solution more interpretable and to enable the model to learn the programmatic steps that are used to solve the problem.,,,,,
+2206.09068:0,A,"Second, the embedding layer E is split into K subspaces, and the embedding space is refined by learning the subspaces. The refinement process is repeated until the embedding space is refined to the desired dimensionality. The proposed approach is illustrated in Fig. 1. The main idea is to split the embedding space into multiple subspaces (K) such that the original",,,,,
+2206.09068:0,B,"Then, the embedding space is split into K subspaces, and each subspace is refined by learning a new embedding layer E (k) (k = 1, 2, …, K). The final embedding is obtained by concatenating the learned embeddings from each subspace. The proposed approach is evaluated on the COCO dataset [20] and the PASCAL VOC dataset [21]. The results show",,,,,
+2206.09068:0,C,"Then, the embedding space is split into K subspaces, and each subspace is refined by learning a new embedding layer E (k) (k = 1, 2, …, K). The final embedding is obtained by concatenating the learned embeddings from each subspace. The proposed approach is evaluated on the COCO dataset [20] and the PASCAL VOC dataset [21]. The results show",,,,,
+2206.09068:0,D,"Second, the embedding space is refined by learning a new embedding layer E (ddimension) that is closer to the original embedding space E (ddimension). The refinement process is repeated until convergence. The whole process is summarized in Algorithm 1.
+
+Figure 1: Overview of the proposed approach. The embedding space is split into multiple subspaces (K) such that the original embedding",,,,,
+2502.02351:2,A,0 training/validation/test split. The models were able to identify the,,,,,
+2502.02351:2,B,training/validation/test split. The model achieved a mean Dice coefficient of,,,,,
+2502.02351:2,C,00 training/validation/test split. The models were then applied to a,,,,,
+2502.02351:2,D,"data split, achieving an accuracy of 92.5% [25]. These examples",,,,,
+2202.06417:3,A,"that the generated text is not coherent and is not easy to read. In contrast, the results of the other methods are much better than nucleus sampling. For example, the",,,,,
+2202.06417:3,B,"the generated text is very unlikely given the prefix, therefore being low quality. In contrastive search, the perplexity of the generated text is significantly lower than that of nucleus sampling,",,,,,
+2202.06417:3,C,"the generated text is very unlikely given the prefix, therefore being low quality. In contrastive search, the perplexity of the generated text is significantly lower than that of nucleus sampling,",,,,,
+2202.06417:3,D,"that the generated text is not coherent. In contrast, the perplexity of contrastive search is much lower than nucleus sampling, and the diversity is comparable to that of human. This",,,,,
+2405.14039:0,A,", which is a collection of 1000 math problems from various mathematical domains, including Algebra, Geometry, Counting and Probability, Number Theory, and Precalculus. The MATH dataset is divided into 800",,,,,
+2405.14039:0,B,"as the OOD dataset, which is far from the ID dataset in terms of the distribution of the training data. (ii) Near-shift OOD scenario, we select the MATH [11] dataset",,,,,
+2405.14039:0,C,", which is a collection of 1000 math problems from various mathematical domains, including Algebra, Geometry, Counting and Probability, Number Theory, and Precalculus. The MATH dataset is divided into 800",,,,,
+2405.14039:0,D,", which is a set of arithmetic problems with a large gap between the training and test sets; (ii) Near-shift OOD scenario, we select the MATH [11] dataset, which is",,,,,
+2506.17286:0,A,"the same set of attention weights to the same set of values. This reduces the memory overhead of storing the attention matrix, as only one matrix is needed for all heads in a group. GVA is a simple and effective approach that can be easily implemented in existing models.
+
+Grouping Keys to Share Attention Matrix In GHA, the attention weights",,,,,
+2506.17286:0,B,"the same set of attention weights to the same set of values. This reduces the memory overhead of storing the attention matrix, as only one matrix is needed for all heads in a group. GVA is a simple and effective approach that can be easily implemented in existing models.
+
+Grouping Keys to Share Attention Matrix In GHA, the attention weights",,,,,
+2506.17286:0,C,"the same attention matrix, which can be beneficial for reducing memory usage and computational complexity. However, this approach may lead to suboptimal attention patterns, as the attention matrix is not tailored to the specific needs of each head. To address this limitation, we propose Grouped-head Lateral Attention (GTA), which introduces a novel attention mechanism that groups query and key projections",,,,,
+2506.17286:0,D,"the same attention weights to the same query-key pairs. This is done to reduce the number of parameters and improve the efficiency of the model.
+The attention weights are computed using a dot product between the query and key vectors, and then normalized using a softmax function. The resulting attention weights are then used to compute the weighted sum of",,,,,
+2306.10587:4,A,"and A2C [Mnih et al., 2016]. The latter two are",,,,,
+2306.10587:4,B,"and TRPO-ADAM [Schulman et al., 2017].\nIn this paper, we propose",,,,,
+2306.10587:4,C,"and A2C [Mnih et al., 2016]. In this paper, we",,,,,
+2306.10587:4,D,"and TRPO [Schulman et al., 2017]. The latter two algorithms",,,,,
+2505.06761:3,A,"Stable Diffusion and DM-GAN also show promising results, with Stable",,,,,
+2505.06761:3,B,"DM-GAN and T2I-Adapter show lower diversity scores, suggesting that they",,,,,
+2505.06761:3,C,"Stable Diffusion and DM-GAN demonstrate lower diversity scores, reflecting their",,,,,
+2505.06761:3,D,"Stable Diffusion and DM-GAN demonstrate lower diversity scores, reflecting their",,,,,
+2402.03659:1,A,"and the number of stocks is 100. The dataset is divided into training, validation, and test sets, with 80%, 10%, and 10% of the data, respectively. The training set is",,,,,
+2402.03659:1,B,"and the number of stocks is 100. We collect the data from 2014 to 2022, and the number of stocks is 1000. We use the same data collection methodology as",,,,,
+2402.03659:1,C,"and the number of training and test samples are 10,000 and 1,000, respectively. We first randomly select 10,000 news articles from the original dataset and then cluster them into 100",,,,,
+2402.03659:1,D,"and the number of texts per stock is 1000. We collect the texts from the following sources: (1) the company’s website, (2) the company’s annual report, (3) the company’s quarterly",,,,,
+2206.09363:4,A,", task-specific soft tokens, and the dialogue context. Moreover, we",,,,,
+2206.09363:4,B,", multi-hop reasoning, and multi-turn conversation. Finally, we proposed a",,,,,
+2206.09363:4,C,", dialogue context, and task-specific soft tokens. Finally, we integrated",,,,,
+2206.09363:4,D,", multi-hop reasoning, and multi-turn conversation. Finally, we proposed a",,,,,
+2510.23295:4,A,"is that the model is overfitting to the training data and that the additional instances are not informative. This is supported by the fact that the performance of ODEFormer (max) is not significantly improved by increasing the number of instances. We leave this as an open question for future work.
+
+## 6 Conclusion
+
+We have presented a novel approach to",,,,,
+2510.23295:4,B,"is that the model is learning to aggregate the trajectories in a way that is not optimal for the task at hand. We leave this as an open problem for future work.
+
+## 2 Related Work
+
+### 2.1 Symbolic ODE Discovery
+
+The problem of discovering a symbolic ODE from a set of observed trajectories has been studied in the literature.",,,,,
+2510.23295:4,C,"is that the system is learning to predict the next instance based on the previous ones, and that the system is not able to learn from the third instance. This hypothesis is supported by the fact that the system is able to predict the next instance based on the first two instances, but not the third. This is also supported",,,,,
+2510.23295:4,D,"is that the model is overfitting to the training data and that the additional instances are not informative. This is supported by the fact that the performance of ODEFormer (max) is not significantly improved by increasing the number of instances. We leave this as an open question for future work.
+
+## 6 Conclusion
+
+We have presented a novel approach to",,,,,
+2310.04912:2,A,"The probability of the selected points satisfying the post-hoc criterion is given by
+
+ˆπ0 = 1 − (1 − π0)4, ˆπ2 = 1 − (1 − π2)4, ˆπ4 = 1 − (1 − π4)4. (10)
+
+The probability of the selected points satisfying the post-hoc criterion is given by
+
+ˆπ0 = 1 − (1 − π0)4, ˆπ2 = 1 − (1",,,,,
+2310.04912:2,B,"The probability of the selected points with the post-hoc criterion is calculated as follows:
+
+ˆπ0 = 1 − ˆπ2 − ˆπ4
+
+ˆπ2 = ˆπ0 × ˆπ1
+
+ˆπ4 = ˆπ0 × ˆπ3
+
+ˆπ1 = ˆπ2 × ˆπ3
+
+ˆπ3 = ˆπ1 × ˆπ2
+
+ˆπ0, ˆπ2, ˆπ4 are the probabilities of the selected points with the post-hoc criterion. The probability of the selected",,,,,
+2310.04912:2,C,The post-hoc criterion is defined as the probability of the selected points with corresponding Q−values that satisfy the post-hoc criterion as well. The post-hoc criterion is defined as the probability of the selected points with corresponding Q−values that satisfy the post-hoc criterion as well. The post-hoc criterion is defined as the probability of the selected points with corresponding Q−values that,,,,,
+2310.04912:2,D,The probability of the selected points with corresponding Q−values that do not satisfy the post-hoc criterion is 1 − ˆπ0 − ˆπ2 − ˆπ4. The probability of the selected points with corresponding Q−values that satisfy the post-hoc criterion is ˆπ0 + ˆπ2 + ˆπ4. The probability of the selected points with corresponding Q−values that do not satisfy the post-hoc criterion,,,,,
+2212.01768:1,A,"100 layers is used as the encoder of DepthNet. The PoseNet is a two-stage network. The first stage is a 3D pose estimation network, which is a 3D convolutional neural",,,,,
+2212.01768:1,B,"12 layers is used as the encoder of DepthNet. The PoseNet is a two-stream network, which consists of two subnetworks, PoseNet1 and PoseNet2. PoseNet1 is a 3D pose estimation network,",,,,,
+2212.01768:1,C,"1×1 convolution is used as the encoder and decoder of the DepthNet. The PoseNet is a 3D pose estimation network, which is trained with the 3D pose of the object",,,,,
+2212.01768:1,D,"1000 classes is used as the backbone of the DepthNet. The PoseNet is a two-stage network. The first stage is a 3D pose estimation network, which is a 3D convolutional",,,,,
+2408.14326:3,A,the subject brain. The output of this unit is a,,,,,
+2408.14326:3,B,the input image. The output of this unit is a,,,,,
+2408.14326:3,C,the subject’s brain. The output of this unit is a,,,,,
+2408.14326:3,D,the current voxel. The output of this unit is a,,,,,
+2507.09687:0,A,. The LSTM is a type of recurrent neural network (RNN) that can capture long-term dependencies in the input sequence. It is particularly effective for tasks such as natural language,,,,,
+2507.09687:0,B,"[10]. The LSTM architecture is composed of three main components: the input gate, the forget gate, and the output gate. These gates control the flow of information through the network,",,,,,
+2507.09687:0,C,"[10]. The LSTM architecture is composed of three main components: the input gate, the forget gate, and the output gate. These gates control the flow of information through the network,",,,,,
+2507.09687:0,D,". The LSTM model consists of multiple layers of memory cells, each of which can store information for a variable length of time. The output of each cell is a",,,,,
+2503.06461:4,A,used a batch size of 128 and a learning rate,,,,,
+2503.06461:4,B,used a batch size of 128 and a learning rate,,,,,
+2503.06461:4,C,used a batch size of 128 and a learning rate,,,,,
+2503.06461:4,D,used a batch size of 128 and a learning rate,,,,,
+2512.17920:3,A,"of the task. However, semantic accuracy is not monotonic at",,,,,
+2512.17920:3,B,". The baseline response, while semantically accurate and comprehensive, violated",,,,,
+2512.17920:3,C,"representation. However, constraint compliance fails can be caused by either",,,,,
+2512.17920:3,D,". However, the amount of context needed to achieve a",,,,,
+2501.15217:2,A,"g are fixed. The goal is to find the optimal policy that maximizes the expected discounted reward. The constraints are the following:
+
+1. The pole angle θ ∈ [−π/2, π/2]",,,,,
+2501.15217:2,B,"g are assumed to be constant. The system is described by the following equations of motion:
+
+where x1 is the position of the cart, x2 is the angle of the",,,,,
+2501.15217:2,C,g are fixed. The cart is initially at rest at the origin. The cart is pushed by the force u = F at time t = 0. The cart is,,,,,
+2501.15217:2,D,g are all known constants. The initial conditions are x0 = 0 and u0 = 0. The goal is to minimize the cost function J = ∑ N−1 k=0 12u2k,,,,,
+2302.00765:2,A,"it is considered rude. Similarly, the use of the word “please” in English is considered polite, but in German it is considered rude. This is a cultural difference that is",,,,,
+2302.00765:2,B,"it is considered rude. This cultural difference can be leveraged to improve cross-lingual models. For instance, Larina [166] proposed to use a cross-lingual model to detect offensive language in English",,,,,
+2302.00765:2,C,it is considered rude. This is a challenge for cross-lingual models as they are trained on one language and are not aware of the cultural differences between the languages. This,,,,,
+2302.00765:2,D,"it is considered rude. This is a cultural difference that is not easily captured by a machine learning model. In addition, the cultural differences between languages can also be seen",,,,,
+2405.06228:4,A,"conclude that our model is the most efficient model among the state-of-the-art models on the ADE20K dataset.
+
+Table 1: Comparison of the proposed CGRSeg-T, CGRSeg-B, and CGRSeg-L with the state-of-the-art",,,,,
+2405.06228:4,B,conclude that our model is the most efficient model among all the models in terms of the mIoU and FLOPs.,,,,,
+2405.06228:4,C,"conclude that our model is the most efficient model among all the models in terms of both computation cost and mIoU.
+
+## 6 Conclusion
+
+In this paper, we propose a",,,,,
+2405.06228:4,D,"conclude that our model is the most efficient model among all the models in terms of both computation cost and mIoU.
+
+## 6 Conclusion
+
+In this paper, we propose a",,,,,
+2405.06525:3,A,that we add a depth-wise convolution and some 1 × 1 convolutions to the primary classifier of the original model. We can observe that the performance improvement of the baselines,,,,,
+2405.06525:3,B,that the model size is increased by 100% compared with the original model. The results show that the performance of the baselines is significantly improved by the effective design of,,,,,
+2405.06525:3,C,that the model size is increased by 100% compared with the original model. The results show that the performance of the baselines is significantly improved by the effective design of,,,,,
+2405.06525:3,D,"that the convolutional layers are added to the SSA-Seg. The results show that the performance of the SSA-Seg is better than the Baseline+Conv, which indicates that the SSA-Seg is more",,,,,
+2408.14023:2,A,"training data distribution. In this paper, we propose a novel",,,,,
+2408.14023:2,B,"training data distribution. Therefore, we focus on the temporal consistency",,,,,
+2408.14023:2,C,"typical training data distribution. Therefore, we propose a novel sampling",,,,,
+2408.14023:2,D,"training data distribution. Therefore, temporal consistency is a crucial property",,,,,
+2204.11280:2,A,the number of generations on the performance in Fig. 4 (a). The performance of the method with 100 generations is much worse than that of the method with 2400 generations. This is because the method with 100 generations is not able to generate enough samples to cover the unseen classes. The performance of the method with 2400 generations is close,,,,,
+2204.11280:2,B,the number of generations on the performance of the other methods in Table 2. We observe that the performance of the methods is not sensitive to the number of generations. This is because the methods are designed to be robust to the number of generations. The performance of the methods is also not sensitive to the number of generations when,,,,,
+2204.11280:2,C,the number of generations on the performance of the WGAN-GP model in Tab. 4. The results show that the performance of the WGAN-GP model is stable with the number of generations. The performance of the WGAN-GP model is stable with the number of generations. The performance of the WGAN-GP model is stable with the number of generations. The performance of,,,,,
+2204.11280:2,D,the number of generations on the performance of the proposed method in Table 1. We can see that the proposed method achieves the best performance on all datasets. We also report the effect of λ1 on the performance of the proposed method in Table 1. We can see that the proposed method achieves the best performance on all datasets. We,,,,,
+2201.01420:1,A,we use the softmax function to obtain the probability distribution,,,,,
+2201.01420:1,B,we use the softmax function to obtain the probability distribution,,,,,
+2201.01420:1,C,we use the softmax function to obtain the probability distribution,,,,,
+2201.01420:1,D,"we use the following classification model:
+
+(5) where θ is",,,,,

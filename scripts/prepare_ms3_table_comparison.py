@@ -82,7 +82,7 @@ b=io.BytesIO()
 with zipfile.ZipFile(b,'w',zipfile.ZIP_DEFLATED) as z:
  for f in ['strong-baseline.py','common.py']:z.write(f,f)
  z.writestr('table.jsonl',jl(inputs));z.writestr('comparison.json',json.dumps([{'example_id':r['example_id'],'gold':r['target'],'prefix':r['prefix'],'bm25':next(v['prediction'] for v in pred if v['example_id']==r['example_id']),'table':next(a['context'] for a in manifest if a['example_id']==r['example_id'])} for r in rows if r['example_id'] in ids]))
-n=json.load(open('notebooks/MS3_Claim_Evidence_Colab.ipynb'))
+n=json.load(open('notebooks/archive/MS3_Claim_Evidence_Colab.ipynb'))
 n['cells'][1]['source']='import os\nimport subprocess\nimport sys\nfrom pathlib import Path\n\n# use Colab\'s CUDA-enabled torch with private copies of the model libraries\ndeps = Path(\'/content/ms3-table-deps-4.57.3\')\nsubprocess.run([\n    sys.executable, \'-m\', \'pip\', \'install\', \'--quiet\', \'--upgrade\', \'--no-deps\',\n    \'--target\', str(deps), \'transformers==4.57.3\', \'huggingface-hub==0.36.2\',\n    \'tokenizers==0.22.2\', \'safetensors>=0.4.3,<1\',\n], check=True)\nmodel_env = os.environ.copy()\nmodel_env[\'PYTHONPATH\'] = os.pathsep.join(filter(None, [str(deps), model_env.get(\'PYTHONPATH\')]))\nsubprocess.run([sys.executable, \'-c\',\n    "import torch, transformers, huggingface_hub; from transformers import Qwen2ForCausalLM; "\n    "assert transformers.__version__ == \'4.57.3\' and huggingface_hub.__version__ == \'0.36.2\'; "\n    "assert torch.cuda.is_available(), \'Select a GPU runtime\'"],\n    env=model_env, check=True)\n'.splitlines(True)
 n['cells'][0]['source']=['# Table references in dev continuations\nRun all cells on a Colab GPU. The comparison reuses saved BM25 predictions. Inspect each pair against the gold condition, comparator, metric, values and direction. Report gains, losses, ties and incorrect numbers.']
 code="""import os,zipfile,base64,io,subprocess,sys,json
@@ -104,7 +104,7 @@ ast.parse(code);n['cells'][2]['source']=code.splitlines(True);n['cells'][3]['sou
 for c in n['cells']:
  if c['cell_type']=='code':c.update(outputs=[],execution_count=None)
 if matched:
- old=json.loads(Path('notebooks/MS3_Table_Evidence_Colab.ipynb').read_text())
+ old=json.loads(Path('notebooks/archive/MS3_Table_Evidence_Colab.ipynb').read_text())
  raw=''.join(''.join(o.get('text',[])) for cell in old['cells'] for o in cell.get('outputs',[]))
  decoder=json.JSONDecoder(); prior={}
  for m in re.finditer(r'\{\s*"example_id"',raw):
@@ -120,5 +120,5 @@ if matched:
  ast.parse(code)
  n['cells'][2]['source']=code.splitlines(True)
  n['cells'][0]['source']=['# Matched table rows on five development cases\nRun all cells on a Colab GPU. Compare each saved original output with the matched 1.5B and 0.5B outputs. Score condition, comparator, metric, values and direction against gold.']
-Path('notebooks/MS3_Matched_Table_Colab.ipynb' if matched else 'notebooks/MS3_Table_Evidence_Colab.ipynb').write_text(json.dumps(n,indent=1))
+Path('notebooks/archive/MS3_Matched_Table_Colab.ipynb' if matched else 'notebooks/archive/MS3_Table_Evidence_Colab.ipynb').write_text(json.dumps(n,indent=1))
 print([(a['example_id'],a['status'],a.get('rows_selected')) for a in manifest]);print(next(a['context'] for a in manifest if a['example_id']=='2507.05184:4'))

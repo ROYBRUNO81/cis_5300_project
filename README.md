@@ -12,7 +12,7 @@ passages.
 
 - [Shared experiment settings](ms3-config.json)
 - [Retrieval and evaluation instructions](MS3_RETRIEVAL.md)
-- [Colab notebook for the top-k comparison](notebooks/MS3_TopK_Colab.ipynb)
+- [Colab notebook for the top-k comparison](notebooks/archive/MS3_TopK_Colab.ipynb)
 - [Dataset description](report/milestone1_data_description.md)
 
 The prefix-only Qwen baseline and shared data, generator, and scorer remain
