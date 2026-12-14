@@ -1,0 +1,667 @@
+{
+  "good_threshold_rougeL": 0.2,
+  "splits": {
+    "dev": {
+      "n": 150,
+      "interventions": [
+        {
+          "name": "A_cascade7b_low_mean_prob (pre-registered)",
+          "n": 150,
+          "fraction_swapped": 0.2,
+          "rougeL_f1": 0.22759351349041007,
+          "rougeL_f1_primary": 0.2204472570399693,
+          "rougeL_f1_diff": 0.007146256450440737,
+          "rougeL_f1_diff_ci95": [
+            0.0004226160906488785,
+            0.014931474242593857
+          ],
+          "bertscore_f1": 0.7882481896877289,
+          "bertscore_f1_primary": 0.786048104763031,
+          "bertscore_f1_diff": 0.002200084924697876,
+          "bertscore_f1_diff_ci95": [
+            -0.00030965367952982587,
+            0.005179255803426107
+          ],
+          "low_subset_rougeL_before": 0.1729095985908329,
+          "low_subset_rougeL_after": 0.20864088084303659
+        },
+        {
+          "name": "7b_everywhere (reference)",
+          "n": 150,
+          "fraction_swapped": 1.0,
+          "rougeL_f1": 0.22613372710630392,
+          "rougeL_f1_primary": 0.2204472570399693,
+          "rougeL_f1_diff": 0.005686470066334587,
+          "rougeL_f1_diff_ci95": [
+            -0.009788476913230194,
+            0.021041904159308997
+          ],
+          "bertscore_f1": 0.7872561665376028,
+          "bertscore_f1_primary": 0.786048104763031,
+          "bertscore_f1_diff": 0.0012080617745717367,
+          "bertscore_f1_diff_ci95": [
+            -0.005218940178553263,
+            0.007630045016606649
+          ],
+          "low_subset_rougeL_before": 0.2204472570399693,
+          "low_subset_rougeL_after": 0.22613372710630392
+        },
+        {
+          "name": "B_cascade7b_low_consistency",
+          "n": 150,
+          "fraction_swapped": 0.2,
+          "rougeL_f1": 0.22403923939580145,
+          "rougeL_f1_primary": 0.2204472570399693,
+          "rougeL_f1_diff": 0.0035919823558321047,
+          "rougeL_f1_diff_ci95": [
+            -0.0008665644405518047,
+            0.00874070210699188
+          ],
+          "bertscore_f1": 0.7863777899742126,
+          "bertscore_f1_primary": 0.786048104763031,
+          "bertscore_f1_diff": 0.0003296852111816406,
+          "bertscore_f1_diff_ci95": [
+            -0.0023288917541503906,
+            0.003589118719100952
+          ],
+          "low_subset_rougeL_before": 0.13355050214722536,
+          "low_subset_rougeL_after": 0.1515104139263859
+        },
+        {
+          "name": "C_mbr_on_low_mean_prob",
+          "n": 150,
+          "fraction_swapped": 0.2,
+          "rougeL_f1": 0.21966833947322617,
+          "rougeL_f1_primary": 0.2204472570399693,
+          "rougeL_f1_diff": -0.0007789175667431679,
+          "rougeL_f1_diff_ci95": [
+            -0.004990376728806299,
+            0.0030280100229713096
+          ],
+          "bertscore_f1": 0.7868541868527731,
+          "bertscore_f1_primary": 0.786048104763031,
+          "bertscore_f1_diff": 0.0008060820897420247,
+          "bertscore_f1_diff_ci95": [
+            -0.0009001680215199789,
+            0.0024191610018412272
+          ],
+          "low_subset_rougeL_before": 0.1729095985908329,
+          "low_subset_rougeL_after": 0.16901501075711703
+        },
+        {
+          "name": "C2_mbr_on_low_consistency",
+          "n": 150,
+          "fraction_swapped": 0.2,
+          "rougeL_f1": 0.22362345939101785,
+          "rougeL_f1_primary": 0.2204472570399693,
+          "rougeL_f1_diff": 0.0031762023510485413,
+          "rougeL_f1_diff_ci95": [
+            -0.0007644247371115946,
+            0.007369860154194205
+          ],
+          "bertscore_f1": 0.7869613516330719,
+          "bertscore_f1_primary": 0.786048104763031,
+          "bertscore_f1_diff": 0.0009132468700408935,
+          "bertscore_f1_diff_ci95": [
+            -0.0009733482201894125,
+            0.002659313678741455
+          ],
+          "low_subset_rougeL_before": 0.13355050214722536,
+          "low_subset_rougeL_after": 0.14943151390246806
+        },
+        {
+          "name": "D_mbr_everywhere",
+          "n": 150,
+          "fraction_swapped": 1.0,
+          "rougeL_f1": 0.21821798453761662,
+          "rougeL_f1_primary": 0.2204472570399693,
+          "rougeL_f1_diff": -0.0022292725023526773,
+          "rougeL_f1_diff_ci95": [
+            -0.009506174173671882,
+            0.0055115631148019975
+          ],
+          "bertscore_f1": 0.786777069568634,
+          "bertscore_f1_primary": 0.786048104763031,
+          "bertscore_f1_diff": 0.0007289648056030273,
+          "bertscore_f1_diff_ci95": [
+            -0.002676663001378377,
+            0.003971629142761231
+          ],
+          "low_subset_rougeL_before": 0.2204472570399693,
+          "low_subset_rougeL_after": 0.21821798453761662
+        }
+      ],
+      "cascade_sweep_exploratory": [
+        {
+          "name": "cascade7b_lowest_10pct_by_rank",
+          "n": 150,
+          "fraction_swapped": 0.1,
+          "rougeL_f1": 0.22378084463126507,
+          "rougeL_f1_primary": 0.2204472570399693,
+          "rougeL_f1_diff": 0.003333587591295729,
+          "rougeL_f1_diff_ci95": [
+            -0.0014613048312264254,
+            0.008545633680615174
+          ],
+          "bertscore_f1": 0.7866979126135508,
+          "bertscore_f1_primary": 0.786048104763031,
+          "bertscore_f1_diff": 0.0006498078505198161,
+          "bertscore_f1_diff_ci95": [
+            -0.002041229804356893,
+            0.0031318596998850504
+          ],
+          "low_subset_rougeL_before": 0.16065386622895877,
+          "low_subset_rougeL_after": 0.19398974214191606
+        },
+        {
+          "name": "cascade7b_lowest_20pct_by_rank",
+          "n": 150,
+          "fraction_swapped": 0.2,
+          "rougeL_f1": 0.22759351349041007,
+          "rougeL_f1_primary": 0.2204472570399693,
+          "rougeL_f1_diff": 0.007146256450440737,
+          "rougeL_f1_diff_ci95": [
+            0.0004226160906488785,
+            0.014931474242593857
+          ],
+          "bertscore_f1": 0.7882481896877289,
+          "bertscore_f1_primary": 0.786048104763031,
+          "bertscore_f1_diff": 0.002200084924697876,
+          "bertscore_f1_diff_ci95": [
+            -0.00030965367952982587,
+            0.005179255803426107
+          ],
+          "low_subset_rougeL_before": 0.1729095985908329,
+          "low_subset_rougeL_after": 0.20864088084303659
+        },
+        {
+          "name": "cascade7b_lowest_30pct_by_rank",
+          "n": 150,
+          "fraction_swapped": 0.3,
+          "rougeL_f1": 0.22631373150514453,
+          "rougeL_f1_primary": 0.2204472570399693,
+          "rougeL_f1_diff": 0.005866474465175197,
+          "rougeL_f1_diff_ci95": [
+            -0.002136690861807146,
+            0.014820814037656381
+          ],
+          "bertscore_f1": 0.7880632352828979,
+          "bertscore_f1_primary": 0.786048104763031,
+          "bertscore_f1_diff": 0.0020151305198669433,
+          "bertscore_f1_diff_ci95": [
+            -0.0011719528834025065,
+            0.00535446842511495
+          ],
+          "low_subset_rougeL_before": 0.1760509944964332,
+          "low_subset_rougeL_after": 0.1956059093803505
+        },
+        {
+          "name": "cascade7b_lowest_40pct_by_rank",
+          "n": 150,
+          "fraction_swapped": 0.4,
+          "rougeL_f1": 0.22798511380967512,
+          "rougeL_f1_primary": 0.2204472570399693,
+          "rougeL_f1_diff": 0.00753785676970578,
+          "rougeL_f1_diff_ci95": [
+            -0.0022707382897573223,
+            0.01831359982230297
+          ],
+          "bertscore_f1": 0.7875139649709065,
+          "bertscore_f1_primary": 0.786048104763031,
+          "bertscore_f1_diff": 0.0014658602078755697,
+          "bertscore_f1_diff_ci95": [
+            -0.001815946102142334,
+            0.004788974126180013
+          ],
+          "low_subset_rougeL_before": 0.17982393170889635,
+          "low_subset_rougeL_after": 0.1986685736331608
+        },
+        {
+          "name": "cascade7b_lowest_50pct_by_rank",
+          "n": 150,
+          "fraction_swapped": 0.5,
+          "rougeL_f1": 0.2273810095517502,
+          "rougeL_f1_primary": 0.2204472570399693,
+          "rougeL_f1_diff": 0.006933752511780842,
+          "rougeL_f1_diff_ci95": [
+            -0.0034677082731366738,
+            0.01835171975918665
+          ],
+          "bertscore_f1": 0.7870540702342987,
+          "bertscore_f1_primary": 0.786048104763031,
+          "bertscore_f1_diff": 0.0010059654712677002,
+          "bertscore_f1_diff_ci95": [
+            -0.0028506680329640705,
+            0.004847106138865153
+          ],
+          "low_subset_rougeL_before": 0.1900788543569333,
+          "low_subset_rougeL_after": 0.203946359380495
+        }
+      ],
+      "mbr_changed_fraction": 0.4666666666666667,
+      "signals": {
+        "mean_prob": {
+          "auroc_good": 0.6270279907291852,
+          "auroc_ci95": [
+            0.5463709677419355,
+            0.7153531400106743
+          ],
+          "spearman_rougeL": 0.2903603026425633,
+          "rougeL_top30": 0.2617466674786884
+        },
+        "sample_mean_prob": {
+          "auroc_good": 0.6714209306471742,
+          "auroc_ci95": [
+            0.5747905152433589,
+            0.7697368421052632
+          ],
+          "spearman_rougeL": 0.3917733857692283,
+          "rougeL_top30": 0.2819298144272792,
+          "minus_mean_prob_auroc_ci95": [
+            -0.02035714285714285,
+            0.10899715504978658
+          ]
+        },
+        "consistency": {
+          "auroc_good": 0.7756284542699233,
+          "auroc_ci95": [
+            0.6990550900338741,
+            0.8432663227183775
+          ],
+          "spearman_rougeL": 0.5266871069062612,
+          "rougeL_top30": 0.29016039113702746,
+          "minus_mean_prob_auroc_ci95": [
+            0.06048387096774188,
+            0.22874273255813948
+          ]
+        },
+        "consistency_plus_mean_prob_rank": {
+          "auroc_good": 0.7351577821358531,
+          "auroc_ci95": [
+            0.6590541269555835,
+            0.805625
+          ],
+          "spearman_rougeL": 0.46856447431949755,
+          "rougeL_top30": 0.28123509844204997,
+          "minus_mean_prob_auroc_ci95": [
+            0.057599999999999985,
+            0.1567857142857143
+          ]
+        }
+      }
+    },
+    "test": {
+      "n": 150,
+      "interventions": [
+        {
+          "name": "A_cascade7b_low_mean_prob (pre-registered)",
+          "n": 150,
+          "fraction_swapped": 0.08666666666666667,
+          "rougeL_f1": 0.2512016926903285,
+          "rougeL_f1_primary": 0.2510933317504717,
+          "rougeL_f1_diff": 0.00010836093985680028,
+          "rougeL_f1_diff_ci95": [
+            -0.003505850235789838,
+            0.0037747968840957805
+          ],
+          "bertscore_f1": 0.7966839130719503,
+          "bertscore_f1_primary": 0.7961447215080262,
+          "bertscore_f1_diff": 0.0005391915639241536,
+          "bertscore_f1_diff_ci95": [
+            -0.0007448844114939371,
+            0.0019409064451853435
+          ],
+          "low_subset_rougeL_before": 0.17818794243428326,
+          "low_subset_rougeL_after": 0.1794382609710925
+        },
+        {
+          "name": "7b_everywhere (reference)",
+          "n": 150,
+          "fraction_swapped": 1.0,
+          "rougeL_f1": 0.25339617293356037,
+          "rougeL_f1_primary": 0.2510933317504717,
+          "rougeL_f1_diff": 0.0023028411830886687,
+          "rougeL_f1_diff_ci95": [
+            -0.01752988475585648,
+            0.019843764560584554
+          ],
+          "bertscore_f1": 0.797899469534556,
+          "bertscore_f1_primary": 0.7961447215080262,
+          "bertscore_f1_diff": 0.001754748026529948,
+          "bertscore_f1_diff_ci95": [
+            -0.006033819119135538,
+            0.008885804812113445
+          ],
+          "low_subset_rougeL_before": 0.2510933317504717,
+          "low_subset_rougeL_after": 0.25339617293356037
+        },
+        {
+          "name": "B_cascade7b_low_consistency",
+          "n": 150,
+          "fraction_swapped": 0.14666666666666667,
+          "rougeL_f1": 0.2519281932741713,
+          "rougeL_f1_primary": 0.2510933317504717,
+          "rougeL_f1_diff": 0.0008348615236996121,
+          "rougeL_f1_diff_ci95": [
+            -0.007138807660673385,
+            0.007192711614413713
+          ],
+          "bertscore_f1": 0.7965969451268514,
+          "bertscore_f1_primary": 0.7961447215080262,
+          "bertscore_f1_diff": 0.0004522236188252767,
+          "bertscore_f1_diff_ci95": [
+            -0.002247155507405599,
+            0.0029155099391937256
+          ],
+          "low_subset_rougeL_before": 0.17188042882949925,
+          "low_subset_rougeL_after": 0.17757266649108752
+        },
+        {
+          "name": "C_mbr_on_low_mean_prob",
+          "n": 150,
+          "fraction_swapped": 0.08666666666666667,
+          "rougeL_f1": 0.25204739926767056,
+          "rougeL_f1_primary": 0.2510933317504717,
+          "rougeL_f1_diff": 0.0009540675171988526,
+          "rougeL_f1_diff_ci95": [
+            -0.0035673370042056687,
+            0.006076960076960075
+          ],
+          "bertscore_f1": 0.7969707111517589,
+          "bertscore_f1_primary": 0.7961447215080262,
+          "bertscore_f1_diff": 0.0008259896437327067,
+          "bertscore_f1_diff_ci95": [
+            -0.0003114493687947591,
+            0.002330365578333537
+          ],
+          "low_subset_rougeL_before": 0.17818794243428326,
+          "low_subset_rougeL_after": 0.1891964137865777
+        },
+        {
+          "name": "C2_mbr_on_low_consistency",
+          "n": 150,
+          "fraction_swapped": 0.14666666666666667,
+          "rougeL_f1": 0.2471550404014072,
+          "rougeL_f1_primary": 0.2510933317504717,
+          "rougeL_f1_diff": -0.0039382913490644865,
+          "rougeL_f1_diff_ci95": [
+            -0.01342558161133993,
+            0.0029163729486650055
+          ],
+          "bertscore_f1": 0.7961986656983694,
+          "bertscore_f1_primary": 0.7961447215080262,
+          "bertscore_f1_diff": 5.394419034322103e-05,
+          "bertscore_f1_diff_ci95": [
+            -0.00307147741317749,
+            0.002748564084370931
+          ],
+          "low_subset_rougeL_before": 0.17188042882949925,
+          "low_subset_rougeL_after": 0.14502844235860504
+        },
+        {
+          "name": "D_mbr_everywhere",
+          "n": 150,
+          "fraction_swapped": 1.0,
+          "rougeL_f1": 0.2563001712994321,
+          "rougeL_f1_primary": 0.2510933317504717,
+          "rougeL_f1_diff": 0.005206839548960449,
+          "rougeL_f1_diff_ci95": [
+            -0.008071756837593369,
+            0.017157942733371467
+          ],
+          "bertscore_f1": 0.7986597716808319,
+          "bertscore_f1_primary": 0.7961447215080262,
+          "bertscore_f1_diff": 0.002515050172805786,
+          "bertscore_f1_diff_ci95": [
+            -0.0019485982259114583,
+            0.006372870206832886
+          ],
+          "low_subset_rougeL_before": 0.2510933317504717,
+          "low_subset_rougeL_after": 0.2563001712994321
+        }
+      ],
+      "cascade_sweep_exploratory": [
+        {
+          "name": "cascade7b_lowest_10pct_by_rank",
+          "n": 150,
+          "fraction_swapped": 0.1,
+          "rougeL_f1": 0.2516485266210334,
+          "rougeL_f1_primary": 0.2510933317504717,
+          "rougeL_f1_diff": 0.0005551948705616989,
+          "rougeL_f1_diff_ci95": [
+            -0.003227410476462362,
+            0.0045666971968968744
+          ],
+          "bertscore_f1": 0.7966341960430146,
+          "bertscore_f1_primary": 0.7961447215080262,
+          "bertscore_f1_diff": 0.0004894745349884033,
+          "bertscore_f1_diff_ci95": [
+            -0.0009016462167104085,
+            0.0019842302799224854
+          ],
+          "low_subset_rougeL_before": 0.1803554760356381,
+          "low_subset_rougeL_after": 0.18590742474125507
+        },
+        {
+          "name": "cascade7b_lowest_20pct_by_rank",
+          "n": 150,
+          "fraction_swapped": 0.2,
+          "rougeL_f1": 0.25379324328414726,
+          "rougeL_f1_primary": 0.2510933317504717,
+          "rougeL_f1_diff": 0.00269991153367557,
+          "rougeL_f1_diff_ci95": [
+            -0.002371140272704398,
+            0.007919040632564994
+          ],
+          "bertscore_f1": 0.7970496261119843,
+          "bertscore_f1_primary": 0.7961447215080262,
+          "bertscore_f1_diff": 0.0009049046039581299,
+          "bertscore_f1_diff_ci95": [
+            -0.0011140926678975423,
+            0.003101267417271932
+          ],
+          "low_subset_rougeL_before": 0.19507350152994948,
+          "low_subset_rougeL_after": 0.20857305919832733
+        },
+        {
+          "name": "cascade7b_lowest_30pct_by_rank",
+          "n": 150,
+          "fraction_swapped": 0.3,
+          "rougeL_f1": 0.25695504074029085,
+          "rougeL_f1_primary": 0.2510933317504717,
+          "rougeL_f1_diff": 0.005861708989819125,
+          "rougeL_f1_diff_ci95": [
+            -0.0010107571183676724,
+            0.012951171057262914
+          ],
+          "bertscore_f1": 0.7984759998321533,
+          "bertscore_f1_primary": 0.7961447215080262,
+          "bertscore_f1_diff": 0.0023312783241271973,
+          "bertscore_f1_diff_ci95": [
+            -0.00028345545132954915,
+            0.005116652250289917
+          ],
+          "low_subset_rougeL_before": 0.2048479977362629,
+          "low_subset_rougeL_after": 0.22438702770232663
+        },
+        {
+          "name": "cascade7b_lowest_40pct_by_rank",
+          "n": 150,
+          "fraction_swapped": 0.4,
+          "rougeL_f1": 0.25641496530469354,
+          "rougeL_f1_primary": 0.2510933317504717,
+          "rougeL_f1_diff": 0.005321633554221836,
+          "rougeL_f1_diff_ci95": [
+            -0.004311903954609811,
+            0.014310849085734836
+          ],
+          "bertscore_f1": 0.797576007048289,
+          "bertscore_f1_primary": 0.7961447215080262,
+          "bertscore_f1_diff": 0.0014312855402628581,
+          "bertscore_f1_diff_ci95": [
+            -0.0015191960334777833,
+            0.0044567922751108805
+          ],
+          "low_subset_rougeL_before": 0.19910668476256202,
+          "low_subset_rougeL_after": 0.2124107686481166
+        },
+        {
+          "name": "cascade7b_lowest_50pct_by_rank",
+          "n": 150,
+          "fraction_swapped": 0.5,
+          "rougeL_f1": 0.2545168951325081,
+          "rougeL_f1_primary": 0.2510933317504717,
+          "rougeL_f1_diff": 0.003423563382036383,
+          "rougeL_f1_diff_ci95": [
+            -0.006357859474141579,
+            0.013768485016289096
+          ],
+          "bertscore_f1": 0.7982191101710001,
+          "bertscore_f1_primary": 0.7961447215080262,
+          "bertscore_f1_diff": 0.0020743886629740397,
+          "bertscore_f1_diff_ci95": [
+            -0.0016235717137654622,
+            0.006086766719818115
+          ],
+          "low_subset_rougeL_before": 0.20848404498679549,
+          "low_subset_rougeL_after": 0.21533117175086824
+        }
+      ],
+      "mbr_changed_fraction": 0.48,
+      "signals": {
+        "mean_prob": {
+          "auroc_good": 0.6489825581395349,
+          "auroc_ci95": [
+            0.5668276972624798,
+            0.7325036075036075
+          ],
+          "spearman_rougeL": 0.34631913150182453,
+          "rougeL_top30": 0.3339789105449303
+        },
+        "sample_mean_prob": {
+          "auroc_good": 0.6824127906976745,
+          "auroc_ci95": [
+            0.6126373626373627,
+            0.7453703703703703
+          ],
+          "spearman_rougeL": 0.38949721444874547,
+          "rougeL_top30": 0.3397104594510905,
+          "minus_mean_prob_auroc_ci95": [
+            -0.033303167420814406,
+            0.10903873744619796
+          ]
+        },
+        "consistency": {
+          "auroc_good": 0.7897892441860465,
+          "auroc_ci95": [
+            0.7207446808510638,
+            0.8509897360703812
+          ],
+          "spearman_rougeL": 0.5448555253929908,
+          "rougeL_top30": 0.37376838048642713,
+          "minus_mean_prob_auroc_ci95": [
+            0.04962598066046342,
+            0.22928571428571431
+          ]
+        },
+        "consistency_plus_mean_prob_rank": {
+          "auroc_good": 0.7626271802325582,
+          "auroc_ci95": [
+            0.687889077532541,
+            0.8286406025824964
+          ],
+          "spearman_rougeL": 0.5227426609934347,
+          "rougeL_top30": 0.34916125946106674,
+          "minus_mean_prob_auroc_ci95": [
+            0.06606334841628958,
+            0.16792929292929293
+          ]
+        }
+      }
+    }
+  },
+  "preregistered": {
+    "cascade_fraction_on_dev": 0.2,
+    "thresholds_from_dev": {
+      "mean_prob": 0.37837639835726916,
+      "consistency": 0.23649222641158124
+    },
+    "primary_rule": "A: cascade to 7B when mean token probability < tau"
+  },
+  "probe": {
+    "train_cv_auroc": {
+      "all/C=0.001": 0.6096376140031146,
+      "all/C=0.01": 0.6067790257793798,
+      "all/C=0.1": 0.6056707055414807,
+      "layer8/C=0.001": 0.5805467259157239,
+      "layer8/C=0.01": 0.5674768338247673,
+      "layer8/C=0.1": 0.5649577959988011,
+      "layer14/C=0.001": 0.6040207467559313,
+      "layer14/C=0.01": 0.5969019665573626,
+      "layer14/C=0.1": 0.5950215291115851,
+      "layer20/C=0.001": 0.6267825635701306,
+      "layer20/C=0.01": 0.6175620149489187,
+      "layer20/C=0.1": 0.6163943013946998,
+      "layer28/C=0.001": 0.5913414604285121,
+      "layer28/C=0.01": 0.5872654706572227,
+      "layer28/C=0.1": 0.5853557954445657
+    },
+    "selected": "layer20/C=0.001",
+    "splits": {
+      "dev": {
+        "probe": {
+          "auroc_good": 0.6583111111111111,
+          "auroc_ci95": [
+            0.5596428571428571,
+            0.7607111111111111
+          ]
+        },
+        "mean_prob": {
+          "auroc_good": 0.5425777777777778,
+          "auroc_ci95": [
+            0.4439900426742532,
+            0.6493945868945868
+          ]
+        },
+        "ext2_learned": {
+          "auroc_good": 0.5617777777777778,
+          "auroc_ci95": [
+            0.4726173541963016,
+            0.6471139430284858
+          ]
+        },
+        "probe_minus_mean_prob_ci95": [
+          0.018787990421808787,
+          0.2191951566951567
+        ]
+      },
+      "test": {
+        "probe": {
+          "auroc_good": 0.6933139534883721,
+          "auroc_ci95": [
+            0.6281833616298812,
+            0.7581168831168831
+          ]
+        },
+        "mean_prob": {
+          "auroc_good": 0.6339026162790697,
+          "auroc_ci95": [
+            0.5519770978708177,
+            0.7179943100995733
+          ]
+        },
+        "ext2_learned": {
+          "auroc_good": 0.7162063953488372,
+          "auroc_ci95": [
+            0.6258823529411764,
+            0.8015745213812847
+          ]
+        },
+        "probe_minus_mean_prob_ci95": [
+          -0.029642857142857082,
+          0.15403240826969644
+        ]
+      }
+    }
+  }
+}

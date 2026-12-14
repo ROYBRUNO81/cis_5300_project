@@ -23,4 +23,9 @@ are on the [ms2 branch](https://github.com/ROYBRUNO81/cis_5300_project/tree/ms2)
 
 ## Milestone 4
 
-Retrieval extension final results (LoRA fine-tuning + BM25, 2x2 ablation, test results): [MS4_RETRIEVAL.md](MS4_RETRIEVAL.md).
+- **MS3:** adding one relevant earlier paragraph (BM25) to a frozen Qwen2.5-1.5B raised test ROUGE-L from 0.2262 to 0.2483.
+- **MS4:** LoRA + BM25 is our best system (0.2511), with no significant gain from fine-tuning itself. Agreement across
+  8 sampled outputs is the best confidence signal (test AUROC 0.790, against 0.649 for token probability).
+
+Methods, results, confidence and references: [MS4_README.md](MS4_README.md).
+Human-label instructions: [results/ms4-labels](results/ms4-labels/README.md).

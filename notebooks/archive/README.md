@@ -2,7 +2,7 @@
 
 These notebooks produced the **Milestone 2 and Milestone 3** results. They are kept so every number the
 final report cites can be reproduced. **None of them is part of the MS4 extension work.** MS4 lives in
-`notebooks/MS4_Ext1_LoRA_Finetune.ipynb` and `notebooks/MS4_Ext2_Confidence.ipynb` (see `MS4_RETRIEVAL.md`).
+`notebooks/MS4_*.ipynb` (see `MS4_README.md`).
 
 | Notebook | Milestone | What it produced | Results folder |
 |---|---|---|---|

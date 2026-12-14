@@ -1,0 +1,32 @@
+{
+ "dev": {
+  "primary_predictions": "results/ms4/dev-ft-prefix-epoch-1-bm25-predictions.jsonl",
+  "primary_scores": "results/ms4/dev-ft-prefix-epoch-1-bm25-scores.jsonl",
+  "fallback_scores": "results/ms3-generator-7b/dev-7b-bm25-scores.jsonl",
+  "mbr_predictions": "results/ms4-lowconf/dev-mbr-predictions.jsonl",
+  "mbr_scores": "results/ms4-lowconf/dev-mbr-scores.jsonl"
+ },
+ "test": {
+  "primary_predictions": "results/ms4/test-ft-prefix-epoch-1-bm25-predictions.jsonl",
+  "primary_scores": "results/ms4/test-ft-prefix-epoch-1-bm25-scores.jsonl",
+  "fallback_scores": "results/ms4-lowconf/test-7b-bm25-scores.jsonl",
+  "mbr_predictions": "results/ms4-lowconf/test-mbr-predictions.jsonl",
+  "mbr_scores": "results/ms4-lowconf/test-mbr-scores.jsonl"
+ },
+ "cascade_fraction": 0.2,
+ "ext2_per_example": "results/ms4-confidence/per-example.json",
+ "probe": {
+  "train": {
+   "features": "runs/ms4-lowconf/train-probe.npz",
+   "scores": "results/ms4-confidence/train-bm25-scores.jsonl"
+  },
+  "dev": {
+   "features": "runs/ms4-lowconf/dev-probe.npz",
+   "scores": "results/ms3-utility/dev-bm25-scores.jsonl"
+  },
+  "test": {
+   "features": "runs/ms4-lowconf/test-probe.npz",
+   "scores": "results/ms3/test-bm25-default-scores.jsonl"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+  "dev": {
+    "all_rougeL": 0.2204472570399693,
+    "top30": {
+      "consistency": 0.2901603911370274,
+      "mean_prob": 0.2617466674786884,
+      "consistency_minus_all_ci95": [
+        0.03694675675873779,
+        0.11445965701231886
+      ],
+      "consistency_minus_mean_prob_ci95": [
+        0.003403831662867396,
+        0.057639385481537686
+      ],
+      "selected_target_words": {
+        "60": 6,
+        "10": 32,
+        "30": 7
+      }
+    },
+    "top30_within_length": {
+      "consistency": 0.2956561433986128,
+      "mean_prob": 0.2680718531040413,
+      "consistency_minus_all_ci95": [
+        0.03802568923830624,
+        0.11566450952669236
+      ],
+      "consistency_minus_mean_prob_ci95": [
+        -0.007410362907384477,
+        0.05624883257732918
+      ],
+      "selected_target_words": {
+        "10": 18,
+        "30": 12,
+        "60": 13
+      }
+    }
+  },
+  "test": {
+    "all_rougeL": 0.2510933317504717,
+    "top30": {
+      "consistency": 0.37376838048642724,
+      "mean_prob": 0.3339789105449303,
+      "consistency_minus_all_ci95": [
+        0.07805055133425476,
+        0.1565635479295439
+      ],
+      "consistency_minus_mean_prob_ci95": [
+        -0.007687315042768483,
+        0.06941264976770184
+      ],
+      "selected_target_words": {
+        "30": 12,
+        "60": 3,
+        "10": 30
+      }
+    },
+    "top30_within_length": {
+      "consistency": 0.3755900315668005,
+      "mean_prob": 0.3528403580952905,
+      "consistency_minus_all_ci95": [
+        0.07975797667873949,
+        0.16579406394726143
+      ],
+      "consistency_minus_mean_prob_ci95": [
+        0.0005499482894943952,
+        0.06989882514964191
+      ],
+      "selected_target_words": {
+        "10": 17,
+        "30": 17,
+        "60": 9
+      }
+    }
+  }
+}
