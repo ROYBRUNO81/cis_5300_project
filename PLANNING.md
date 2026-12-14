@@ -15,6 +15,7 @@ Update the status table when something changes. Methods and finished results are
 | Cause 2: is context missing? | **Often, but retrieving more from the paper didn't fix it** on test | Hansheng |
 | Cause 3: does the model ignore good context? | **No.** It uses relevant passages, and pushing it harder made things worse | Hansheng |
 | Calibrated length: show less instead of nothing | Done. **Works on test:** helps 41% of requests instead of 17%, with equally reliable suggestions | Hansheng |
+| Next step: predict 10 words at a time | Notebook ready; run it on Colab | Hansheng |
 | Human check of the AI labels, 30 each | To do, about 45 minutes each | Sheila, Bruno |
 | Report, slides, zip | To do | Hansheng drafts; Sheila and Bruno review |
 | Video | To do | Everyone |
@@ -204,6 +205,17 @@ More context didn't fix low confidence, so we asked a different question: when t
 **Limits:** AI labels, a simple value formula, cuts at a fixed word count, and test examples we had already studied. If a bad suggestion costs only half as much, showing 10 words every
 time does about as well on test.
 
+### Next: predict 10 words at a time (Extension 4, not run yet)
+
+- **Why:** on test, a good first 10 words still leads to an acceptable 30 only 15 of 44 times, and a bad start almost never recovers (1 of 47). Our decoding is greedy,
+  so continuing in steps changes nothing by itself. Something new has to happen between steps.
+- **What we test:** predict words 11–20 after (a) the system's own first 10 words or (b) the author's, which simulates a writer who corrects the suggestion. Each is run with the
+  original passage and with a new BM25 search. The search uses the 10 words just written plus a draft of the next 10, as in FLARE [9] and RepoCoder [10].
+- **Rules fixed in advance:** the new search goes on to test only if it gives more acceptable suggestions on dev. The writer-corrects comparison is reported on both splits.
+- **Limits:** the author's real words are a best case for a correction. Claude labels the results.
+
+Run [MS4_Ext4_Next_Step.ipynb](notebooks/MS4_Ext4_Next_Step.ipynb) on Colab. Its first cell lists the steps to import, label and analyze.
+
 ## Literature we build on
 
 | Review section | Paper | How we use it |
@@ -229,7 +241,7 @@ Sheila is unavailable Monday and Bruno is unavailable Tuesday, so their work is 
 | Wed evening | Record the video together | Record | Record |
 | Thu, Dec 17 | Submit | Final read | Final read |
 
-**Experiments are finished.** What's left is the human check, the report, the slides and the video.
+**One small experiment is left:** Extension 4. After that, what's left is the human check, the report, the slides and the video.
 
 ## How to write up each exploration
 
@@ -267,3 +279,5 @@ python scripts/analyze_ms4_context.py
 6. Chuang et al. (2024). [Lookback Lens](https://arxiv.org/abs/2407.07071). EMNLP.
 7. Shi et al. (2023). [Trusting Your Evidence: Hallucinate Less with Context-aware Decoding](https://arxiv.org/abs/2305.14739). arXiv:2305.14739.
 8. Huang et al. (2024). [Calibrating Long-form Generations from Large Language Models](https://aclanthology.org/2024.findings-emnlp.785/). Findings of EMNLP.
+9. Jiang et al. (2023). [Active Retrieval Augmented Generation](https://arxiv.org/abs/2305.06983) (FLARE). EMNLP.
+10. Zhang et al. (2023). [RepoCoder: Repository-Level Code Completion Through Iterative Retrieval and Generation](https://arxiv.org/abs/2303.12570). EMNLP.
