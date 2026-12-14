@@ -1,0 +1,88 @@
+"""MS4 Extension 4: ask a model whether a suggestion is acceptable, P(True) (GPU).
+
+Follows Kadavath et al. (2022), arXiv 2207.05221, section 4: show the prompt and a proposed answer, ask
+"(A) True / (B) False", and read the probability of A. They found that a few examples are needed for good
+calibration, and that showing the model some of its own samples helps, though less for long answers. Both are
+tested here: `p_true` (4 examples) and `p_true_samples` (4 examples, 5 samples each).
+
+The 4 examples are dev suggestions with AI labels, never from the same paper as the question.
+
+    python ms4-self-eval.py --split test --model .models/qwen --output test-self-eval.jsonl
+"""
+import argparse
+import csv
+import os
+from pathlib import Path
+import random
+
+os.environ['TOKENIZERS_PARALLELISM'] = 'false'
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+from common import read_jsonl, write_jsonl
+
+
+def load(split):
+    with open(f'results/ms4-labels/ai-{split}-150.csv', encoding='utf-8-sig') as file:
+        rows = {r['example_id']: r for r in csv.DictReader(file)}
+    for r in read_jsonl(f'results/ms4-lowconf/{split}-samples.jsonl'):
+        rows[r['example_id']]['samples'] = [s['text'] for s in r['samples']][:5]
+    return list(rows.values())
+
+
+def block(row, samples, answer=None):
+    ideas = ''.join(f'- {s}\n' for s in row['samples']) if samples else ''
+    return (f"Earlier in the paper: {row['retrieved_passage'].strip()}\n\nParagraph so far: {row['prefix'].strip()}\n\n"
+            + (f'Some possible continuations:\n{ideas}\n' if samples else '')
+            + f"Proposed continuation: {row['model_continuation'].strip()}\n\n"
+            'Could the author keep the proposed continuation with only small wording edits?\n (A) True\n (B) False\n'
+            'The answer is: (' + (f'{answer})\n\n---\n\n' if answer else ''))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--split', choices=['dev', 'test'], required=True)
+    parser.add_argument('--model', required=True)
+    parser.add_argument('--revision')
+    parser.add_argument('--nf4', action='store_true', help='4-bit loading for the 7B evaluator')
+    parser.add_argument('--output', required=True)
+    parser.add_argument('--limit', type=int)
+    args = parser.parse_args()
+    if Path(args.output).exists():
+        print('already done:', args.output)
+        return
+    device = 'cuda' if torch.cuda.is_available() else 'cpu'
+    tokenizer = AutoTokenizer.from_pretrained(args.model, revision=args.revision)
+    options = {}
+    if args.nf4:
+        from transformers import BitsAndBytesConfig
+        options['quantization_config'] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type='nf4',
+                                                            bnb_4bit_compute_dtype=torch.float16)
+    model = AutoModelForCausalLM.from_pretrained(args.model, revision=args.revision, device_map={'': device},
+                                                 dtype=torch.float16 if device == 'cuda' else torch.float32, **options).eval()
+    choice = [tokenizer.encode(x, add_special_tokens=False) for x in 'AB']
+    assert all(len(c) == 1 for c in choice)
+    paper = lambda r: r['example_id'].rsplit(':', 1)[0]
+    # short targets keep the four examples small
+    pool = [r for r in load('dev') if int(r['target_words']) <= 30]
+    random.Random(5300).shuffle(pool)
+    output = []
+    for n, row in enumerate(load(args.split)[:args.limit], 1):
+        pick = lambda label: [r for r in pool if r['acceptable'] == label and paper(r) != paper(row)][:2]
+        shots = [r for pair in zip(pick('1'), pick('0')) for r in pair]
+        result = {'example_id': row['example_id']}
+        for name, samples in (('p_true', False), ('p_true_samples', True)):
+            prompt = ''.join(block(r, samples, 'A' if r['acceptable'] == '1' else 'B') for r in shots) + block(row, samples)
+            ids = tokenizer(prompt, return_tensors='pt', add_special_tokens=False).input_ids.to(device)
+            with torch.inference_mode():
+                logits = model(ids, logits_to_keep=1).logits[0, -1].float()
+            result[name] = float(logits[[choice[0][0], choice[1][0]]].softmax(-1)[0])
+            result[name + '_mass'] = float(logits.softmax(-1)[[choice[0][0], choice[1][0]]].sum())
+        output.append(result)
+        if n % 25 == 0:
+            print(n, 'done', flush=True)
+    write_jsonl(args.output, output)
+
+
+if __name__ == '__main__':
+    main()

@@ -10,10 +10,10 @@ Update the status table when something changes. Methods and finished results are
 | Retrieval: BM25, controls, LoRA | Done | Hansheng, Sheila |
 | Confidence signals compared, using ROUGE-L as "good" | Done | Hansheng |
 | AI labels for all 300 dev and test suggestions | Done | Hansheng (Claude as judge) |
-| Calibration on those labels | First pass done. **No signal clearly beats suggestion length yet** | Hansheng |
+| Confidence scores compared: token probability, P(True), NLI, sample agreement, number check | Done. **Self-evaluation works best; NLI doesn't work** | Hansheng |
 | Cause 1: is the metric wrong? | **Yes.** ROUGE-L often rewards unacceptable suggestions | Hansheng |
-| Cause 2: is context missing? | **Often.** Next: generate with more context | Hansheng |
-| Cause 3: does the model ignore good context? | First evidence says sometimes. Next: attention test | Hansheng |
+| Cause 2: is context missing? | **Often.** Next: run the [Extension 3 notebook](notebooks/MS4_Ext3_Context_Attention.ipynb) | Hansheng |
+| Cause 3: does the model ignore good context? | First evidence says sometimes. Next: same notebook | Hansheng |
 | Human check of the AI labels, 30 each | To do, about 45 minutes each | Sheila, Bruno |
 | Report, slides, zip | To do | Hansheng drafts; Sheila and Bruno review |
 | Video | To do | Everyone |
@@ -36,25 +36,44 @@ call that saw only the text, never a confidence score or ROUGE-L. Relabeling 30 
 That shows the judge is consistent, not that it is right, so Sheila and Bruno each label the same 30. If AI–human agreement is under about
 80%, or clearly below human–human agreement, we call these results exploratory. LLM judges have known biases [5].
 
-**What we found.** Only 33% of dev and **27% of test suggestions are acceptable**. Maps are fit on dev and tested on test:
+**What we compared.** Our literature review promised three scores: average token probability, P(True) and an NLI evidence check. We added
+sample agreement and a check for unsupported numbers.
 
-| Information used | Test AUROC | Test Brier (lower is better) |
-|---|---:|---:|
-| Always predict the dev average | 0.500 | 0.201 |
-| Token probability | 0.480 | 0.206 |
-| Sample agreement | 0.680 | 0.194 |
-| Suggestion length (10, 30 or 60 words) | 0.693 | **0.172** |
-| **Length + sample agreement** | **0.748** | 0.175 |
+- **P(True)**, from Kadavath et al. [3]: show a model the suggestion, ask "could the author keep it?", and read the probability of "True". We give 4 labeled
+  dev examples, never from the same paper. "With samples" also shows 5 of the system's other sampled suggestions.
+- **NLI evidence check:** does the passage or prefix entail the suggestion?
+- **Number check:** does every number in the suggestion appear in the prefix or passage?
 
-- Sample agreement still beats token probability on AUROC: difference [+0.08, +0.32].
-- But it is far weaker than with ROUGE-L as "good" (0.790). Much of what it captures is length: 49% of 10-word suggestions are
-  acceptable, against 17% of 30-word and 6% of 60-word ones.
-- Adding agreement to length raises AUROC by 0.054, [−0.001, +0.114]. This is promising, not established.
+**What we found.** Only 33% of dev and **27% of test suggestions are acceptable**: 49% of 10-word ones, 17% of 30-word and 6% of 60-word. So
+length is a strong baseline that every score must beat. Maps are fit on dev and tested on test.
 
-**Next.** Two signals we haven't tried:
-1. *Unsupported numbers:* does the suggestion contain a number or citation that isn't in the prefix or passage?
-2. *Agreement across passages:* generate with different passages and compare the outputs. REPLUG [1] motivates this, as our literature
-   review suggested. The context runs below produce these outputs anyway.
+| Score | Test AUROC alone | Test AUROC with length | Gain over length |
+|---|---:|---:|---|
+| Length only | 0.693 | – | – |
+| Token probability | 0.480 | 0.718 | [−0.025, +0.090] |
+| NLI entailment | 0.452 | 0.692 | [−0.042, +0.040] |
+| Numbers supported | 0.583 | 0.724 | [−0.032, +0.082] |
+| Sample agreement | 0.680 | 0.748 | [−0.001, +0.114] |
+| P(True), 1.5B | 0.602 | 0.726 | [−0.006, +0.075] |
+| P(True) with samples, 1.5B | **0.721** | 0.756 | **[+0.017, +0.112]** |
+| P(True), 7B | 0.666 | 0.795 | **[+0.046, +0.154]** |
+| P(True) with samples, 7B | 0.650 | **0.800** | **[+0.040, +0.171]** |
+
+1. **Self-evaluation is the most useful score.** It is the clearest gain over length. Kadavath et al.'s idea carries over to writing.
+2. **Showing samples helps the small model**: +0.139 on dev [+0.046, +0.229] and +0.119 on test [+0.035, +0.215]. It does nothing for the 7B.
+3. **NLI doesn't work here.** It is at chance. Good suggestions usually add something new, so the source text rarely entails them.
+4. **An unsupported number is a warning sign.** None of the 29 flagged dev suggestions and 6 of 40 flagged on test are acceptable, yet 22 of those 40
+   have ROUGE-L of at least 0.20. The rubric also mentions unsupported numbers, so part of this is by design.
+5. **It is weakest in computer vision.** P(True) with samples on 1.5B scores 0.78 on NLP, 0.78 on ML and 0.61 on CV, with 50 test suggestions each.
+
+**The score we would ship**, chosen by cross-validation on dev only: length + token probability + numbers supported + P(True) 7B. On test it
+has AUROC 0.757 and Brier 0.169, against 0.172 for length and 0.201 for always predicting the dev average. If we show only the
+most confident 30%, **56% are acceptable instead of 27%** (length alone gives 47%). But its gain over length isn't established: AUROC [−0.019, +0.144], Brier [−0.038, +0.034].
+
+**Read these as exploratory.** We compared nine scores on 150 examples that we had already studied, and the labels come from Claude.
+
+**Next.** Agreement across passages, as REPLUG [1] suggests: does the suggestion change when the passage changes? The Extension 3 notebook
+produces it. Then rerun everything once the human labels are in.
 
 ## Objective B: explain low confidence, then fix it
 
@@ -90,8 +109,8 @@ Brackets are 95% intervals that resample papers.
 
   Dev agrees (none: 67% vs 33%). Better context also goes with better suggestions: on test, 20% are acceptable with no needed content, 32% with
   some and 43% with all (dev: 20%, 35%, 64%).
-- **So next:** for low-confidence dev cases, generate with the top 3 passages in a larger budget, the neighbors of the top passage, a
-  random passage, and the best passage chosen using the answer. The last one is an upper bound, not a usable system.
+- **So next:** the Extension 3 notebook generates with no passage, the top 3 passages, the neighbors of the top passage, random passages and an
+  "oracle" passage chosen using the answer. Random passages show whether relevance matters. The oracle is an upper bound, not a usable system.
 - **Fix if it works:** retrieve more only when confidence is low. If even the best passage doesn't help, stay silent.
 - **Caution:** much of this content may not be in the paper yet. In MS3, earlier paragraphs fully supported only 3 of 27 missed claims.
 
@@ -101,9 +120,9 @@ Brackets are 95% intervals that resample papers.
 - **Tried:** looked only at suggestions whose passage and prefix contain everything needed.
 - **Observed:** 12 of 21 on test and 9 of 25 on dev were still unacceptable. Joren et al. [4] also find that smaller models often fail with
   sufficient context.
-- **So next:** measure attention on the passage, as in Lookback Lens [6]. Attention alone doesn't prove use, so also remove or swap
-  the passage and measure how much the output probability changes.
-- **Fix if it works:** context-aware decoding [7], which gives the passage more weight.
+- **So next:** the notebook measures attention on the passage, as in Lookback Lens [6]. Attention alone doesn't prove use, so it also removes or swaps
+  the passage and measures how much the output probability changes.
+- **Fix if it works:** context-aware decoding [7], which gives the passage more weight. The notebook runs it too.
 
 ### What errors look like
 
@@ -112,7 +131,8 @@ On test, the main problem among the 109 unacceptable suggestions is a wrong clai
 
 ### How we decide
 
-Choose a fix on dev, then run test once for it. We have already looked at the test results above, so they are exploratory. The earlier
+The rule is fixed in advance: among top 3, neighbors and context-aware decoding, take the one with the most acceptable suggestions on
+low-confidence dev cases, then label test once for that fix. If none beats the current system, we keep it. With 43 dev cases, only a large gain will be clear. We have already looked at the test results above, so they are exploratory. The earlier
 attempts stay in the report: the 7B handoff and consensus choice gave no significant ROUGE-L gain on test.
 
 ## Literature we build on
@@ -121,10 +141,12 @@ attempts stay in the report: the 7B handoff and consensus choice gave no signifi
 |---|---|---|
 | 1. Retrieval | REPLUG, Shi et al. (2024) [1] | Frozen model plus retrieved text; relevance matters; disagreement across passages as a confidence signal |
 | 2. Text completion | ScholarCopilot, Wang et al. (2025) [2] | Same setting, academic writing. It doesn't test whether confidence predicts acceptability; we do |
-| 3. Confidence and calibration | **To add: the paper from section 3 of our review** | Our main comparison for Objective A |
+| 3. Confidence and calibration | Language Models (Mostly) Know What They Know, Kadavath et al. (2022) [3] | P(True) is one of our scores. We test it on open-ended writing, with a much smaller model |
 
-Until we add the section 3 paper, the closest match we found is Huang et al. (2024) [3]. They also use sample agreement as confidence, check an AI judge
-against people (75 samples per task), and find that relevant documents improve calibration on two of three measures.
+**What we add to Kadavath et al.** They study questions with clear right answers and models up to 52B parameters. We ask whether a
+*writer* would accept open-ended text from a 1.5B model, then ask *why* confidence is low and whether more context fixes it. They also found that a
+relevant article in the context raises confidence, which is the link to our Cause 2. Huang et al. [8] is useful related work on
+calibrating longer answers.
 
 ## Schedule
 
@@ -132,30 +154,46 @@ Sheila is unavailable Monday and Bruno is unavailable Tuesday, so their work is 
 
 | Day | Hansheng | Sheila | Bruno |
 |---|---|---|---|
-| Mon, Dec 14 | More-context and attention runs; the two new signals | Nothing | Nothing |
+| Mon, Dec 14 | Run the Extension 3 notebook (60–80 minutes); Claude labels the outputs | Nothing | Nothing |
 | Tue, Dec 15 | Analyze results; draft the report, including error analysis | Label 30 (about 45 min) | Nothing |
 | Wed, Dec 16 | Finish the report; draft slides; build the zip | Review the error analysis; choose 2–3 examples | Label 30 (about 45 min); polish the slides |
 | Wed evening | Record the video together | Record | Record |
 | Thu, Dec 17 | Submit | Final read | Final read |
 
-**If time runs short:** context, then the two new signals, then attention. Attention can be future work.
+**If time runs short:** finish the context results first. Attention can be future work.
 
 ## How to write up each exploration
 
 What we expected, what we tried, what we observed (number, interval, one real example), and what we did next.
 
+## Run the Extension 3 notebook
+
+1. Open [MS4_Ext3_Context_Attention.ipynb](notebooks/MS4_Ext3_Context_Attention.ipynb) in Colab with a GPU, signed in to the Drive that holds the LoRA adapter.
+2. Choose *Run all* and allow Drive access. If it disconnects, run all again; finished work is kept.
+3. Save it with outputs over the file in `notebooks/`, then run:
+
+```
+python scripts/import_ms3_colab.py notebooks/MS4_Ext3_Context_Attention.ipynb --output results/ms4-context
+python scripts/label_ms4_contexts.py dev
+python scripts/analyze_ms4_context.py                      # prints chosen_fix
+python scripts/label_ms4_contexts.py test --only <chosen fix>
+python scripts/analyze_ms4_context.py
+```
+
 ## Reproduce
 
 - `python scripts/label_with_claude.py acceptable dev`: AI labels. Use `sufficiency` for passages, and `test` or `repeat` for the other sets.
-- `python scripts/analyze_ms4_labels.py`: every number in Objectives A and B. Rerun it after the human sheets are filled in to get agreement.
+- `python scripts/analyze_ms4_labels.py`: acceptance rates, causes and rater agreement. Rerun it after the human sheets are filled in to get agreement.
+- `python scripts/analyze_ms4_signals.py`: the confidence score table. Its inputs come from `ms4-self-eval.py` and `ms4-nli.py`, run on the Jetson.
 - `python scripts/explore_ms4_low_confidence.py`: the earlier version, using ROUGE-L as "good".
 
 ## References
 
 1. Shi et al. (2024). [REPLUG: Retrieval-Augmented Black-Box Language Models](https://aclanthology.org/2024.naacl-long.463/). NAACL.
 2. Wang et al. (2025). [ScholarCopilot: Training Large Language Models for Academic Writing with Accurate Citations](https://arxiv.org/abs/2504.00824). arXiv:2504.00824.
-3. Huang et al. (2024). [Calibrating Long-form Generations from Large Language Models](https://aclanthology.org/2024.findings-emnlp.785/). Findings of EMNLP.
+3. Kadavath et al. (2022). [Language Models (Mostly) Know What They Know](https://arxiv.org/abs/2207.05221). arXiv:2207.05221.
 4. Joren et al. (2024). [Sufficient Context: A New Lens on Retrieval Augmented Generation Systems](https://arxiv.org/abs/2411.06037). arXiv:2411.06037.
 5. Zheng et al. (2023). [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685). NeurIPS Datasets and Benchmarks.
 6. Chuang et al. (2024). [Lookback Lens](https://arxiv.org/abs/2407.07071). EMNLP.
 7. Shi et al. (2023). [Trusting Your Evidence: Hallucinate Less with Context-aware Decoding](https://arxiv.org/abs/2305.14739). arXiv:2305.14739.
+8. Huang et al. (2024). [Calibrating Long-form Generations from Large Language Models](https://aclanthology.org/2024.findings-emnlp.785/). Findings of EMNLP.

@@ -9,7 +9,8 @@ trusted. Agreement across 8 sampled outputs best predicts ROUGE-L (test AUROC 0.
 
 > **Update, December 13.** AI labels of whether a writer would accept each suggestion change the confidence result. Only 27% of test suggestions
 > are acceptable, and 64% of those with ROUGE-L of at least 0.20 are not. Against these labels, sample agreement has AUROC 0.680, and
-> suggestion length alone does as well (0.693). The confidence results below use ROUGE-L as "good", so read them as predicting word
+> suggestion length alone does as well (0.693). Self-evaluation, P(True) from [Kadavath et al. (2022)](https://arxiv.org/abs/2207.05221), adds to length most clearly
+> (0.795 with a 7B evaluator), and an NLI evidence check doesn't help. The confidence results below use ROUGE-L as "good", so read them as predicting word
 > overlap, not acceptability. The human check is pending. See [PLANNING.md](PLANNING.md).
 
 Contents: [Method](#method) · [Results](#results) · [Confidence](#confidence) ·
