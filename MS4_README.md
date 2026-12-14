@@ -13,9 +13,9 @@ trusted. Agreement across 8 sampled outputs best predicts ROUGE-L (test AUROC 0.
 > (0.795 with a 7B evaluator), and an NLI evidence check doesn't help.
 >
 > We also tried to fix low-confidence suggestions. Retrieving 3 passages raised the acceptable rate from 28% to 33% on dev but changed nothing on test
-> (25% for both, 28 cases). Context-aware decoding made it worse on dev (16%). What did work is showing less: a
-> calibrated rule that shows the first 10 words or nothing helps 41% of test requests, against 17% for full length or nothing, and 61% of what each shows is acceptable. The confidence results below use ROUGE-L as "good", so read them as predicting word
-> overlap, not acceptability. The human check is pending. See [PLANNING.md](PLANNING.md).
+> (25% for both, 28 cases). Context-aware decoding made it worse on dev (16%). Showing less helped more: a
+> calibrated rule that shows the first 10 words or nothing helps 41% of test requests, against 17% for full length or nothing. It also shows more bad suggestions, and whether that trade is worth it depends on which judge made the labels. The confidence results below use ROUGE-L as "good", so read them as predicting word
+> overlap, not acceptability. A second AI judge agrees on 93% of test labels; no person has labeled them. See [PLANNING.md](PLANNING.md).
 
 Contents: [Method](#method) · [Results](#results) · [Confidence](#confidence) ·
 [Observations](#observations) · [Reproduce](#reproduce) · [References](#references)
@@ -230,8 +230,8 @@ so these rows are not a direct comparison with it.
 
 ### Limits
 
-- "Good" is defined by ROUGE-L, and consistency is also computed with ROUGE-L. Human labels are needed to show that
-  consistency predicts what a reader would accept. First AI labels suggest it does so only weakly. The sheets are in [results/ms4-labels](results/ms4-labels/README.md).
+- "Good" is defined by ROUGE-L, and consistency is also computed with ROUGE-L. Only human labels could show that
+  consistency predicts what a reader would accept, and we have none. AI labels suggest it does so only weakly. The sheets are in [results/ms4-labels](results/ms4-labels/README.md).
 - With 30 papers per split, intervals are wide. We compared several signals and didn't correct for multiple comparisons.
 - The top-30% advantage of consistency over token probability is +0.040 [−0.008, +0.069] on test. AUROC is the
   stronger evidence that consistency is better.

@@ -1,0 +1,282 @@
+﻿example_id,words,acceptable,error_type,notes
+2202.00908:0,10,0,wrong_claim,"Watermark or signature methods need embedded information, not the original image."
+2202.00908:1,10,0,invented,"Unsupported citation number and muddled, redundant second detection goal."
+2202.00908:1,30,0,invented,Invents color-distribution method and citations; author describes PCA-based cloned-region detection.
+2202.00908:1,60,0,invented,"Unsupported color-distribution method and limitations, not backed by prefix or passage."
+2202.00908:2,10,0,wrong_claim,Claims using a small natural dataset; author instead generates synthetic datasets.
+2202.00908:2,30,0,invented,"Claims ImageNet training, but author generates synthetic data from COCO."
+2202.00908:2,60,0,invented,"Invents ImageNet training, contradicting the synthetic COCO data, and repeats itself."
+2202.00908:3,10,1,,Plausible next step of selecting images from chosen categories; author's mask-area consideration is compatible.
+2202.00908:3,30,0,wrong_claim,Describes random image and pixel replacement; author selects the largest category mask.
+2202.00908:4,10,0,generic,"Vague, unfinished justification that explains nothing about why forged regions matter."
+2202.00908:4,30,0,repetition,"Muddled, circular justification about non-forged regions that explains nothing."
+2202.00908:4,60,0,repetition,"Circular, self-repeating reasoning about forged and non-forged regions."
+2202.03704:0,10,1,,Completes the definition of T; trailing first-bound remark matches Lai and Robbins initiating work.
+2202.03704:1,10,1,,Sensibly completes the forward reference to the online setting.
+2202.03704:2,10,1,,Naturally completes the greedy procedure with budget exhaustion.
+2202.03704:3,10,1,,LP allocating each round's budget fits the fixed-per-round-budget description.
+2202.03704:3,30,0,invented,"Invents a centralized, unscalable LP criticism; the actual contrast is adaptive budgeting."
+2202.03704:4,10,0,repetition,"Restates zero regret already given; ""both cases"" has no referent."
+2204.09715:0,10,0,invented,The 100K parameter figure and its citation attribution have no support.
+2204.09715:1,10,0,generic,Vague reason; misses that these variants may themselves be inefficient here.
+2204.09715:2,10,0,invented,"Claims only Small models were used, which nothing supports; passage trains large ones."
+2204.09715:2,30,0,invented,Fabricates experimental choices about which models and hyperparameters were used.
+2204.09715:2,60,0,invented,"Fabricates experimental choices, round counts and client settings."
+2204.09715:3,10,0,repetition,Restates LM1B pretraining and drops the books corpus already mentioned.
+2204.09715:3,30,0,repetition,"Restates the prefix circularly, calling LM1B a subset of itself."
+2204.09715:4,10,0,wrong_claim,"Claims the combination succeeds, but author says it did not perform as well."
+2208.11945:0,10,1,,Fits the prefix and agrees that rounding causes large output error.
+2208.11945:0,30,0,wrong_claim,Attributes error to rounding the dot product rather than rounding activations.
+2208.11945:1,10,1,,Fits the motivation and matches the author's move to analyzing output error.
+2208.11945:2,10,1,,"Natural closing sentence, supported by the abstract and consistent with the author."
+2208.11945:3,10,0,wrong_claim,"Author states the assumption is uniformity allowing cancellation, not independence."
+2208.11945:3,30,0,wrong_claim,Assumes independence rather than uniformity leading to cancellation; example is circular.
+2208.11945:3,60,0,repetition,"""Independent"" is plausible, but the rest circles the same phrase without meaning."
+2208.11945:4,10,1,,"Correctly completes with step size optimization, matching passage and author."
+2208.11945:4,30,0,wrong_claim,Says BRECQ and QDrop optimize activation rounding; they optimize weight rounding.
+2212.03657:0,10,1,,Multi-level augmentation proposal fits the passage and the author's direction.
+2212.03657:0,30,0,repetition,Restates the same proposal twice with nearly identical wording.
+2212.03657:1,10,1,,Matches the method and nearly matches the author's wording.
+2212.03657:1,30,1,,Fits the prefix and matches the paper's three-level mixing method.
+2212.03657:2,10,1,,"Correctly defines y, matching the author's text."
+2212.03657:3,10,1,,Consistent with the passage's state-of-the-art claim across directions and fits the prefix.
+2212.03657:3,30,0,wrong_claim,Claims best on all directions with external data; author notes En-De exception.
+2212.03657:3,60,0,repetition,Loops the same sentences about best performance.
+2212.03657:4,10,1,,Matches the author's text and the abstract.
+2212.03657:4,30,1,,Fits the prefix and matches the passage's two-stage description accurately.
+2303.02421:0,10,1,,Broad but reasonable statement of significance that fits the paragraph.
+2303.02421:1,10,0,invented,Invents ten families; author says classification is species-wise.
+2303.02421:1,30,0,invented,Claims 10 viral families and an alignment step; author reports 18 species.
+2303.02421:1,60,0,invented,"Fabricates family count, alignment algorithms and clustering pipeline without support."
+2303.02421:2,10,1,,Over 90% fits the human count in the prefix (about 95%).
+2303.02421:2,30,0,invented,"Unsupported HTCRdb source, curation team and update claims."
+2303.02421:2,60,0,invented,Unsupported 90% figure and database claims; contradicts the author's composition.
+2303.02421:3,10,0,copied,"Reuses Influenza cluster description for VDjDB; author reports clearer, distinct clusters."
+2303.02421:4,10,0,wrong_claim,"Claims GAN embeddings are not trained, contradicting passage that GAN is trained on data."
+2303.02421:4,30,0,wrong_claim,Passage says GAN embeddings are trained on each group's original data.
+2304.03589:0,10,0,invented,Citation [242] is guessed; the author cites [152].
+2304.03589:0,30,1,,Accurate FCN description that fits; citation numbers need minor correction.
+2304.03589:0,60,1,,"FCN and U-Net description is accurate and fits; fix citations, trim unfinished last sentence."
+2304.03589:1,10,0,wrong_claim,Hardware suitability claim is unsupported and strays from the data-redundancy point.
+2304.03589:2,10,0,wrong_claim,"Blames memory size, but author cites memory-register communication bottleneck."
+2304.03589:2,30,0,invented,Invents DRMSNorm method and citation; author discusses communication bottleneck and FusedLN.
+2304.03589:2,60,0,invented,Fabricates cited methods DRMSNorm and DLN with no support.
+2304.03589:3,10,1,,"Plausible caveat that conversion is nontrivial, though vaguer than the accuracy trade-off."
+2304.03589:3,30,0,repetition,"Circularly restates that quantization converts inputs to low precision, adding little."
+2304.03589:4,10,0,generic,Vague 'improve the training' and 'great success' say nothing specific.
+2304.03589:4,30,0,repetition,"Loops on AdamW's success in transformer training, already stated in the prefix."
+2304.03589:4,60,0,repetition,Loops the same sentence about success in transformer training.
+2305.07892:0,10,1,,Fits the prefix and leads naturally into the limitation of these methods.
+2305.07892:0,30,1,,Matches the passage's critique of task-specific meta-regularization and leads into the proposal.
+2305.07892:0,60,1,,Consistent with the critique of problem-specific regularizers and the proposed general one.
+2305.07892:1,10,0,invented,Unsupported claim that the meta-model is linear; author defines data spaces.
+2305.07892:2,10,0,generic,Merely calls them expansion parameters; vague generalization claim adds nothing.
+2305.07892:2,30,0,repetition,Circularly calls the expansion property a generalization of itself.
+2305.07892:3,10,1,,Reasonable notation setup for the pre-trained source model; consistent with transfer-learning formulation.
+2305.07892:3,30,1,,Reasonable formulation continuation with notation consistent with the paper.
+2305.07892:4,10,1,,Completes the phrase and follows the abstract's description of DAC-MR.
+2305.08018:0,10,1,,Correctly completes classical MPNN behaviour and transitions naturally to DRew.
+2305.08018:1,10,0,invented,"Range [0,1] for a message delay across distances is unsupported."
+2305.08018:1,30,0,invented,"Delay range [0,1] is unsupported; delay relates to layers over distance r."
+2305.08018:1,60,0,wrong_claim,"Restricts delay τ to [0,1], but it is a layer-count delay tied to distance."
+2305.08018:2,10,0,wrong_claim,"Third LRGB dataset is image segmentation, not molecular classification."
+2305.08018:2,30,0,wrong_claim,"Third dataset is image segmentation, not molecular classification; shared-structure claim unsupported."
+2305.08018:3,10,1,,Fits the comparison with GraphGPS; only needs a task qualifier added.
+2305.08018:4,10,1,,"Completes the acknowledgement naturally, leaving the funding source open."
+2305.08018:4,30,0,invented,"Adds an unsupported grant number and funding claims, conflicting with the author's grants."
+2306.16710:0,10,0,wrong_claim,Unsupported claim that shorter vocal tracts cause articulation errors; dangling 'latter'.
+2306.16710:0,30,0,wrong_claim,Claims shorter vocal tracts are error-prone; redundantly says this concerns children.
+2306.16710:0,60,0,repetition,"Loops back, repeating the prefix's vocal tract and disfluency points."
+2306.16710:1,10,0,invented,Phoneme conversion is unsupported; author lower-cased text and removed punctuation.
+2306.16710:2,10,0,repetition,Redundantly calls an ASR system part of an ASR pipeline.
+2306.16710:2,30,0,repetition,"Circularly restates ASR and pronunciation information, adding an unsupported NovoSpeech system."
+2306.16710:2,60,0,repetition,Circularly restates the prefix and itself about pronunciation information.
+2306.16710:3,10,0,invented,"Unsupported, incoherent comparison of word duration with utterance."
+2306.16710:3,30,0,wrong_claim,"Claims word duration exceeds utterance duration, which is impossible; contradicts author's comparison."
+2306.16710:3,60,0,wrong_claim,"Impossible duration comparison, unsupported claims, and looping sentences."
+2306.16710:4,10,1,,"Completes the sentence sensibly, consistent with reasonable reported performance."
+2309.10711:0,10,1,,Completes the sentence sensibly: similar appearance leaves too little discriminative information.
+2309.10711:0,30,1,,"Sensible completion, consistent with the paper's latent-space EBM approach to fine-grained OSR."
+2309.10711:0,60,1,,Completes the sentence sensibly and summarizes the method consistently with the abstract.
+2309.10711:1,10,1,,Correctly continues to the external-data category; only the citation number needs checking.
+2309.10711:1,30,0,invented,"Unsupported citation numbers, plus a dubious claim that existing methods focus on localization."
+2309.10711:1,60,0,repetition,Loops the same clause repeatedly.
+2309.10711:2,10,1,,Fits the generative latent space EBM goal; compatible with the joint learning framework.
+2309.10711:3,10,1,,Sampled latent features as generator input fits; reconstruction remark is plausible.
+2309.10711:3,30,0,repetition,"Opening fits, but then loops, restating generator reconstruction with generic filler."
+2309.10711:4,10,0,wrong_claim,Presents fake image generation as a further use; author turns to social benefits.
+2310.20127:0,10,1,,Matches the passage's learnable probabilistic gate on each prompt layer.
+2310.20127:1,10,1,,Completes the gate's role over prompt generators sensibly; following sentence is plausible.
+2310.20127:1,30,0,invented,Fabricates a likelihood-based training objective unsupported by the passage.
+2310.20127:2,10,1,,Completes the sentence sensibly and leads into the regularizer's purpose.
+2310.20127:2,30,0,generic,"Claims optimization target is hyper-network's 'architectural consistency' vaguely and circularly, then trails into inner objective."
+2310.20127:2,60,0,wrong_claim,Wrongly splits roles between inner and outer objectives; regularizer is added to both.
+2310.20127:3,10,0,invented,"TREC citation is Voorhees and Tice, 2000; the 1998 year is fabricated."
+2310.20127:4,10,0,invented,Asserts an unsupported result about where prompts are located in the heat map.
+2310.20127:4,30,0,invented,"Asserts an unsupported layer-distribution trend, then starts repeating the same phrasing."
+2310.20127:4,60,0,repetition,Repeats the same sentence; also misses that middle layers are frequently chosen.
+2310.20470:0,10,1,,Completes the Hokkien point; SEAME example being absent from ASCEND is plausible.
+2310.20470:1,10,1,,Completes phrase naturally and opens a plausible further limitation about Internet data.
+2310.20470:1,30,0,invented,Introduces unsupported World Bank data claim and drifts from the representation argument.
+2310.20470:2,10,0,invented,The 12% figure has no support in prefix or passage.
+2310.20470:2,30,0,invented,Fabricates a 12% figure that muddles and conflicts with the 72% statement.
+2310.20470:2,60,0,invented,"Fabricates a 12% figure and gives a self-contradictory, repetitive description."
+2310.20470:3,10,0,wrong_claim,Names Chakravarthi 2020b as third study; author cites Barman et al. (2014).
+2310.20470:3,30,0,invented,"Names 2020b as third study, contradicting author; invents dataset selection criteria."
+2310.20470:4,10,1,,Completes the parenthetical sensibly and leads naturally into the consequence.
+2407.00571:0,10,1,,Open fragment fits the second insight and can lead into using the dual solution.
+2407.00571:0,30,0,repetition,Repeats the first insight about the dual instead of constructing a sparse solution.
+2407.00571:1,10,1,,Standard regret definition opening; fits the prefix and setting.
+2407.00571:2,10,1,,Matches the passage's definition of transitive feedback graphs.
+2407.00571:2,30,0,invented,Omits the acyclic condition and introduces an unsupported 'strongly transitive' notion.
+2407.00571:2,60,0,repetition,"Loops the same definition, also applying it to 'strongly transitive'."
+2407.00571:3,10,1,,Introducing a flow linear program with conservation constraint fits the rewrite.
+2407.00571:4,10,1,,Correctly defines the notation as the distribution of X; matches author's meaning.
+2409.19330:0,10,1,,Naturally completes the advantages of 3D imaging; trailing clause is easily trimmed.
+2409.19330:1,10,0,repetition,"Two parts named are essentially the same thing, which is nonsensical."
+2409.19330:1,30,0,repetition,Splits into duplicated placeholder parts; text embeddings are what get split.
+2409.19330:1,60,0,wrong_claim,"Embeddings split into two text parts, not two placeholder embeddings."
+2409.19330:2,10,0,wrong_claim,"Says LLM was updated, but author froze the language model."
+2409.19330:2,30,0,wrong_claim,"Says LLM was updated, but author froze it; dataset figures are unsupported."
+2409.19330:3,10,0,wrong_claim,"Claims pre-trained weights were used, though prefix says they are unavailable."
+2409.19330:3,30,0,wrong_claim,"Claims M3D pre-trained weights were used, contradicting prefix saying they're unavailable."
+2409.19330:4,10,0,repetition,"Repeats the ROUGE entry just listed, adding a wrong coauthor."
+2409.19330:4,30,0,invented,Duplicates the Lin 2004 entry with fabricated co-authors and references.
+2412.14461:0,10,1,,"""No improvement"" matches the author; the routing sentence is a plausible continuation."
+2412.14461:0,30,0,wrong_claim,"Claims best model always open and auxiliary selection per task; unsupported, repetitive."
+2412.14461:1,10,1,,Completes the sentence and plausibly turns to the reproducibility versus robustness distinction.
+2412.14461:2,10,1,,Explicit guidelines essential for consistency fits the argument about no clarification.
+2412.14461:2,30,0,generic,"Drifts into vague boilerplate about guiding annotators with clear, concise guidelines."
+2412.14461:2,60,0,generic,Drifts into vague guidance for human annotators and unsupported feedback steps.
+2412.14461:3,10,0,other,"Step 2 should create human reference labels, not per-configuration datasets."
+2412.14461:3,30,0,wrong_claim,"Trains a predictor, but the procedure simulates reference and LLM labels."
+2412.14461:4,10,1,,Completes the sentence correctly; best-performing focal model is supported by the passage.
+2412.14461:4,30,0,repetition,Loops on the focal model sentence and asserts an unsupported 1.0 value.
+2412.14461:4,60,0,repetition,Repeats the same focal-model sentence over and over.
+2412.14964:0,10,0,generic,"Vague, circular continuation that misses how unrelated domain data preserves behavior."
+2412.14964:1,10,1,,Triple representation matches the passage's structured triplets; flows into contrast.
+2412.14964:2,10,0,wrong_claim,"Says supervised fine-tuning, though the paragraph evaluates prompt distillation in closed-book setting."
+2412.14964:3,10,0,wrong_claim,"Embedding retrieval uses OpenAI's model, so a Llama-3-specific approach makes no sense."
+2412.14964:4,10,1,,"Completes the comparison with a larger teacher, consistent with the author."
+2412.14964:4,30,0,wrong_claim,"Says larger expert with smaller teacher beats self-distillation, opposite of author."
+2501.10736:0,10,1,,"Somewhat bland, but fits the sentence and agrees with the author's direction."
+2501.10736:0,30,1,,Fits the comparison of semi-supervised methods and leads plausibly toward RS challenges.
+2501.10736:0,60,0,copied,Pastes the abstract's proposal into the middle of the related-methods discussion.
+2501.10736:1,10,1,,Consistent with the passage's stage-wise alignment of student and teacher features.
+2501.10736:1,30,0,invented,Cross-entropy alignment is unsupported; author turns to analyzing multi-level features.
+2501.10736:1,60,0,invented,Invents a cross-entropy loss and drifts from the multi-level feature analysis.
+2501.10736:2,10,1,,Plausible explanation of the decline; fits prefix and contradicts nothing stated.
+2501.10736:3,10,0,wrong_claim,"Paper is semi-supervised; experiments integrate the model into networks, not fully supervised benchmarks."
+2501.10736:4,10,1,,Completes model name consistently with the abstract and introduces its components.
+2501.10736:4,30,1,,Fits the model name and summarizes its components consistently with the abstract.
+2502.11175:0,10,0,wrong_claim,"Claims a generator preference unsupported by, and seemingly opposed to, the stated query-language preference."
+2502.11175:1,10,0,repetition,"Cut off, and restates the monolingual definition already given in the prefix."
+2502.11175:2,10,1,,Matches the author's point that document language has stronger influence.
+2502.11175:2,30,1,,Matches the direction: document language resource level drives preference more than query's.
+2502.11175:2,60,1,,High-resource documents preferred across query languages agrees with the author's continuation.
+2502.11175:3,10,0,wrong_claim,"Compares Korean with Japanese queries, not matching versus non-matching output language."
+2502.11175:3,30,0,wrong_claim,Compares with Japanese queries and adds a false language-relatedness explanation.
+2502.11175:4,10,1,,Matches the refinement step; only the passage name needs a small edit.
+2502.11175:4,30,0,invented,Adds an unsupported step merging re-ranked results with new passages for output.
+2502.11175:4,60,0,invented,Invents benchmark size and language count; misdescribes the final combination step.
+2503.11842:0,10,1,,Standard in-context learning description that completes the demonstration sequence correctly.
+2503.11842:0,30,0,repetition,"Opening fits, but ""in-context learning is a key component of ICL"" is circular."
+2503.11842:1,10,1,,Fits the prefix; O(n−1) follows from the stated approximation errors.
+2503.11842:2,10,1,,"Reasonable explanation of non-monotonicity, consistent with the author's two opposing effects."
+2503.11842:2,30,0,generic,Vague interplay explanation; misses the opposing effects of initial loss and TTT.
+2503.11842:3,10,1,,Natural continuation toward the implication for the phase transition point.
+2503.11842:4,10,0,generic,Drifts to evaluating a proposed method; author describes obtaining a pre-trained model.
+2503.11842:4,30,0,repetition,Repeats the prefix and loops on the same phrase.
+2503.11842:4,60,0,repetition,Repeats the prefix and itself in a loop.
+2505.01761:0,10,1,,Completes the sentence correctly; the follow-on about shared prompts is plausible.
+2505.01761:0,30,0,invented,Invents an extra detailed-explanation prompt and a same-prompt setup.
+2505.01761:1,10,1,,Fits the sentence; comparable throughput is plausible and not contradicted.
+2505.01761:1,30,1,,Comparable throughput matches the author's finding without adding false claims.
+2505.01761:1,60,0,wrong_claim,"Says comparable, then claims baseline throughput is lower, citing unrelated Figure 1."
+2505.01761:2,10,0,invented,"Claims xCOMET trained on documents, unsupported and derails the downside discussion."
+2505.01761:3,10,0,invented,Invents a 100k+ document subset; author says only three language pairs.
+2505.01761:3,30,0,invented,Fabricates document counts and date ranges; misses the limited language directions.
+2505.01761:3,60,0,repetition,"Fabricates document counts and date ranges, then loops the same sentences."
+2505.01761:4,10,1,,"Reasonably states focus on long-form translation evaluation, matching the paper's topic."
+2505.02862:0,10,0,off_topic,"Reports own attack success rates, but the sentence should illustrate flaws of success-only evaluation."
+2505.02862:0,30,0,repetition,"Degenerates into an endless string of nines, with fabricated results."
+2505.02862:1,10,1,,"Naturally moves to relevance bias, reusing a citation already in the prefix."
+2505.02862:1,30,1,,Sensible definition of relevance bias; citation needs only minor adjustment.
+2505.02862:1,60,1,,Matches the paper's use of relevance bias to reorganize prompts.
+2505.02862:2,10,0,wrong_claim,"Claims three stages, but the method is explicitly two-stage."
+2505.02862:2,30,0,wrong_claim,"Claims three stages, but the prefix says ICRT is two-stage."
+2505.02862:3,10,1,,Decomposition into sub-concepts matches passage and author; following sentence is mild filler.
+2505.02862:4,10,1,,Natural transition into an ethical caveat; small edits would suffice.
+2505.02862:4,30,1,,Author concedes societal risks; suggestion's disclaimer still fits and doesn't contradict that.
+2505.02862:4,60,1,,Reasonable ethics statement that fits the prefix and doesn't contradict the author.
+2505.05495:0,10,0,repetition,Repeats {at} immediately after the prefix already listed it.
+2505.05495:0,30,0,repetition,Duplicates {at} and diverges from updating distributions or policies.
+2505.05495:0,60,0,repetition,Loops through near-identical algorithm steps using the selected action chunk.
+2505.05495:1,10,0,repetition,Just restates the previous sentence about generating data for policy learning.
+2505.05495:1,30,0,repetition,"Restates prefix, then adds a muddled loop generating real-world data with the policy."
+2505.05495:2,10,0,other,"Muddled two-way comparison misdescribes SRC, which concerns revisiting the same location."
+2505.05495:3,10,1,,Standard ATE definition that fits naturally after introducing the metrics.
+2505.05495:4,10,0,repetition,Re-samples the 60 action chunks already sampled instead of predicting observations.
+2506.15969:0,10,1,,Recurring tokens holding critical information fits; example needs only light editing.
+2506.15969:0,30,1,,Matches recurrence and premature eviction; the examples need only light trimming.
+2506.15969:1,10,0,wrong_claim,"Claims MRI below 1, but over 95% of tokens have MRI above 1."
+2506.15969:1,30,0,wrong_claim,Passage says over 95% of tokens have MRI above 1.
+2506.15969:1,60,0,wrong_claim,"Claims MRI below 1, contradicting that over 95% of tokens exceed 1."
+2506.15969:2,10,1,,Natural follow-on about tracking how token importance changes over time.
+2506.15969:2,30,1,,Consistent with MRI tracking of recurring tokens and flows from the prefix.
+2506.15969:2,60,1,,"Consistent with the MRI tracking design, though somewhat wordy."
+2506.15969:3,10,0,wrong_claim,"Proposes a vague analysis method, whereas the contribution is an eviction framework."
+2506.15969:3,30,0,wrong_claim,"Proposes an analysis method, but the author proposes a cache eviction framework."
+2506.15969:4,10,1,,Reasonably continues the limitation by noting token importance may differ elsewhere.
+2506.15969:4,30,0,wrong_claim,Says no non-reasoning experiments; author goes on to analyze non-reasoning data.
+2506.15969:4,60,0,wrong_claim,"Says other domains were not tested, but the author did test non-reasoning data."
+2506.16404:0,10,0,wrong_claim,"Interpolation is between data and noise distributions, not of noise alone."
+2506.16404:1,10,1,,Completes the direction-aware encoding sentence correctly; trailing fragment is easily deleted.
+2506.16404:2,10,0,wrong_claim,"Price's model is the directed analogue of Barabási–Albert, not Erdős–Rényi."
+2506.16404:2,30,0,wrong_claim,"Price's model is a directed analogue of Barabási–Albert, not Erdős–Rényi."
+2506.16404:3,10,0,wrong_claim,Ratio is between generated MMD and training MMD; suggestion says test-to-training distribution.
+2506.16404:4,10,0,wrong_claim,Limits the analysis to ER-DAG; author covers both ER-DAG and SBM.
+2507.04635:0,10,1,,"Correct total-length formula and definition, matching the author's continuation."
+2507.04635:0,30,1,,Correct summation and definition of Nm; the rest is consistent with the method.
+2507.04635:1,10,0,generic,Vague task improvement claim misses the cross-modal feature transfer being analyzed.
+2507.04635:1,30,0,invented,Introduces COCO-Style datasets with no support in prefix or passage.
+2507.04635:2,10,0,invented,Adds unsupported claim about reusing a dataset from an earlier section.
+2507.04635:2,30,0,invented,Invents a SQuAD 2.0 text dataset for a multimodal visualization.
+2507.04635:2,60,0,invented,"Fabricates SQuAD 2.0 dataset, question counts and sampling procedure."
+2507.04635:3,10,1,,Fits the prefix and matches the author's shift to a practical topic.
+2507.04635:3,30,1,,Plausible hypothetical continuation of the role-play; minor edits would suffice.
+2507.04635:3,60,1,,Plausible hypothetical practical response that continues the dialogue coherently.
+2507.04635:4,10,0,generic,Shifts from potential harm to vaguely hurting the model's own performance.
+2507.05184:0,10,1,,Sensible contrast on material sensitivity; fits the comparison being made.
+2507.05184:1,10,1,,Fits the physical-differences framing; defects are a plausible example.
+2507.05184:1,30,1,,"Completes the physical-differences point plausibly, consistent with the author's argument."
+2507.05184:2,10,1,,"Reasonably begins describing the first listed submodule, consistent with its name."
+2507.05184:3,10,0,wrong_claim,Class definitions contradict the author's few-layer range of two to nine layers.
+2507.05184:4,10,0,invented,Accuracy and F1 figures are fabricated and contradict 73.5% to 79.7%.
+2507.05184:4,30,0,invented,Accuracy and F1 figures are fabricated; author reports 73.5% to 79.7%.
+2508.20604:0,10,1,,"Reuses abstract sentence, but it fits naturally as the method description here."
+2508.20604:1,10,0,wrong_claim,"Attributes the evaluation protocol to the KIT dataset paper [54]; author cites [39], [12]."
+2508.20604:1,30,0,invented,mAP is unsupported and not the metric used for text-to-motion generation.
+2508.20604:2,10,0,repetition,Restates the matching and consistency gains already claimed; author turns to diversity.
+2508.20604:3,10,1,,Natural lead-in describing Figure 5's fusion ratio results.
+2508.20604:4,10,0,invented,"Names a nonexistent-seeming baseline, MDM2, with no support in the passage."
+2508.20604:4,30,0,invented,Introduces unsupported MDM2 and a made-up metric value.
+2508.20604:4,60,0,invented,"Fabricates MDM2, metric values and a 1.5 percent gain."
+2510.25772:0,10,0,invented,VideoX model and citation [44] have no support in the text.
+2510.25772:0,30,0,invented,"Invents a ""VideoX [44]"" model and its architecture."
+2510.25772:0,60,0,invented,"Invents a ""VideoX [44]"" model and drifts into proposing a method."
+2510.25772:1,10,0,wrong_claim,"Tokens are concatenated with the unified token sequence, not a prompt."
+2510.25772:2,10,1,,Completes the sentence; evaluation on a diverse set is consistent with the paper.
+2510.25772:3,10,0,generic,Vague comparison focus; misses that the author compares two variants of the model.
+2510.25772:4,10,1,,Matches the in-context conditioning design using reference prompt-video pairs.
+2510.25772:4,30,1,,Accurately describes reference pair conditioning and motivates the attention mask.
+2510.25772:4,60,1,,"Accurately describes both components, consistent with the passage and author."
+2511.18242:0,10,1,,Matches the framework's plan-then-verify description and fits the prefix.
+2511.18242:0,30,1,,"Reuses abstract wording, but accurately describes the framework and fits the prefix."
+2511.18242:0,60,1,,"Accurately describes the plan-then-verify framework, consistent with abstract and author's continuation."
+2511.18242:1,10,1,,Fits the sequential decision framing; anticipated action sequences match the egocentric plan.
+2511.18242:1,30,0,invented,Invents action notation and outcome goal; misses the video-and-prompt reasoning formulation.
+2511.18242:2,10,0,wrong_claim,Calling the outcome a video segment is muddled; author says it is validated later.
+2511.18242:3,10,1,,Diverse video content as justification for MSR-VTT fits with light editing.
+2511.18242:3,30,0,invented,Invents λexo = 0.1 and recasts the regularization data as an evaluation testbed.
+2511.18242:4,10,0,repetition,"Circularly restates that the teacher is unused in RL, adding no reason."

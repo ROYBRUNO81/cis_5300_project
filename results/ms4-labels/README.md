@@ -1,3 +1,6 @@
+> **Update, December 14:** the two rater sheets were not filled in. We use AI labels only, from Claude Opus 5.5, checked by a second judge, Claude Sonnet 5.5
+> (`results/ms4-cuts/judge-check.json`). The rubric below is the one both judges used.
+
 # Labels for the final MS4 system
 
 The sheets contain suggestions from LoRA + BM25 top-1.

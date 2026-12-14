@@ -14,9 +14,9 @@ Update the status table when something changes. Methods and finished results are
 | Cause 1: is the metric wrong? | **Yes.** ROUGE-L often rewards unacceptable suggestions | Hansheng |
 | Cause 2: is context missing? | **Often, but retrieving more from the paper didn't fix it** on test | Hansheng |
 | Cause 3: does the model ignore good context? | **No.** It uses relevant passages, and pushing it harder made things worse | Hansheng |
-| Calibrated length: show less instead of nothing | Done. **Works on test:** helps 41% of requests instead of 17%, with equally reliable suggestions | Hansheng |
+| Calibrated length: show less instead of nothing | Done. **Helps more requests** on test: 41% instead of 17%. Whether it is worth the extra mistakes depends on the judge | Hansheng |
 | Next step: predict 10 words at a time | Notebook ready; run it on Colab | Hansheng |
-| Human check of the AI labels, 30 each | To do, about 45 minutes each | Sheila, Bruno |
+| Second AI judge on all 554 texts | Done. 93% agreement on test | Hansheng |
 | Report, slides, zip | To do | Hansheng drafts; Sheila and Bruno review |
 | Video | To do | Everyone |
 
@@ -35,8 +35,9 @@ When can a writer trust a suggestion, and what can we do when they can't?
 
 **Labels.** Claude (`claude-opus-5-5`) labeled every suggestion with [our rubric](results/ms4-labels/README.md). Each batch was a fresh
 call that saw only the text, never a confidence score or ROUGE-L. Relabeling 30 suggestions gave the same answer for 29.
-That shows the judge is consistent, not that it is right, so Sheila and Bruno each label the same 30. If AI–human agreement is under about
-80%, or clearly below human–human agreement, we call these results exploratory. LLM judges have known biases [5].
+That shows the judge is consistent, not that it is right. So a second model, `claude-sonnet-5-5`, independently labeled the same 554 texts (all suggestions
+and their cuts). The two agree on 96% of dev and 93% of test (kappa 0.91 and 0.83). See [Do the results depend on the judge?](#do-the-results-depend-on-the-judge).
+**No person has labeled these suggestions**, and the two judges come from the same company, so they can share mistakes. The report must say so. LLM judges have known biases [5].
 
 **What we compared.** Our literature review promised three scores: average token probability, P(True) and an NLI evidence check. We added
 sample agreement and a check for unsupported numbers.
@@ -75,7 +76,7 @@ most confident 30%, **56% are acceptable instead of 27%** (length alone gives 47
 **Read these as exploratory.** We compared nine scores on 150 examples that we had already studied, and the labels come from Claude.
 
 **Also tried:** agreement across passages, as REPLUG [1] suggests, and attention on the passage. Neither clearly adds to length on test: AUROC gains are
-[−0.044, +0.070] and [−0.032, +0.108] (Lookback ratio [6]). **Next:** rerun everything once the human labels are in.
+[−0.044, +0.070] and [−0.032, +0.108] (Lookback ratio [6]).
 
 ## Objective B: explain low confidence, then fix it
 
@@ -190,7 +191,7 @@ More context didn't fix low confidence, so we asked a different question: when t
 | Full length or nothing | 27% | 61% | 17% | +0.1 |
 | **Calibrated length** | **67%** | **61%** | **41%** | **+1.5** |
 
-1. **Showing less beats staying silent.** Against full length or nothing, our primary comparison, it helps 24 points more requests [+17, +31] with equally reliable
+1. **Showing less helps more requests than staying silent.** With our main judge, against full length or nothing, our primary comparison, it helps 24 points more requests [+17, +31] with equally reliable
    suggestions. Value per request rises by 1.3 [+0.2, +2.7].
 2. **Confidence adds something beyond being short.** Against always showing 10 words, value rises by 1.6 [+0.7, +2.4]. The 10-word suggestions it hides are
    acceptable 26% of the time; the ones it shows, 61%. It does help fewer requests (41% vs 49%), in exchange for fewer bad ones (26% vs 51%).
@@ -202,8 +203,32 @@ More context didn't fix low confidence, so we asked a different question: when t
    ablations, "attention matrix sharing, head dimension," and our system adds "and KV cache size". The author wrote "and nonlinearity choice".
 
 **What this means:** when confidence in the full text is low, offer the first 10 words if their own score passes, and otherwise stay silent.
+**The second judge is less positive about point 1:** see below.
 **Limits:** AI labels, a simple value formula, cuts at a fixed word count, and test examples we had already studied. If a bad suggestion costs only half as much, showing 10 words every
 time does about as well on test.
+
+### Do the results depend on the judge?
+
+We recomputed the main results on test with each judge's labels, refitting the calibration on dev each time. "Strict" counts a suggestion as acceptable only if both judges accept it.
+
+| Test result | Opus (main) | Sonnet | Strict |
+|---|---:|---:|---:|
+| Full suggestions acceptable | 29% | 25% | 23% |
+| ROUGE-L at least 0.20 but unacceptable | 64% | 67% | 69% |
+| Length alone, AUROC | 0.688 | 0.739 | 0.737 |
+| Length + P(True) 7B, AUROC | 0.800 | 0.824 | 0.824 |
+| Its gain over length | [+0.06, +0.17] | [+0.03, +0.14] | [+0.03, +0.14] |
+| Requests helped: calibrated length vs full or nothing | 41% vs 17% | 33% vs 15% | 32% vs 13% |
+| Acceptable when shown: the same two | 61% vs 61% | 54% vs 59% | 52% vs 54% |
+| Gain in value per request: calibrated length vs full or nothing | **[+0.2, +2.7]** | [−0.9, +0.9] | [−0.8, +1.8] |
+| Gain in value per request: calibrated length vs always 10 words | [+0.7, +2.4] | [+0.7, +3.1] | [+0.5, +2.6] |
+| 10-word scores above 0.7: predicted vs actual | 77% vs 62% | 77% vs 59% | 77% vs 62% |
+
+- **These hold with every set of labels:** ROUGE-L often rewards unacceptable text, suggestions drift as they get longer, P(True) 7B adds to length, the score beats always showing 10 words,
+  and the score is overconfident at the top.
+- **This one doesn't fully hold:** calibrated length helps about twice as many requests under every judge, but it also shows more bad suggestions. Its net value over full length or
+  nothing is clear only with Opus. So we claim "helps more requests", not "better overall".
+- The Opus column uses the labels made for Objective C, so it differs slightly from the Objective A table.
 
 ### Next: predict 10 words at a time (Extension 4, not run yet)
 
@@ -236,12 +261,12 @@ Sheila is unavailable Monday and Bruno is unavailable Tuesday, so their work is 
 | Day | Hansheng | Sheila | Bruno |
 |---|---|---|---|
 | Mon, Dec 14 | Extension 3 and calibrated length (done); start the report | Nothing | Nothing |
-| Tue, Dec 15 | Analyze results; draft the report, including error analysis | Label 30 (about 45 min) | Nothing |
-| Wed, Dec 16 | Finish the report; draft slides; build the zip | Review the error analysis; choose 2–3 examples | Label 30 (about 45 min); polish the slides |
+| Tue, Dec 15 | Analyze results; draft the report, including error analysis | Nothing | Nothing |
+| Wed, Dec 16 | Finish the report; draft slides; build the zip | Review the error analysis; choose 2–3 examples | Polish the slides |
 | Wed evening | Record the video together | Record | Record |
 | Thu, Dec 17 | Submit | Final read | Final read |
 
-**One small experiment is left:** Extension 4. After that, what's left is the human check, the report, the slides and the video.
+**One small experiment is left:** Extension 4. After that, what's left is the report, the slides and the video.
 
 ## How to write up each exploration
 
@@ -264,9 +289,10 @@ python scripts/analyze_ms4_context.py
 ## Reproduce
 
 - `python scripts/label_with_claude.py acceptable dev`: AI labels. Use `sufficiency` for passages, and `test` or `repeat` for the other sets.
-- `python scripts/analyze_ms4_labels.py`: acceptance rates, causes and rater agreement. Rerun it after the human sheets are filled in to get agreement.
+- `python scripts/analyze_ms4_labels.py`: acceptance rates, causes and rater agreement.
 - `python scripts/analyze_ms4_signals.py`: the confidence score table. Its inputs come from `ms4-self-eval.py` and `ms4-nli.py`, run on the Jetson.
 - `python scripts/label_ms4_cuts.py dev`, then `test`, then `python scripts/analyze_ms4_cuts.py`: Objective C. P(True) on the cuts comes from `ms4-self-eval.py --cut 10` and `--cut 30`, run on the Jetson.
+- `python scripts/check_ms4_judges.py`: compares the two judges and recomputes the main results.
 - `python scripts/explore_ms4_low_confidence.py`: the earlier version, using ROUGE-L as "good".
 
 ## References
