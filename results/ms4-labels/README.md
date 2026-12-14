@@ -1,11 +1,14 @@
-# Human labels for the final MS4 system
+# Labels for the final MS4 system
 
-The sheets contain test suggestions from LoRA + BM25 top-1, in random order.
+The sheets contain suggestions from LoRA + BM25 top-1.
 
-- `rater-a-150.csv`: all 150 test suggestions (Sheila).
-- `rater-b-30.csv`: 30 of the same rows, 10 per target length (Bruno), used for agreement.
+- `rater-a-30.csv` (Sheila) and `rater-b-30.csv` (Bruno): the same 30 test suggestions, 10 per target length.
+- `ai-dev-150.csv` and `ai-test-150.csv`: every dev and test suggestion, for the AI judge.
 
-Fill in three columns. Don't edit the others, and don't compare answers until both sheets are done.
+People label 30 and the AI judge labels all 300. We use the AI labels for calibration only if they agree with
+people well enough on the shared 30 (see [PLANNING.md](../../PLANNING.md)).
+
+Fill in three columns. Don't edit the others, and don't compare answers, or look at the AI labels, until both sheets are done.
 
 1. `acceptable`: `1` if an author could keep this continuation with at most small wording edits, else `0`.
    It doesn't need to match the author's wording, but it must fit the prefix and must not contradict

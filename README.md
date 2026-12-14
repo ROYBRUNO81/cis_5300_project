@@ -28,4 +28,5 @@ are on the [ms2 branch](https://github.com/ROYBRUNO81/cis_5300_project/tree/ms2)
   8 sampled outputs is the best confidence signal (test AUROC 0.790, against 0.649 for token probability).
 
 Methods, results, confidence and references: [MS4_README.md](MS4_README.md).
-Human-label instructions: [results/ms4-labels](results/ms4-labels/README.md).
+What we are working on now: [PLANNING.md](PLANNING.md).
+Label instructions: [results/ms4-labels](results/ms4-labels/README.md).

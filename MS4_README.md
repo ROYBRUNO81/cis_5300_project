@@ -281,7 +281,8 @@ so these rows are not a direct comparison with it.
 - `notebooks/MS4_Ext2b_LowConfidence.ipynb`: 7B handoff, sampling, MBR and the probe. Results: `results/ms4-lowconf/`.
   It needs the `ft-prefix/epoch-1` adapter on Google Drive. `scripts/build_ms4_lowconf_notebook.py` rebuilds it without outputs.
 - `python scripts/check_ms4_consistency.py`: top-30% checks with target length held fixed (CPU).
-- `python scripts/build_ms4_label_sheets.py`: the human-label sheets.
+- `python scripts/build_ms4_label_sheets.py`: the AI and human label sheets.
+- `python scripts/explore_ms4_low_confidence.py`: first-pass calibration and low-confidence analysis (CPU). See [PLANNING.md](PLANNING.md).
 - Both notebooks print an archive. Import it with `scripts/import_ms3_colab.py`, as above.
 
 ## References
