@@ -47,6 +47,7 @@ def main():
     parser.add_argument('--nf4', action='store_true', help='4-bit loading for the 7B evaluator')
     parser.add_argument('--output', required=True)
     parser.add_argument('--limit', type=int)
+    parser.add_argument('--cut', type=int, help='judge only the first CUT words of longer suggestions (and samples)')
     args = parser.parse_args()
     if Path(args.output).exists():
         print('already done:', args.output)
@@ -66,8 +67,13 @@ def main():
     # short targets keep the four examples small
     pool = [r for r in load('dev') if int(r['target_words']) <= 30]
     random.Random(5300).shuffle(pool)
+    questions = load(args.split)
+    if args.cut:
+        first = lambda text: ' '.join(text.split()[:args.cut])
+        questions = [{**r, 'model_continuation': first(r['model_continuation']), 'samples': [first(s) for s in r['samples']]}
+                     for r in questions if int(r['target_words']) > args.cut]
     output = []
-    for n, row in enumerate(load(args.split)[:args.limit], 1):
+    for n, row in enumerate(questions[:args.limit], 1):
         pick = lambda label: [r for r in pool if r['acceptable'] == label and paper(r) != paper(row)][:2]
         shots = [r for pair in zip(pick('1'), pick('0')) for r in pair]
         result = {'example_id': row['example_id']}

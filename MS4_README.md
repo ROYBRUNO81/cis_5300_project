@@ -13,7 +13,8 @@ trusted. Agreement across 8 sampled outputs best predicts ROUGE-L (test AUROC 0.
 > (0.795 with a 7B evaluator), and an NLI evidence check doesn't help.
 >
 > We also tried to fix low-confidence suggestions. Retrieving 3 passages raised the acceptable rate from 28% to 33% on dev but changed nothing on test
-> (25% for both, 28 cases). Context-aware decoding made it worse on dev (16%). The system should stay silent when confidence is low. The confidence results below use ROUGE-L as "good", so read them as predicting word
+> (25% for both, 28 cases). Context-aware decoding made it worse on dev (16%). What did work is showing less: a
+> calibrated rule that shows the first 10 words or nothing helps 41% of test requests, against 17% for full length or nothing, and 61% of what each shows is acceptable. The confidence results below use ROUGE-L as "good", so read them as predicting word
 > overlap, not acceptability. The human check is pending. See [PLANNING.md](PLANNING.md).
 
 Contents: [Method](#method) · [Results](#results) · [Confidence](#confidence) ·

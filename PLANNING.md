@@ -14,6 +14,7 @@ Update the status table when something changes. Methods and finished results are
 | Cause 1: is the metric wrong? | **Yes.** ROUGE-L often rewards unacceptable suggestions | Hansheng |
 | Cause 2: is context missing? | **Often, but retrieving more from the paper didn't fix it** on test | Hansheng |
 | Cause 3: does the model ignore good context? | **No.** It uses relevant passages, and pushing it harder made things worse | Hansheng |
+| Calibrated length: show less instead of nothing | Done. **Works on test:** helps 41% of requests instead of 17%, with equally reliable suggestions | Hansheng |
 | Human check of the AI labels, 30 each | To do, about 45 minutes each | Sheila, Bruno |
 | Report, slides, zip | To do | Hansheng drafts; Sheila and Bruno review |
 | Video | To do | Everyone |
@@ -125,7 +126,7 @@ Brackets are 95% intervals that resample papers.
 - **But the fix failed on test.** Our rule chose top 3. On the 28 low-confidence test cases it stayed at **25%, the same as the current system**: 2 fixed,
   2 broken, [−15, +15]. We keep top 1.
 - **What this means:** more text from the same paper rarely helps, and even the oracle didn't. The missing content is probably not in the earlier text at all, which fits
-  MS3, where earlier paragraphs fully supported only 3 of 27 missed claims. **So when confidence is low, the system should stay silent.**
+  MS3, where earlier paragraphs fully supported only 3 of 27 missed claims. **So more retrieval is not the fix.** Objective C tests another one: showing less.
 - **Limits:** with 28 and 43 cases we could miss a modest gain. The oracle matches words, so it may not find the best passage.
 
 ### Cause 3: does the model ignore good context? No
@@ -161,6 +162,48 @@ The rule was fixed in advance: among top 3, neighbors and context-aware decoding
 low-confidence dev cases, then label test once for that fix. If none beats the current system, we keep it. With 43 dev cases, only a large gain will be clear. We have already looked at the test results above, so they are exploratory. The earlier
 attempts stay in the report: the 7B handoff and consensus choice gave no significant ROUGE-L gain on test.
 
+## Objective C: use calibrated confidence to decide how much to show
+
+More context didn't fix low confidence, so we asked a different question: when the full suggestion can't be trusted, is a shorter one still useful?
+
+- **Expected:** long suggestions start well and drift, so their first words may be worth keeping.
+- **Tried:** cut every 30- and 60-word suggestion to its first 10 (and 30) words, and had Claude label all lengths in mixed batches (281 dev and 273 test texts).
+- **Observed, where suggestions go wrong:**
+
+| Test, words asked for | First 10 acceptable | First 30 | All 60 |
+|---|---:|---:|---:|
+| 10 (59 requests) | 51% | | |
+| 30 (59) | 51% | 19% | |
+| 60 (32) | 44% | 16% | 6% |
+
+  The start is about equally good whatever length was asked for. Cutting to 10 words raises the acceptable rate on test by 34 points [+24, +45]. Part of this is
+  simply that 10 words leave less room for a mistake.
+- **Then we built a decision rule, fixed before any cut was labeled.** Showing *k* words counts as +*k* if acceptable and −*k* if not, so the expected value
+  is *k*(2p − 1), where p is the calibrated probability. Show the length with the highest positive value, or nothing. This works only if p is
+  calibrated. Dev cross-validation chose the score: length + numbers supported + P(True) 7B with samples.
+
+| Test policy | Requests with a suggestion | Acceptable when shown | Requests helped | Value per request |
+|---|---:|---:|---:|---:|
+| Always show everything | 100% | 29% | 29% | −18.5 |
+| Always show 10 words | 100% | 49% | 49% | −0.1 |
+| Full length or nothing | 27% | 61% | 17% | +0.1 |
+| **Calibrated length** | **67%** | **61%** | **41%** | **+1.5** |
+
+1. **Showing less beats staying silent.** Against full length or nothing, our primary comparison, it helps 24 points more requests [+17, +31] with equally reliable
+   suggestions. Value per request rises by 1.3 [+0.2, +2.7].
+2. **Confidence adds something beyond being short.** Against always showing 10 words, value rises by 1.6 [+0.7, +2.4]. The 10-word suggestions it hides are
+   acceptable 26% of the time; the ones it shows, 61%. It does help fewer requests (41% vs 49%), in exchange for fewer bad ones (26% vs 51%).
+3. **On these cuts, the score clearly beats length:** Brier 0.173 vs 0.198, difference [−0.045, −0.003]; AUROC 0.804 vs 0.702.
+4. **In practice it means "10 words or nothing".** On test it never chose 30 or 60 words.
+5. **It is overconfident at the top.** Among 10-word suggestions it scores above 0.7, it predicts 77% on average but only 62% are acceptable (52 cases). So it can't yet
+   support a stricter promise: if a bad suggestion costs twice as much, the value on test is −0.7, worse than showing nothing.
+6. **What gets through:** of 39 bad suggestions shown, 21 make a wrong claim and 8 invent a detail. They are fluent and on topic. *Example:* the author lists
+   ablations, "attention matrix sharing, head dimension," and our system adds "and KV cache size". The author wrote "and nonlinearity choice".
+
+**What this means:** when confidence in the full text is low, offer the first 10 words if their own score passes, and otherwise stay silent.
+**Limits:** AI labels, a simple value formula, cuts at a fixed word count, and test examples we had already studied. If a bad suggestion costs only half as much, showing 10 words every
+time does about as well on test.
+
 ## Literature we build on
 
 | Review section | Paper | How we use it |
@@ -180,7 +223,7 @@ Sheila is unavailable Monday and Bruno is unavailable Tuesday, so their work is 
 
 | Day | Hansheng | Sheila | Bruno |
 |---|---|---|---|
-| Mon, Dec 14 | Extension 3 run and evaluated (done); start the report | Nothing | Nothing |
+| Mon, Dec 14 | Extension 3 and calibrated length (done); start the report | Nothing | Nothing |
 | Tue, Dec 15 | Analyze results; draft the report, including error analysis | Label 30 (about 45 min) | Nothing |
 | Wed, Dec 16 | Finish the report; draft slides; build the zip | Review the error analysis; choose 2–3 examples | Label 30 (about 45 min); polish the slides |
 | Wed evening | Record the video together | Record | Record |
@@ -211,6 +254,7 @@ python scripts/analyze_ms4_context.py
 - `python scripts/label_with_claude.py acceptable dev`: AI labels. Use `sufficiency` for passages, and `test` or `repeat` for the other sets.
 - `python scripts/analyze_ms4_labels.py`: acceptance rates, causes and rater agreement. Rerun it after the human sheets are filled in to get agreement.
 - `python scripts/analyze_ms4_signals.py`: the confidence score table. Its inputs come from `ms4-self-eval.py` and `ms4-nli.py`, run on the Jetson.
+- `python scripts/label_ms4_cuts.py dev`, then `test`, then `python scripts/analyze_ms4_cuts.py`: Objective C. P(True) on the cuts comes from `ms4-self-eval.py --cut 10` and `--cut 30`, run on the Jetson.
 - `python scripts/explore_ms4_low_confidence.py`: the earlier version, using ROUGE-L as "good".
 
 ## References
