@@ -1,6 +1,6 @@
 # MS4 planning
 
-Last updated: Sunday, December 13, 2026. MS4 is due **Thursday, December 17**.
+Last updated: Monday, December 14, 2026. MS4 is due **Thursday, December 17**.
 Update the status table when something changes. Methods and finished results are in [MS4_README.md](MS4_README.md).
 
 ## Where we are
@@ -12,8 +12,8 @@ Update the status table when something changes. Methods and finished results are
 | AI labels for all 300 dev and test suggestions | Done | Hansheng (Claude as judge) |
 | Confidence scores compared: token probability, P(True), NLI, sample agreement, number check | Done. **Self-evaluation works best; NLI doesn't work** | Hansheng |
 | Cause 1: is the metric wrong? | **Yes.** ROUGE-L often rewards unacceptable suggestions | Hansheng |
-| Cause 2: is context missing? | **Often.** Next: run the [Extension 3 notebook](notebooks/MS4_Ext3_Context_Attention.ipynb) | Hansheng |
-| Cause 3: does the model ignore good context? | First evidence says sometimes. Next: same notebook | Hansheng |
+| Cause 2: is context missing? | **Often, but retrieving more from the paper didn't fix it** on test | Hansheng |
+| Cause 3: does the model ignore good context? | **No.** It uses relevant passages, and pushing it harder made things worse | Hansheng |
 | Human check of the AI labels, 30 each | To do, about 45 minutes each | Sheila, Bruno |
 | Report, slides, zip | To do | Hansheng drafts; Sheila and Bruno review |
 | Video | To do | Everyone |
@@ -72,8 +72,8 @@ most confident 30%, **56% are acceptable instead of 27%** (length alone gives 47
 
 **Read these as exploratory.** We compared nine scores on 150 examples that we had already studied, and the labels come from Claude.
 
-**Next.** Agreement across passages, as REPLUG [1] suggests: does the suggestion change when the passage changes? The Extension 3 notebook
-produces it. Then rerun everything once the human labels are in.
+**Also tried:** agreement across passages, as REPLUG [1] suggests, and attention on the passage. Neither clearly adds to length on test: AUROC gains are
+[−0.044, +0.070] and [−0.032, +0.108] (Lookback ratio [6]). **Next:** rerun everything once the human labels are in.
 
 ## Objective B: explain low confidence, then fix it
 
@@ -109,20 +109,46 @@ Brackets are 95% intervals that resample papers.
 
   Dev agrees (none: 67% vs 33%). Better context also goes with better suggestions: on test, 20% are acceptable with no needed content, 32% with
   some and 43% with all (dev: 20%, 35%, 64%).
-- **So next:** the Extension 3 notebook generates with no passage, the top 3 passages, the neighbors of the top passage, random passages and an
-  "oracle" passage chosen using the answer. Random passages show whether relevance matters. The oracle is an upper bound, not a usable system.
-- **Fix if it works:** retrieve more only when confidence is low. If even the best passage doesn't help, stay silent.
-- **Caution:** much of this content may not be in the paper yet. In MS3, earlier paragraphs fully supported only 3 of 27 missed claims.
+- **Then we tried giving it other context** on the 43 low-confidence dev cases. Claude labeled all versions in mixed batches without knowing which was which:
 
-### Cause 3: does the model ignore good context? Sometimes
+| Context, dev low confidence | Acceptable | Change from current system |
+|---|---:|---|
+| BM25 top 1 (current system) | 28% | |
+| No passage | 19% | [−19, 0] points |
+| One random passage | 19% | [−23, +3] |
+| Three random passages | 19% | [−21, +2] |
+| Top 1 and its neighbors | 28% | [−11, +11] |
+| "Oracle": passage sharing most words with the answer | 26% | [−14, +10] |
+| **BM25 top 3** | **33%** | [−5, +13] |
+
+- **Relevance matters, not just more text:** top 3 beats three random passages by 14 points [+2, +25] on dev.
+- **But the fix failed on test.** Our rule chose top 3. On the 28 low-confidence test cases it stayed at **25%, the same as the current system**: 2 fixed,
+  2 broken, [−15, +15]. We keep top 1.
+- **What this means:** more text from the same paper rarely helps, and even the oracle didn't. The missing content is probably not in the earlier text at all, which fits
+  MS3, where earlier paragraphs fully supported only 3 of 27 missed claims. **So when confidence is low, the system should stay silent.**
+- **Limits:** with 28 and 43 cases we could miss a modest gain. The oracle matches words, so it may not find the best passage.
+
+### Cause 3: does the model ignore good context? No
 
 - **Expected:** with the needed content in front of it, the model should succeed.
 - **Tried:** looked only at suggestions whose passage and prefix contain everything needed.
 - **Observed:** 12 of 21 on test and 9 of 25 on dev were still unacceptable. Joren et al. [4] also find that smaller models often fail with
   sufficient context.
-- **So next:** the notebook measures attention on the passage, as in Lookback Lens [6]. Attention alone doesn't prove use, so it also removes or swaps
-  the passage and measures how much the output probability changes.
-- **Fix if it works:** context-aware decoding [7], which gives the passage more weight. The notebook runs it too.
+- **Then we removed or swapped the passage** and measured how the probability of the *author's real text* changed (log-probability per token):
+
+| Test | Passage instead of none | Passage instead of a random one |
+|---|---:|---:|
+| Nothing needed is in the source text (76) | +0.05 | −0.02 |
+| Some (53) | +0.19 | +0.11 |
+| Everything (21) | **+0.60** [+0.36, +0.85] | **+0.53** [+0.29, +0.77] |
+
+  So the model does use a passage when it is relevant. Dev agrees (+0.80 and +0.49 with everything).
+- **Attention doesn't explain the failures.** When everything needed was there, attention on the passage was the same for unacceptable and acceptable test
+  suggestions (0.42 and 0.40 of an even share). Dev hinted at a difference (0.36 and 0.43), but it didn't repeat on test.
+- **Pushing it harder backfired.** Context-aware decoding [7] cut acceptable suggestions from 28% to 16% on low-confidence dev cases, [−23, −3] points:
+  none fixed, 5 broken. We only tried strength 0.5.
+- **What this means:** the model reads the passage but still gets details wrong. That points to the 1.5B model's ability, not its attention. We haven't
+  tested that directly.
 
 ### What errors look like
 
@@ -131,7 +157,7 @@ On test, the main problem among the 109 unacceptable suggestions is a wrong clai
 
 ### How we decide
 
-The rule is fixed in advance: among top 3, neighbors and context-aware decoding, take the one with the most acceptable suggestions on
+The rule was fixed in advance: among top 3, neighbors and context-aware decoding, take the one with the most acceptable suggestions on
 low-confidence dev cases, then label test once for that fix. If none beats the current system, we keep it. With 43 dev cases, only a large gain will be clear. We have already looked at the test results above, so they are exploratory. The earlier
 attempts stay in the report: the 7B handoff and consensus choice gave no significant ROUGE-L gain on test.
 
@@ -154,19 +180,19 @@ Sheila is unavailable Monday and Bruno is unavailable Tuesday, so their work is 
 
 | Day | Hansheng | Sheila | Bruno |
 |---|---|---|---|
-| Mon, Dec 14 | Run the Extension 3 notebook (60–80 minutes); Claude labels the outputs | Nothing | Nothing |
+| Mon, Dec 14 | Extension 3 run and evaluated (done); start the report | Nothing | Nothing |
 | Tue, Dec 15 | Analyze results; draft the report, including error analysis | Label 30 (about 45 min) | Nothing |
 | Wed, Dec 16 | Finish the report; draft slides; build the zip | Review the error analysis; choose 2–3 examples | Label 30 (about 45 min); polish the slides |
 | Wed evening | Record the video together | Record | Record |
 | Thu, Dec 17 | Submit | Final read | Final read |
 
-**If time runs short:** finish the context results first. Attention can be future work.
+**Experiments are finished.** What's left is the human check, the report, the slides and the video.
 
 ## How to write up each exploration
 
 What we expected, what we tried, what we observed (number, interval, one real example), and what we did next.
 
-## Run the Extension 3 notebook
+## Rerun the Extension 3 notebook (already done December 14)
 
 1. Open [MS4_Ext3_Context_Attention.ipynb](notebooks/MS4_Ext3_Context_Attention.ipynb) in Colab with a GPU, signed in to the Drive that holds the LoRA adapter.
 2. Choose *Run all* and allow Drive access. If it disconnects, run all again; finished work is kept.

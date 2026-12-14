@@ -1,0 +1,9 @@
+{
+  "alpha": 0.5,
+  "inputs_sha256": "38e2aadfbd94529ae218e3d916e8f8a06b4711dbb96fcfcb330261f8beaced42",
+  "without_sha256": "e3608b796047545349d05f3d76e06b3e40f3b63c5e307acdbc0d28eab66679fe",
+  "script_sha256": "6ddc8afec06f99b6293ddd5bceb2e7e98ef55313a1205a434162d5ef5d83b213",
+  "adapter_sha256": "411c66dd2f1c5bc8c587cfe0e34aff4abd89424015acbf9f2d3adeb34fe7c696",
+  "run_id": "2dcc2c113853a1b891b1f331c737334050088544aff81945f1940b1cea2e19ff",
+  "n": 150
+}

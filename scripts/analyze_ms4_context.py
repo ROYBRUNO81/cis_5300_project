@@ -15,7 +15,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'scripts'), str(ROOT)]
-from analyze_ms4_labels import auroc, sheet
+from analyze_ms4_labels import auroc, fit_many, sheet
 from common import mean, read_jsonl, write_json
 from explore_ms4_low_confidence import data, interval
 
@@ -116,6 +116,16 @@ def main():
             'auroc': auroc(clean(rows, k), good([r for r in rows if r[k] == r[k]])),
             'ci95': interval(rows, lambda s: auroc(clean(s, k), good([r for r in s if r[k] == r[k]])))}
             for k in ('passage_agreement', 'suggestion_effect_removed', 'attention_ratio', 'lookback')}
+    # do the new signals add anything to length? fit on dev, test on test
+    length, good = (lambda r: [float(r['length'] == 30), float(r['length'] == 60)]), (lambda s: [r['good'] for r in s])
+    for name in ('length', 'passage_agreement', 'attention_ratio', 'lookback'):
+        f = lambda r: length(r) + ([] if name == 'length' else [r[name] if r[name] == r[name] else 0.4])
+        model = fit_many([f(r) for r in data['dev']], good(data['dev']))
+        for r in data['test']:
+            r['p_' + name] = model(f(r))
+        area = lambda s: auroc([r['p_' + name] for r in s], good(s))
+        report.setdefault('with_length_test', {})[name] = {'auroc': area(data['test']), 'minus_length_ci95': interval(
+            data['test'], lambda s: area(s) - auroc([r['p_length'] for r in s], good(s)))}
     write_json(FOLDER / 'context-analysis.json', report)
     print(json.dumps(report, indent=1))
 
