@@ -25,7 +25,7 @@ are on the [ms2 branch](https://github.com/ROYBRUNO81/cis_5300_project/tree/ms2)
 
 - **MS3:** adding one relevant earlier paragraph (BM25) to a frozen Qwen2.5-1.5B raised test ROUGE-L from 0.2262 to 0.2483.
 - **MS4:** LoRA + BM25 is our best system (0.2511), with no significant gain from fine-tuning itself. Agreement across
-  8 sampled outputs is the best confidence signal (test AUROC 0.790, against 0.649 for token probability).
+  8 sampled outputs best predicts ROUGE-L (test AUROC 0.790), but it predicts whether a suggestion is acceptable much less well (0.680).
 
 Methods, results, confidence and references: [MS4_README.md](MS4_README.md).
 What we are working on now: [PLANNING.md](PLANNING.md).

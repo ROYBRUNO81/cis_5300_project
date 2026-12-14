@@ -5,7 +5,12 @@ before the prefix. This raised test ROUGE-L from 0.2262 to 0.2483, while a rando
 
 **MS4.** We fine-tuned the same model with LoRA, and with BM25 it is our best system (0.2511), although the
 fine-tuning step itself adds no significant gain. We then tested ways to tell when a suggestion can be
-trusted: agreement across 8 sampled outputs works best, with test AUROC 0.790 against 0.649 for token probability.
+trusted. Agreement across 8 sampled outputs best predicts ROUGE-L (test AUROC 0.790, against 0.649 for token probability).
+
+> **Update, December 13.** AI labels of whether a writer would accept each suggestion change the confidence result. Only 27% of test suggestions
+> are acceptable, and 64% of those with ROUGE-L of at least 0.20 are not. Against these labels, sample agreement has AUROC 0.680, and
+> suggestion length alone does as well (0.693). The confidence results below use ROUGE-L as "good", so read them as predicting word
+> overlap, not acceptability. The human check is pending. See [PLANNING.md](PLANNING.md).
 
 Contents: [Method](#method) · [Results](#results) · [Confidence](#confidence) ·
 [Observations](#observations) · [Reproduce](#reproduce) · [References](#references)
@@ -25,7 +30,7 @@ Contents: [Method](#method) · [Results](#results) · [Confidence](#confidence) 
 5. **Changing decoding hurts.** On dev, repetition penalties and no-repeat-3-gram decoding lowered
    ROUGE-L by 0.02 to 0.09. All of these losses are significant. Scientific prose legitimately repeats its
    own terms.
-6. **Sampling consistency is the best confidence signal.** Test AUROC is 0.790 against 0.649 for mean token
+6. **Sampling consistency is the best predictor of ROUGE-L, but not yet of acceptability** (see the update above). Test AUROC is 0.790 against 0.649 for mean token
    probability (difference +0.141 [+0.050, +0.229]). The 30% most consistent suggestions score 0.374
    ROUGE-L, against 0.251 for all suggestions.
 7. **Replacing low-confidence suggestions didn't help on test.** Handing them to a 7B model changed
@@ -221,7 +226,7 @@ so these rows are not a direct comparison with it.
 ### Limits
 
 - "Good" is defined by ROUGE-L, and consistency is also computed with ROUGE-L. Human labels are needed to show that
-  consistency predicts what a reader would accept. The sheets are in [results/ms4-labels](results/ms4-labels/README.md).
+  consistency predicts what a reader would accept. First AI labels suggest it does so only weakly. The sheets are in [results/ms4-labels](results/ms4-labels/README.md).
 - With 30 papers per split, intervals are wide. We compared several signals and didn't correct for multiple comparisons.
 - The top-30% advantage of consistency over token probability is +0.040 [−0.008, +0.069] on test. AUROC is the
   stronger evidence that consistency is better.

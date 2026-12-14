@@ -3,7 +3,11 @@
 The sheets contain suggestions from LoRA + BM25 top-1.
 
 - `rater-a-30.csv` (Sheila) and `rater-b-30.csv` (Bruno): the same 30 test suggestions, 10 per target length.
-- `ai-dev-150.csv` and `ai-test-150.csv`: every dev and test suggestion, for the AI judge.
+- `ai-dev-150.csv` and `ai-test-150.csv`: every dev and test suggestion, labeled by Claude.
+- `ai-*-sufficiency.csv`: whether the prefix and passage contain what the author wrote next, labeled by Claude.
+- `ai-repeat-30.csv`: a second Claude pass on the shared 30, to check that it is consistent.
+
+**Raters: please don't open the `ai-` files until you finish.** Budget about 45 minutes.
 
 People label 30 and the AI judge labels all 300. We use the AI labels for calibration only if they agree with
 people well enough on the shared 30 (see [PLANNING.md](../../PLANNING.md)).

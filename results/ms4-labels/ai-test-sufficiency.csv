@@ -1,0 +1,151 @@
+﻿example_id,sufficiency,notes
+2206.09363:4,partial,Task-specific soft tokens stated; pre-trained semantic fusion module missing.
+2512.17920:4,none,Limitation about factual versus creative concepts is not in the passage.
+2506.17286:1,full,Passage defines nk key groups; prefix's query mapping pattern gives the head-wise key access.
+2212.01768:0,none,"Passage covers cuboid parameters, not centroid distance or exponential shape similarity formulas."
+2502.02351:1,none,"Passage covers scheduling; nothing on compression thickness, RMSE, or DICOM metadata."
+2201.01420:1,none,Passage discusses exemplar selection; softmax layer on BERT not mentioned.
+2310.04912:3,none,"Passage gives general quadrilateral constraint, not triangular area signs or the [45] comparison."
+2202.04770:1,none,Passage lists segment-level methods but not their weakness to false negatives.
+2402.03659:1,none,Passage outlines SEP framework; no updated 2020–2022 dataset or tweet growth.
+2410.00718:4,none,"Passage outlines Section 5, not the contents of C.4 or C.5."
+2509.09729:3,none,"Passage covers reproducibility barriers; TSV paths, Processor and Training configuration details absent."
+2211.10435:4,full,"Prefix results and question directly imply the interpreter synergy, not just the prompt, matters."
+2503.06461:0,none,"Prefix only mentions minmax; inner/outer roles, TRADES and MART details are missing."
+2405.06525:2,none,"Passage covers a different comparison; Table 3, CGRSeg and DPG Head conflict absent."
+2204.11280:1,none,"Passage describes datasets and setup; rankings, Chou et al. and simplicity claim absent."
+2507.09687:1,partial,"Index-to-dense-vector mapping is given; one-hot contrast, learned patterns and generalization are missing."
+2410.00718:1,partial,"Index vector notation is given, but the componentwise order condition is not stated."
+2211.10435:1,partial,Omitted answers imply question-thought pairs; formal pair notation and step sequence are missing.
+2509.09729:1,none,"Passage is the referenced discussion, but LLaVA and vision-language systems are absent."
+2206.09363:0,partial,Unified CRS approach is stated; shared conversational semantics rationale for the subtasks is missing.
+2212.01768:2,partial,"""med"" implies median operator; the scope it is taken over is not given."
+2302.00765:1,partial,Cross-modal distillation is implied; hallucination stream and Tian et al. contrastive loss are missing.
+2504.06669:2,none,Passage covers paper collection only; no misuse-recognition findings by attack type.
+2502.02351:3,partial,Spectral flatness and binary quality idea present; median threshold and class direction missing.
+2505.06761:2,none,Passage discusses graph-based agent modeling; no dataset names are given.
+2408.14023:2,partial,Contrast with training frame count is implied; the ≤32 figure is missing.
+2405.06525:3,partial,Matching size with added convolutions is implied; SeaFormer-L decoder details and result missing.
+2202.06417:1,partial,Log-likelihood formula is largely implied; interpretation of high and low gen-ppl is missing.
+2503.06461:1,partial,Overfitting to tail classes is implied; degraded feature extraction is not mentioned.
+2405.14039:4,none,Passage is an ethics statement; funder name and grant number are absent.
+2202.04770:2,none,"Two encoders mentioned, but max-pooling's purpose of equalizing sizes is not stated"
+2505.06761:1,partial,GCNN capturing model relationships on graph given; MST role and agent state learning missing
+2506.17286:3,none,Only says ablations exist; nonlinearity choice and all key findings missing
+2206.09068:3,partial,Dynamic K determination given; ground-truth classes and image content explanation missing
+2502.02351:4,none,"Passage covers pFOV/FOV effects; protocol rules, service limitations and tailored suggestions absent"
+2506.17286:4,partial,Only NVIDIA H100 mentioned; other hardware platforms and real-world measurement list missing
+2311.04391:3,partial,DreamTeacher distillation into ResNet-50 and CubeRCNN comparison given; margins and DLA-Aug missing
+2510.23295:2,none,Passage defines evaluation tasks; dimensionality degradation and its explanation absent
+2211.10435:0,partial,Step decomposition and solving described; few-shot examples with intermediate steps largely implied
+2302.00765:4,partial,Offline tagger and cross-lingual localisation training stated; attention architecture and Yorùbá embedding details missing
+2310.04912:4,full,"Prefix defines corresponding points and k, directly implying point correspondences between PA and PB."
+2503.06461:2,none,Imbalance ratio dependence and the corollary on adversarial training are not stated.
+2402.03659:3,none,Passage lists unrelated references; SimCSE and Gidofalvi citations are absent.
+2202.06417:2,none,"Passage covers human evaluation, not layer-wise self-similarity results or Figure 2."
+2507.09687:3,none,Static weight quantization versus activation placeholder modules is not described.
+2311.04391:4,full,Passage states backbone comparison by freezing it and training only the 3D detection head.
+2503.06461:4,none,Main-phase epochs and batch size are missing; passage covers only datasets and augmentation.
+2306.10587:0,partial,"Acceleration goal is supported; Nesterov, extra-gradient and mirror-prox examples are missing."
+2505.06761:0,none,Weighted Merging and its manual weight assignment are not mentioned in the passage.
+2408.14326:0,partial,"Passage supports superior performance and advancing dMRI, but not the specific accuracy claim."
+2405.06228:3,none,"Pooling mechanism, GatherExcite description and RCM's addition are absent from prefix and passage."
+2505.06761:3,full,"Prefix table gives DM-GAN, ResNet-101 and its lower 0.55 diversity score."
+2405.14039:2,none,Passage mentions optimal threshold only; Youden definition and sampling size t are missing.
+2502.02351:2,none,Passage describes a different study; this study's hyperparameter tuning and 55% figure are absent.
+2202.04770:0,none,"CPC citation, SRL and other contrastive methods are not mentioned."
+2408.14326:2,none,"Passage covers segmentation methods; exclusions, 73 subjects and training split are absent."
+2206.09363:3,full,"Prefix states few tuned parameters versus full; passage confirms frozen PLM, implying efficiency."
+2201.01420:2,none,EWC's balancing performance and contrast with incremental learning are not stated.
+2410.00718:2,partial,"Sub-manifold, ambient space and 1-body approximation appear; interaction energy measure is missing."
+2501.15217:2,none,Generic constrained RL formulation; Gym settings and pole-balancing objective are absent.
+2408.14023:0,partial,"Pooling, fixed queries and token-reduction trade-off present; PLLaVA and its domain-gap strategy missing."
+2408.14326:3,partial,Voxel-wise orientation is stated; dividing the image into a set of patches is not.
+2501.15217:1,full,Follows directly from strictly decreasing f′ and f′(x′)=0 in the prefix.
+2405.06228:4,partial,Higher performance at lower cost is supported; RCM foreground-focus explanation is missing.
+2405.14039:3,partial,"N, NT and token sharing hint at duplication; the named rate D is not given."
+2405.14039:0,full,Passage lists the five MATH domains and all the other OOD datasets.
+2510.23295:4,none,Low-dimensionality hypothesis and mean pooling evidence are absent from the passage.
+2302.00765:0,none,"Passage describes dataset and setup, not what greatly improves the system."
+2408.14023:4,none,Passage lists benchmarks only; no PLLaVA-34B comparison or TGIF-QA results.
+2408.14326:1,none,Community efforts to rigorously assess modern tractography are not mentioned in the passage.
+2509.09729:4,partial,"Config file specifying backbone and setup is there; linear mapper, mT5 and Table 1 comparison missing"
+2211.10435:3,none,Passage is general LLM reasoning background; nothing on Appendix H or prompt example choice
+2501.15217:3,partial,Prefix implies trajectory violation criterion; 0.1 threshold and endless infeasible label missing
+2506.17286:2,partial,Context-adaptive sigmoid gate and efficiency-expressivity balance given; effective rank and output diversity argument missing
+2504.06669:4,full,Passage states the section examines potential challenges for CVD in NLPSec
+2206.09363:2,none,Passage only describes KGSF; pre-trained model comparison and explanation absent
+2402.03750:3,none,"Passage covers DACN structure, not dropout placement, TCN kernel size or embedding settings"
+2506.17286:0,partial,Shared attention and reduced computation given; distinct value projections and high memory cost not stated
+2306.10587:1,partial,"Prefix implies regularized objective with Ut; KL form, horizon and tree search policy missing"
+2206.09068:4,partial,Attention overlays and similar retrievals given; specific attention regions and robustness conclusion missing
+2211.10435:2,partial,Passage gives 'bought_balls = 2 * 3'; offloading computation from LLM not stated
+2204.11280:0,none,Passage is ZSL background; observations about Gaussian and unseen distributions absent
+2510.23295:0,partial,Multi-instance aggregation to one ODE implied; decoder passing and variable instance counts not explicit
+2509.09729:2,none,Passage is general framework motivation; three components not mentioned
+2512.17920:0,full,Passage states constraint compliance and semantic accuracy measured across compression levels
+2202.06417:4,full,Continuation repeats the loop already present in the prefix
+2405.06228:0,partial,Class discrimination enhancement stated; weighting of pixel features missing
+2212.01768:3,none,Passage covers dataset and evaluation; PoseNet and object pose scale sources absent
+2202.04770:3,partial,"Low-rank memory motivation present; Hadamard product, unbiased mappings and output dimension missing"
+2302.00765:2,none,Passage concerns language documentation; House and Kasper and emotion variation absent
+2410.00718:0,none,"Passage mentions statistical manifold and log-linear models, but not the exponential family parametrization."
+2302.00765:3,none,"Modest performance, pretrained initialisation benefit and qualitative findings are not stated."
+2504.06669:0,partial,White hat NLP framing is stated; the specific scope definition is missing.
+2510.23295:1,none,Accuracy definition following d'Ascoli is not given in prefix or passage.
+2505.06761:4,none,Passage is about an unrelated algorithm; grant number and funder are absent.
+2504.06669:3,none,"Passage covers harm minimization, not funding-phase assessments for applicants and agencies."
+2310.04912:1,none,Convex polygon detail with Q = 4 is not in passage or prefix.
+2507.09687:0,none,"Passage gives LSTM classifier context, but not long-range dependencies or layer composition."
+2402.03659:4,none,Passage lists other references; these author names are absent.
+2311.04391:0,none,Saxena et al. and dense prediction diffusion training are not mentioned.
+2201.01420:0,none,Passage gives only second-derivative form; data providing sufficient information about θ not stated
+2501.15217:4,full,"Passage states framework, PLO, MPC feedback controller, predicted violations, feasible region and reward results"
+2408.14326:4,partial,"vMF, μ and κ given, sampling implied; step size 0.6 mm missing"
+2402.03659:0,none,Passage discusses LLM explanation challenges; no corpus notation definitions
+2212.01768:4,none,"Passage covers depth scale, not orientation consistency or ObjectNet re-evaluation"
+2206.09363:1,partial,Word and entity representations given; bilinear transformation and affinity matrix missing
+2405.06525:0,none,Conditional position encoding and coarse mask multiplication not mentioned
+2306.10587:2,partial,"Passage mentions two notions of optimism, but not global maximization or its formula"
+2306.10587:3,partial,Citation and α-mixing present; Frank-Wolfe name and decoupled linear objective missing
+2507.09687:2,partial,Bayes' rule in prefix implies likelihood times prior; Naive Bayes independence discussion missing
+2510.23295:3,partial,"Dimensionality degradation is stated; noise robustness and baseline comparisons (PySR, SINDy, FFX) are missing."
+2206.09068:1,none,Passage covers triplet/contrastive prior work but never mentions single-learner versus multiple-learner distinction.
+2310.04912:2,none,Reduction of selections by factor φ and iteration count are not mentioned.
+2402.03750:1,partial,"AGCN using both graphs is given; formula, normalization, parameters and shift operation are missing."
+2405.14039:1,partial,ID/OOD dataset setup is given; sampling size 1000 and per-sample collection are missing.
+2201.01420:3,full,Passage names Dynamical Weight Consolidation; prefix implies avoiding the hyperparameter setting requirement.
+2512.17920:2,full,Passage states 0.381 magnitude and 2.9× larger than semantic change.
+2504.06669:1,none,Passage defines hacker types; remote desktop example and normal usage patterns are absent.
+2204.11280:2,none,"Passage covers datasets and metrics, not λ1 effects, generation counts or σ values."
+2405.06525:1,none,Passage repeats low cost but gives no architectural reason such as depth-wise convolution.
+2408.14023:3,none,Passage covers image encoder choice; never names the three LLMs.
+2507.09687:4,partial,Passage implies smaller low-bit weight changes; worse performance outcome is not stated.
+2405.06228:2,full,Passage states that recent vision transformer-based segmentation methods have been proposed.
+2509.09729:0,partial,"Limited SLP support is implied; isolated pipelines, code duplication and survey are missing."
+2402.03750:4,full,"Passage gives adaptive profiles, alignment graph, dilated alignment convolution network and TCN combination."
+2512.17920:1,partial,CC reliability is supported; lower SA and FC agreement and its interpretation are missing.
+2402.03659:2,none,Passage lists unrelated references; page numbers and next entry are absent.
+2310.04912:0,none,"Passage covers deep homography estimation, not hardware acceleration of point detection."
+2501.15217:0,partial,PID controller use is stated; synthesizer framing and promising empirical results are missing.
+2405.06525:4,full,Passage states unconstrained prototype offset can move away from semantic features without distillation.
+2204.11280:3,none,"Passage names FGM and augmentation, but lacks 0.08 values and procedural details."
+2402.03750:0,partial,"Passage mentions sequence similarity relationships between nodes, but not tied to spatial graph definition."
+2201.01420:4,none,Passage covers class splits on other datasets; nothing about network architecture.
+2503.06461:3,none,"Passage mentions tail-class robustness generally; lacks epsilon, figure, and the specific result."
+2402.03750:2,none,Passage only mentions three real-world datasets; no Huaian dataset details.
+2212.01768:1,none,"Passage covers view-synthesis formulation, not encoder pretraining or decoder structure."
+2410.00718:3,none,Passage is general augmentation background; no STD implementation for other data types.
+2311.04391:1,none,"Passage discusses diffusion feature semantics, not warping only the final two stages."
+2512.17920:3,none,"Passage distinguishes compliance from semantic accuracy, but lacks U-curve and salience explanation."
+2311.04391:2,none,Passage gives a different table's baseline; no ablation numbers or module analysis.
+2206.09068:2,partial,Passage covers [19] and learner-number search; DCML name and experiment itself not stated
+2204.11280:4,none,"Passage only defines ZSL/GZSL setup; no WGAN, one-to-one net, or CACD results"
+2202.04770:4,full,Passage states iterative refinement of representations in fusion-and-squeeze manner for time series
+2202.06417:0,partial,Human-written prefix and language model decoding present; formal continuation notation missing
+2502.02351:0,full,Passage gives alignment with MRI theory and F1 of 77% to 93%
+2408.14023:1,none,"Passage discusses token reduction and projectors, not image encoder choice or generalization reasons"
+2206.09068:0,partial,Learners trained on clustered portions given; repetition intervals and adding new learners missing
+2306.10587:4,full,"Both citations, Abdolmaleki 2018 and Tomar 2020, appear; only the acronyms are missing"
+2405.06228:1,full,"Passage states identical mIoU, GFLOPs, and SeaFormer/SegNeXt comparison numbers"
+2202.06417:3,partial,"Unlikely, low-quality text explanation present; contrastive search alpha range and results missing"

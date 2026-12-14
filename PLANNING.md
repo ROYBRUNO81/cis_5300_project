@@ -8,160 +8,154 @@ Update the status table when something changes. Methods and finished results are
 | Work | Status | Owner |
 |---|---|---|
 | Retrieval: BM25, controls, LoRA | Done | Hansheng, Sheila |
-| Confidence signals compared | Done. Sampling consistency is best (test AUROC 0.790, against 0.649 for token probability) | Hansheng |
-| First calibration, using ROUGE-L as "good" | Done, first pass | Hansheng |
-| AI labels, checked against people | **Next** | Hansheng runs the AI judge; Sheila and Bruno label 30 each |
-| Calibration on those labels | To do, needs labels | Hansheng |
-| Low confidence 1: is the metric wrong? | First pass done | Sheila |
-| Low confidence 2: is context missing? | First pass done, strongest lead so far | Hansheng |
-| Low confidence 3: does the model ignore the context? | To do, needs a GPU | Hansheng |
-| Report and slides | To do | Bruno, with sections from everyone |
-| Video and zip | To do | Everyone; Sheila packages the zip |
+| Confidence signals compared, using ROUGE-L as "good" | Done | Hansheng |
+| AI labels for all 300 dev and test suggestions | Done | Hansheng (Claude as judge) |
+| Calibration on those labels | First pass done. **No signal clearly beats suggestion length yet** | Hansheng |
+| Cause 1: is the metric wrong? | **Yes.** ROUGE-L often rewards unacceptable suggestions | Hansheng |
+| Cause 2: is context missing? | **Often.** Next: generate with more context | Hansheng |
+| Cause 3: does the model ignore good context? | First evidence says sometimes. Next: attention test | Hansheng |
+| Human check of the AI labels, 30 each | To do, about 45 minutes each | Sheila, Bruno |
+| Report, slides, zip | To do | Hansheng drafts; Sheila and Bruno review |
+| Video | To do | Everyone |
 
-Owners and dates are proposals until everyone agrees.
+## Main question
+
+When can a writer trust a suggestion, and what can we do when they can't?
 
 ## Objective A: a confidence score that means what it says
 
-**Goal.** When the system says 0.8, about 80% of those suggestions should be acceptable to a writer.
+**Goal.** When the system says 0.8, about 80% of those suggestions should be acceptable to a writer. This is calibration.
 
 **Why calibrate?**
 - Our proposal promised a score between 0 and 1 that estimates the probability that a suggestion is acceptable.
-- AUROC only tells us whether good suggestions rank above bad ones. A writer needs a score they can act on: show it, or stay silent.
-- We have already seen the cost of an uncalibrated score. A token-probability cutoff meant to catch the lowest 20% on dev
-  caught only 9% on test.
+- Ranking good above bad is not enough. A writer needs a score they can act on: show the suggestion, or stay silent.
+- An uncalibrated cutoff already failed. A token-probability cutoff meant to catch the lowest 20% on dev caught only 9% on test.
 
-**First pass.** We fit a logistic map (Platt scaling) on dev and tested it on test. "Good" means ROUGE-L of at least 0.20.
+**Labels.** Claude (`claude-opus-5-5`) labeled every suggestion with [our rubric](results/ms4-labels/README.md). Each batch was a fresh
+call that saw only the text, never a confidence score or ROUGE-L. Relabeling 30 suggestions gave the same answer for 29.
+That shows the judge is consistent, not that it is right, so Sheila and Bruno each label the same 30. If AI–human agreement is under about
+80%, or clearly below human–human agreement, we call these results exploratory. LLM judges have known biases [5].
 
-| Score | Brier, raw | Brier, calibrated | ECE, raw | ECE, calibrated |
-|---|---:|---:|---:|---:|
-| Always predict the dev average | | 0.247 | | |
-| Token probability | 0.227 | 0.228 | 0.049 | 0.063 |
-| **Consistency** | 0.245 | **0.187** | 0.212 | **0.059** |
+**What we found.** Only 33% of dev and **27% of test suggestions are acceptable**. Maps are fit on dev and tested on test:
 
-Lower is better. Token probability has a low ECE but is only slightly better than always predicting the average, because it
-barely separates good from bad. So we report Brier as well as ECE, as Spiess et al. [2] recommend.
+| Information used | Test AUROC | Test Brier (lower is better) |
+|---|---:|---:|
+| Always predict the dev average | 0.500 | 0.201 |
+| Token probability | 0.480 | 0.206 |
+| Sample agreement | 0.680 | 0.194 |
+| Suggestion length (10, 30 or 60 words) | 0.693 | **0.172** |
+| **Length + sample agreement** | **0.748** | 0.175 |
 
-**What is missing.** ROUGE-L is not acceptability. Steps:
-1. An AI judge labels all 150 dev and 150 test suggestions with [our rubric](results/ms4-labels/README.md). It must not be a
-   Qwen model, because our generator is one, and it doesn't see the confidence score.
-2. Sheila and Bruno each label the same 30 test suggestions, without seeing the AI labels.
-3. Report agreement between the two people, and between the AI and each person. If AI–human agreement is clearly below
-   human–human agreement, or under about 80%, we call the AI-label results exploratory.
-4. Refit the map on dev labels. Report Brier, ECE, a reliability diagram and a risk–coverage curve on test.
+- Sample agreement still beats token probability on AUROC: difference [+0.08, +0.32].
+- But it is far weaker than with ROUGE-L as "good" (0.790). Much of what it captures is length: 49% of 10-word suggestions are
+  acceptable, against 17% of 30-word and 6% of 60-word ones.
+- Adding agreement to length raises AUROC by 0.054, [−0.001, +0.114]. This is promising, not established.
 
-**Why AI labels are reasonable.** Huang et al. [1] used GPT-4 scores as ground truth after checking them against people on
-75 samples per task. The scores correlated with people at 0.76 and 0.72, against 0.48 and 0.43 for automatic metrics.
-Zheng et al. [5] also report position, verbosity and self-enhancement biases in LLM judges, so we still need the human check.
-
-**Online labels.** We found no labeled data for our exact task. RAGTruth [6] has nearly 18,000 responses with human
-hallucination labels, but for other tasks. We can use a sample to test the AI judge. It can't calibrate our system.
+**Next.** Two signals we haven't tried:
+1. *Unsupported numbers:* does the suggestion contain a number or citation that isn't in the prefix or passage?
+2. *Agreement across passages:* generate with different passages and compare the outputs. REPLUG [1] motivates this, as our literature
+   review suggested. The context runs below produce these outputs anyway.
 
 ## Objective B: explain low confidence, then fix it
 
-**Question.** When consistency is low, what went wrong? Low and high confidence below are the bottom and top 30% *within*
-each target length (43 suggestions each per split). Brackets are 95% intervals that resample papers.
+Low and high confidence are the bottom and top 30% by sample agreement *within* each length (43 suggestions each per split).
+Brackets are 95% intervals that resample papers.
 
-Low-confidence suggestions really are worse: test ROUGE-L is 0.182, against 0.376 for high confidence.
+### Cause 1: is the metric wrong? Yes, but not how we expected
 
-### B1. Is the metric wrong?
+- **Expected:** good suggestions with different wording get a low ROUGE-L.
+- **Tried:** compared ROUGE-L with the AI labels.
+- **Observed:** that happens, but the opposite is far more common.
 
-*Maybe the suggestion is fine, but ROUGE-L punishes different wording.*
+| | Dev | Test |
+|---|---:|---:|
+| ROUGE-L at least 0.20, but **not** acceptable | 45 of 79 (57%) | 55 of 86 (**64%**) |
+| ROUGE-L under 0.20, but acceptable | 15 of 71 (21%) | 10 of 64 (16%) |
 
-- **Tried:** checked low-confidence suggestions with BERTScore too.
-- **Observed:** BERTScore agrees. It is 0.774 for low and 0.831 for high confidence on test. Of the 30 low-confidence test
-  suggestions with poor ROUGE-L, only 4 have an above-median BERTScore (8 of 34 on dev).
-- **So far:** the metric explains a few cases, not most. Both metrics compare with one reference, so they could share a blind spot.
-- **Next:** use the AI and human labels. What share of low-ROUGE suggestions are acceptable? Read those cases.
-- **Fix if true:** calibrate on acceptability, not ROUGE-L.
+  *Example (test, ROUGE-L 0.70).* The prefix thanks a funder. Our system writes "of National Natural Science Foundation of China (Grant No.
+  62073202)". The real number is 62176153. The wording matches, and the fact is invented.
+- **So next:** judge confidence by acceptability, and report ROUGE-L only as word overlap.
 
-### B2. Is context missing?
+### Cause 2: is context missing? Often
 
-*Maybe the model never received the information it needed.*
-
-- **Tried:** measured how many of the author's content words appear in the retrieved passage, and anywhere earlier in the paper.
+- **Expected:** low confidence means the passage lacks what the model needs.
+- **Tried:** Claude labeled whether each passage and prefix contain what the author wrote next, following the idea of sufficient context [4].
+  The judge didn't see our suggestion.
 - **Observed:**
 
-| Test, share of the author's content words | Low confidence | High confidence | High − low |
+| Test | Low confidence | High confidence | High − low |
 |---|---:|---:|---|
-| In the retrieved passage | 16% | 31% | [+6, +24] points |
-| In the prefix or passage | 28% | 42% | [+2, +26] points |
-| Anywhere earlier in the paper | 61% | 66% | [−5, +16] points |
+| Passage and prefix have **none** of the needed content | 58% | 37% | [−39, −2] points |
+| They have **all** of it | 7% | 23% | [+3, +31] points |
 
-  Dev agrees on the first two rows (16% vs 32% in the passage). On dev the third gap is also clear (60% vs 72%).
-  Retrieval adds only +0.010 ROUGE-L for low confidence, against +0.063 for high (test, frozen model).
-- **So far:** this is the strongest lead. In low-confidence cases the passage holds about half as many of the words the author used, while
-  many of those words appear elsewhere in the paper. The BM25 score doesn't reveal this (22.9 vs 22.6).
-- **Caution:** shared words are not evidence for a claim. In MS3, earlier paragraphs fully supported only 3 of 27 missed claims.
-- **Next:** label whether each passage is *sufficient*, following Joren et al. [3]. For low-confidence dev cases, generate again with
-  (a) the top 3 passages in a larger budget, (b) the neighbors of the top passage, (c) a random passage, and
-  (d) the best passage chosen using the answer. (d) is an upper bound, not a usable system.
-- **Fix if true:** retrieve more only when confidence is low. If (d) doesn't help either, the information isn't in the paper, and the
-  system should stay silent.
+  Dev agrees (none: 67% vs 33%). Better context also goes with better suggestions: on test, 20% are acceptable with no needed content, 32% with
+  some and 43% with all (dev: 20%, 35%, 64%).
+- **So next:** for low-confidence dev cases, generate with the top 3 passages in a larger budget, the neighbors of the top passage, a
+  random passage, and the best passage chosen using the answer. The last one is an upper bound, not a usable system.
+- **Fix if it works:** retrieve more only when confidence is low. If even the best passage doesn't help, stay silent.
+- **Caution:** much of this content may not be in the paper yet. In MS3, earlier paragraphs fully supported only 3 of 27 missed claims.
 
-### B3. Does the model ignore the context?
+### Cause 3: does the model ignore good context? Sometimes
 
-*Maybe the passage was useful, but the model didn't use it.*
+- **Expected:** with the needed content in front of it, the model should succeed.
+- **Tried:** looked only at suggestions whose passage and prefix contain everything needed.
+- **Observed:** 12 of 21 on test and 9 of 25 on dev were still unacceptable. Joren et al. [4] also find that smaller models often fail with
+  sufficient context.
+- **So next:** measure attention on the passage, as in Lookback Lens [6]. Attention alone doesn't prove use, so also remove or swap
+  the passage and measure how much the output probability changes.
+- **Fix if it works:** context-aware decoding [7], which gives the passage more weight.
 
-- **Tried:** nothing yet.
-- **Next:** measure the share of attention on the passage, the prefix and the generated text, as in Lookback Lens [4]. Attention alone doesn't
-  prove use, so also remove or swap the passage and measure how much the output probability changes. Split cases
-  by "passage useful or not" and "passage used or not".
-- **Fix if true:** context-aware decoding [7], which strengthens the passage's effect, on low-confidence cases only.
+### What errors look like
 
-### What didn't explain low confidence
-
-We found no clear difference in prefix length, section (introduction or not), or whether the author's text contains a number or
-citation. With 43 suggestions per group, small effects could be missed.
+On test, the main problem among the 109 unacceptable suggestions is a wrong claim (55), invented details (29), repetition (15), generic text
+(6) or a misplaced copy of the passage (4).
 
 ### How we decide
 
-Choose the fix on dev and run test once for it. We have already looked at the test groups above, so call those
-observations exploratory. Earlier fixes also stay in the report: the 7B handoff and consensus choice gave no significant test gain.
+Choose a fix on dev, then run test once for it. We have already looked at the test results above, so they are exploratory. The earlier
+attempts stay in the report: the 7B handoff and consensus choice gave no significant ROUGE-L gain on test.
 
-## Our closest paper
+## Literature we build on
 
-**Huang et al. (2024), *Calibrating Long-form Generations from Large Language Models* [1].**
-⚠️ *To confirm: the proposal PDF cites no papers, so this is our best match to the calibration paper from our literature review.*
-
-| | Huang et al. | Us |
+| Review section | Paper | How we use it |
 |---|---|---|
-| Task | Long-form question answering and summarization | Scientific paragraph completion |
-| Confidence | Agreement between samples, and self-evaluation | Agreement between samples works best; self-evaluation was unreliable |
-| Context | Relevant documents improved 2 of 3 calibration measures; random ones helped less | Low confidence goes with passages that miss the author's words |
-| Handing off to a larger model | Helped (Llama-2-13B to GPT-4) | No significant gain (our 1.5B to Qwen 7B) |
-| **What we add** | | Why confidence is low (metric, context or attention), and a fix for the cause we find |
+| 1. Retrieval | REPLUG, Shi et al. (2024) [1] | Frozen model plus retrieved text; relevance matters; disagreement across passages as a confidence signal |
+| 2. Text completion | ScholarCopilot, Wang et al. (2025) [2] | Same setting, academic writing. It doesn't test whether confidence predicts acceptability; we do |
+| 3. Confidence and calibration | **To add: the paper from section 3 of our review** | Our main comparison for Objective A |
 
-**Where does low confidence usually happen?** Joren et al. [3] separate two cases: the context is insufficient, or the model
-fails to use it. They find that smaller models often fail even when the context is sufficient. That is why we test both B2 and B3.
+Until we add the section 3 paper, the closest match we found is Huang et al. (2024) [3]. They also use sample agreement as confidence, check an AI judge
+against people (75 samples per task), and find that relevant documents improve calibration on two of three measures.
 
 ## Schedule
 
-| Day | Work |
-|---|---|
-| Mon, Dec 14 | 30 human labels each (Sheila, Bruno). AI labels, then more-context and attention runs (Hansheng). Report set up in LaTeX (Bruno) |
-| Tue, Dec 15 | Calibration on labels and low-confidence results (Hansheng). Metric check and error analysis (Sheila). Report and slide drafts (Bruno) |
-| Wed, Dec 16 | No new experiments. Finish the report, record the video, build the zip (Sheila) |
-| Thu, Dec 17 | Final check and submit |
+Sheila is unavailable Monday and Bruno is unavailable Tuesday, so their work is light and Hansheng takes the rest.
 
-**If time runs short,** do them in this order: labels and calibration, B2, B1, B3. B3 can be future work.
+| Day | Hansheng | Sheila | Bruno |
+|---|---|---|---|
+| Mon, Dec 14 | More-context and attention runs; the two new signals | Nothing | Nothing |
+| Tue, Dec 15 | Analyze results; draft the report, including error analysis | Label 30 (about 45 min) | Nothing |
+| Wed, Dec 16 | Finish the report; draft slides; build the zip | Review the error analysis; choose 2–3 examples | Label 30 (about 45 min); polish the slides |
+| Wed evening | Record the video together | Record | Record |
+| Thu, Dec 17 | Submit | Final read | Final read |
+
+**If time runs short:** context, then the two new signals, then attention. Attention can be future work.
 
 ## How to write up each exploration
 
-1. We expected … because …
-2. We tried …
-3. We observed … (number, interval, one real example)
-4. So next we …
+What we expected, what we tried, what we observed (number, interval, one real example), and what we did next.
 
-## Reproduce the first pass
+## Reproduce
 
-`python scripts/explore_ms4_low_confidence.py` runs on a CPU and writes `results/ms4-lowconf/low-confidence-exploration.json`.
+- `python scripts/label_with_claude.py acceptable dev`: AI labels. Use `sufficiency` for passages, and `test` or `repeat` for the other sets.
+- `python scripts/analyze_ms4_labels.py`: every number in Objectives A and B. Rerun it after the human sheets are filled in to get agreement.
+- `python scripts/explore_ms4_low_confidence.py`: the earlier version, using ROUGE-L as "good".
 
 ## References
 
-1. Huang et al. (2024). [Calibrating Long-form Generations from Large Language Models](https://aclanthology.org/2024.findings-emnlp.785/). Findings of EMNLP.
-2. Spiess et al. (2025). [Calibration and Correctness of Language Models for Code](https://arxiv.org/abs/2402.02047). ICSE.
-3. Joren et al. (2024). [Sufficient Context: A New Lens on Retrieval Augmented Generation Systems](https://arxiv.org/abs/2411.06037). arXiv:2411.06037.
-4. Chuang et al. (2024). [Lookback Lens: Detecting and Mitigating Contextual Hallucinations in Large Language Models Using Only Attention Maps](https://arxiv.org/abs/2407.07071). EMNLP.
+1. Shi et al. (2024). [REPLUG: Retrieval-Augmented Black-Box Language Models](https://aclanthology.org/2024.naacl-long.463/). NAACL.
+2. Wang et al. (2025). [ScholarCopilot: Training Large Language Models for Academic Writing with Accurate Citations](https://arxiv.org/abs/2504.00824). arXiv:2504.00824.
+3. Huang et al. (2024). [Calibrating Long-form Generations from Large Language Models](https://aclanthology.org/2024.findings-emnlp.785/). Findings of EMNLP.
+4. Joren et al. (2024). [Sufficient Context: A New Lens on Retrieval Augmented Generation Systems](https://arxiv.org/abs/2411.06037). arXiv:2411.06037.
 5. Zheng et al. (2023). [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685). NeurIPS Datasets and Benchmarks.
-6. Niu et al. (2023). [RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models](https://arxiv.org/abs/2401.00396). arXiv:2401.00396.
+6. Chuang et al. (2024). [Lookback Lens](https://arxiv.org/abs/2407.07071). EMNLP.
 7. Shi et al. (2023). [Trusting Your Evidence: Hallucinate Less with Context-aware Decoding](https://arxiv.org/abs/2305.14739). arXiv:2305.14739.

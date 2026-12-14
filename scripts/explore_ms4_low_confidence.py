@@ -142,33 +142,40 @@ def rows_for(split):
 KEYS = ['rougeL', 'bertscore', 'bm25_gain', 'bm25_score', 'in_prefix', 'in_passage', 'in_prefix_or_passage',
         'in_any_earlier_text', 'elsewhere_not_retrieved', 'prefix_words', 'target_has_number', 'target_has_citation', 'section_intro']
 data, report = {s: rows_for(s) for s in ('dev', 'test')}, {}
-for split, rows in data.items():
-    low, high = ([r for r in rows if r['group'] == g] for g in ('low', 'high'))
-    out = report[split] = {'n_low': len(low), 'n_high': len(high), 'groups': {}}
-    for key in KEYS:
-        out['groups'][key] = {
-            'low': average(low, key), 'high': average(high, key),
-            'high_minus_low_ci95': interval(rows, lambda s: average([r for r in s if r['group'] == 'high'], key)
-                                            - average([r for r in s if r['group'] == 'low'], key))}
-    out['spearman_consistency'] = {k: spearman([r['consistency'] for r in rows], [r[k] for r in rows])
-                                   for k in ('rougeL', 'bertscore')}
-    median_bert = sorted(r['bertscore'] for r in rows)[len(rows) // 2]
-    out['low_confidence_low_rouge_high_bertscore'] = [
-        sum(r['rougeL'] < 0.2 and r['bertscore'] >= median_bert for r in low), sum(r['rougeL'] < 0.2 for r in low)]
 
-good = {s: [float(r['rougeL'] >= 0.2) for r in rows] for s, rows in data.items()}
-report['calibration_test'] = {}
-for signal in ('probability', 'consistency'):
-    x = {s: [r[signal] for r in rows] for s, rows in data.items()}
-    calibrate = fit(x['dev'], good['dev']); p = [calibrate(v) for v in x['test']]
-    report['calibration_test'][signal] = {
-        'raw_brier': brier(x['test'], good['test']), 'raw_ece5': ece(x['test'], good['test']),
-        'calibrated_brier': brier(p, good['test']), 'calibrated_ece5': ece(p, good['test'])}
-rate = mean(good['dev'])
-report['calibration_test']['constant_dev_rate'] = {'calibrated_brier': brier([rate] * 150, good['test'])}
-write_json(ROOT / 'results/ms4-lowconf/low-confidence-exploration.json', report)
-for s in ('dev', 'test'):
-    print(s, {k: v for k, v in report[s].items() if k != 'groups'})
-    for k, v in report[s]['groups'].items():
-        print(f"  {k:26} low {v['low']:8.3f} high {v['high']:8.3f}  diff CI [{v['high_minus_low_ci95'][0]:+.3f}, {v['high_minus_low_ci95'][1]:+.3f}]")
-print(json.dumps(report['calibration_test'], indent=1))
+
+def main():
+    for split, rows in data.items():
+        low, high = ([r for r in rows if r['group'] == g] for g in ('low', 'high'))
+        out = report[split] = {'n_low': len(low), 'n_high': len(high), 'groups': {}}
+        for key in KEYS:
+            out['groups'][key] = {
+                'low': average(low, key), 'high': average(high, key),
+                'high_minus_low_ci95': interval(rows, lambda s: average([r for r in s if r['group'] == 'high'], key)
+                                                - average([r for r in s if r['group'] == 'low'], key))}
+        out['spearman_consistency'] = {k: spearman([r['consistency'] for r in rows], [r[k] for r in rows])
+                                       for k in ('rougeL', 'bertscore')}
+        median_bert = sorted(r['bertscore'] for r in rows)[len(rows) // 2]
+        out['low_confidence_low_rouge_high_bertscore'] = [
+            sum(r['rougeL'] < 0.2 and r['bertscore'] >= median_bert for r in low), sum(r['rougeL'] < 0.2 for r in low)]
+
+    good = {s: [float(r['rougeL'] >= 0.2) for r in rows] for s, rows in data.items()}
+    report['calibration_test'] = {}
+    for signal in ('probability', 'consistency'):
+        x = {s: [r[signal] for r in rows] for s, rows in data.items()}
+        calibrate = fit(x['dev'], good['dev']); p = [calibrate(v) for v in x['test']]
+        report['calibration_test'][signal] = {
+            'raw_brier': brier(x['test'], good['test']), 'raw_ece5': ece(x['test'], good['test']),
+            'calibrated_brier': brier(p, good['test']), 'calibrated_ece5': ece(p, good['test'])}
+    rate = mean(good['dev'])
+    report['calibration_test']['constant_dev_rate'] = {'calibrated_brier': brier([rate] * 150, good['test'])}
+    write_json(ROOT / 'results/ms4-lowconf/low-confidence-exploration.json', report)
+    for s in ('dev', 'test'):
+        print(s, {k: v for k, v in report[s].items() if k != 'groups'})
+        for k, v in report[s]['groups'].items():
+            print(f"  {k:26} low {v['low']:8.3f} high {v['high']:8.3f}  diff CI [{v['high_minus_low_ci95'][0]:+.3f}, {v['high_minus_low_ci95'][1]:+.3f}]")
+    print(json.dumps(report['calibration_test'], indent=1))
+
+
+if __name__ == '__main__':
+    main()
