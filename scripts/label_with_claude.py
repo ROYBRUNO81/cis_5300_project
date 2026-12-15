@@ -93,13 +93,13 @@ def ask(task, batch, model):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('task', choices=['acceptable', 'sufficiency'])
-    parser.add_argument('split', choices=['dev', 'test', 'repeat'], help='repeat: relabel the 30 shared rows')
+    parser.add_argument('split', choices=['train', 'train-extra', 'dev', 'test', 'repeat'], help='repeat: relabel the 30 shared rows')
     parser.add_argument('--model', default='claude-opus-5-5')
     parser.add_argument('--batch', type=int, default=10)
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--limit', type=int, help='trial run: print labels for the first N, save nothing')
     args = parser.parse_args()
-    sheet = OUT / ('ai-repeat-30.csv' if args.split == 'repeat' else f'ai-{args.split}-150.csv')
+    sheet = OUT / {'repeat': 'ai-repeat-30.csv', 'train': 'ai-train-1182.csv', 'train-extra': 'ai-train-extra-2400.csv'}.get(args.split, f'ai-{args.split}-150.csv')
     source = sheet
     rows = list(csv.DictReader(source.open(encoding='utf-8-sig')))
     use = rows[:args.limit] if args.limit else rows

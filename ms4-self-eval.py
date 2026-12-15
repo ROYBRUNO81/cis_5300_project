@@ -23,10 +23,12 @@ from common import read_jsonl, write_jsonl
 
 
 def load(split):
-    with open(f'results/ms4-labels/ai-{split}-150.csv', encoding='utf-8-sig') as file:
+    name = {'train': 'ai-train-1182.csv', 'train-extra': 'ai-train-extra-2400.csv'}.get(split, f'ai-{split}-150.csv')
+    with open(f'results/ms4-labels/{name}', encoding='utf-8-sig') as file:
         rows = {r['example_id']: r for r in csv.DictReader(file)}
-    for r in read_jsonl(f'results/ms4-lowconf/{split}-samples.jsonl'):
-        rows[r['example_id']]['samples'] = [s['text'] for s in r['samples']][:5]
+    if Path(f'results/ms4-lowconf/{split}-samples.jsonl').exists():
+        for r in read_jsonl(f'results/ms4-lowconf/{split}-samples.jsonl'):
+            rows[r['example_id']]['samples'] = [s['text'] for s in r['samples']][:5]
     return list(rows.values())
 
 
@@ -41,12 +43,13 @@ def block(row, samples, answer=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--split', choices=['dev', 'test'], required=True)
+    parser.add_argument('--split', choices=['train', 'train-extra', 'dev', 'test'], required=True)
     parser.add_argument('--model', required=True)
     parser.add_argument('--revision')
     parser.add_argument('--nf4', action='store_true', help='4-bit loading for the 7B evaluator')
     parser.add_argument('--output', required=True)
     parser.add_argument('--limit', type=int)
+    parser.add_argument('--hidden', help='also save hidden states at the answer position (no-samples prompt) to this .npz, for a trained probe')
     parser.add_argument('--cut', type=int, help='judge only the first CUT words of longer suggestions (and samples)')
     args = parser.parse_args()
     if Path(args.output).exists():
@@ -72,22 +75,33 @@ def main():
         first = lambda text: ' '.join(text.split()[:args.cut])
         questions = [{**r, 'model_continuation': first(r['model_continuation']), 'samples': [first(s) for s in r['samples']]}
                      for r in questions if int(r['target_words']) > args.cut]
-    output = []
+    output, hidden = [], []
+    model_layers = model.config.num_hidden_layers
+    layers = sorted({model_layers // 2, (3 * model_layers) // 4, model_layers})
     for n, row in enumerate(questions[:args.limit], 1):
         pick = lambda label: [r for r in pool if r['acceptable'] == label and paper(r) != paper(row)][:2]
         shots = [r for pair in zip(pick('1'), pick('0')) for r in pair]
         result = {'example_id': row['example_id']}
         for name, samples in (('p_true', False), ('p_true_samples', True)):
+            if samples and 'samples' not in row:
+                continue
             prompt = ''.join(block(r, samples, 'A' if r['acceptable'] == '1' else 'B') for r in shots) + block(row, samples)
             ids = tokenizer(prompt, return_tensors='pt', add_special_tokens=False).input_ids.to(device)
             with torch.inference_mode():
-                logits = model(ids, logits_to_keep=1).logits[0, -1].float()
+                out = model(ids, logits_to_keep=1, output_hidden_states=bool(args.hidden and not samples))
+                logits = out.logits[0, -1].float()
+            if args.hidden and not samples:
+                states = out.hidden_states
+                hidden.append(torch.stack([states[i][0, -1] for i in layers]).float().cpu().numpy())
             result[name] = float(logits[[choice[0][0], choice[1][0]]].softmax(-1)[0])
             result[name + '_mass'] = float(logits.softmax(-1)[[choice[0][0], choice[1][0]]].sum())
         output.append(result)
         if n % 25 == 0:
             print(n, 'done', flush=True)
     write_jsonl(args.output, output)
+    if args.hidden:
+        import numpy as np
+        np.savez_compressed(args.hidden, ids=np.array([r['example_id'] for r in output]), layers=np.array(layers), states=np.stack(hidden))
 
 
 if __name__ == '__main__':

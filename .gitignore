@@ -9,3 +9,5 @@ data/raw/pdfs/
 .pytest_cache/
 runs/
 MS2_submission.zip
+results/ms4-trained/*.npz
+results/ms4-trained/train-extra.jsonl

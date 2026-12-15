@@ -16,6 +16,7 @@ Update the status table when something changes. Methods and finished results are
 | Cause 3: does the model ignore good context? | **No.** It uses relevant passages, and pushing it harder made things worse | Hansheng |
 | Calibrated length: show less instead of nothing | Done. **Helps more requests** on test: 41% instead of 17%. Whether it is worth the extra mistakes depends on the judge | Hansheng |
 | Predict 10 words at a time, with a new search or a corrected start | Done. **Neither helps on test** | Hansheng |
+| Trained confidence score (14B probe, 3,582 labels) | Done. **Best result:** test AUROC 0.870 vs 0.795 before | Hansheng |
 | Second AI judge on all 554 texts | Done. 93% agreement on test | Hansheng |
 | Report, slides, zip | To do | Hansheng drafts; Sheila and Bruno review |
 | Video | To do | Everyone |
@@ -258,6 +259,52 @@ We recomputed the main results on test with each judge's labels, refitting the c
 **Limits:** 91 test requests; AI labels only; the author's words are a best case for a correction; the judges agree less on these items. A detail found only in a new passage is
 judged with that passage shown.
 
+### Diagnose, fix, repeat: a trained confidence score (Extension 5)
+
+Our best score was still too confident when it was wrong, so we looped: find the reason, fix it, measure again. The fixes follow Kadavath et al. [3].
+
+| Round | Diagnosis | Fix | Dev AUROC | Dev Brier |
+|---|---|---|---:|---:|
+| Start | | Length + P(True) 7B | 0.790 | 0.169 |
+| 1 | Missing context isn't the limit: knowing which passages hold the answer gives less than P(True) 7B on test (with length, 0.757 vs 0.795). Most confident mistakes are wrong claims, so the evaluator can't verify, and 150 labels is little to learn from | Train a linear probe on the 7B's hidden state, with 1,182 AI-labeled suggestions from train papers | 0.813 | 0.170 |
+| 2 | The probe ranks better but is miscalibrated: 21% of its training suggestions are acceptable, 33% of ours on dev | Recalibrate on dev | 0.808 | 0.163 |
+| 2 | The evaluator may be too small | 14B evaluator, same probe and recalibration | 0.873 | 0.138 |
+| 3 | The probe was still improving with more labels (dev AUROC 0.742 with 148, 0.813 with 1,182) | 2,400 more labels, 3,582 in total | **0.892** | **0.128** |
+
+The rule was the lowest dev Brier. It chose the last row. **Test, full suggestions:**
+
+| Score | AUROC | Brier |
+|---|---:|---:|
+| Length | 0.693 | 0.172 |
+| Length + P(True) 7B (previous best) | 0.795 | 0.156 |
+| Length + P(True) 14B, not trained | 0.754 | 0.167 |
+| **Trained 14B probe** | **0.870** | **0.122** |
+| Gain over length | [+0.089, +0.270] | [−0.079, −0.023] |
+| Gain over length + P(True) 7B | [+0.004, +0.155] | [−0.062, −0.007] |
+
+1. **Training is what helped.** A bigger evaluator alone looked great on dev (0.873) but not on test (0.754). The trained probe held on both.
+2. **The overconfidence is mostly gone.** For 10-word suggestions scored above 0.7, the old score predicted 77% and got 62%. The new one predicts 85% and gets 82% (44 cases).
+3. **It finally separates good from bad at the same length.** On first-10-word texts, AUROC rises from 0.698 to 0.830, [+0.045, +0.219].
+4. **It holds with the second judge:** on the same texts, 0.675 to 0.820 with Sonnet's labels, [+0.072, +0.212], although the probe only saw Opus labels.
+5. **What the writer sees is more reliable.** With the Objective C rule:
+
+| Test policy | Requests with a suggestion | Acceptable when shown | Requests helped | Value per request |
+|---|---:|---:|---:|---:|
+| Always show everything | 100% | 29% | 29% | −18.5 |
+| Always show 10 words | 100% | 49% | 49% | −0.1 |
+| Old score, calibrated length | 67% | 61% | 41% | +1.5 |
+| **New score, calibrated length** | **52%** | **72%** | **37%** | **+1.9** |
+| The same with Sonnet: old → new | 62% → 47% | 54% → 70% | 33% → 33% | +0.8 → +2.2 |
+
+   The new policy clearly beats always showing 10 words: [+0.1, +3.9]. Its value over the old policy isn't established: [−1.1, +2.1].
+
+**Limits.** The test set has been used many times, and we had seen some round 1 and 2 test numbers before round 3. The probe learns what Claude accepts, not what people accept. Its training
+suggestions come from our frozen MS3 system. It needs a 14B model to score a 1.5B model's text, so it is a costly check.
+
+**What we covered from Kadavath et al.:** P(True), showing samples, evaluator size (1.5B, 7B, 14B), training on labels, calibration, transfer across domains (test AUROC 0.81 NLP, 0.89 ML, 0.94 CV) and the
+effect of source material. **Not covered:** P(IK) itself, which predicts success from the question alone. Our probe also sees the suggestion, so it is closer to a trained P(True). The 32B was dropped because
+its download was too slow.
+
 ## Literature we build on
 
 | Review section | Paper | How we use it |
@@ -310,6 +357,7 @@ python scripts/analyze_ms4_context.py
 - `python scripts/analyze_ms4_signals.py`: the confidence score table. Its inputs come from `ms4-self-eval.py` and `ms4-nli.py`, run on the Jetson.
 - `python scripts/label_ms4_cuts.py dev`, then `test`, then `python scripts/analyze_ms4_cuts.py`: Objective C. P(True) on the cuts comes from `ms4-self-eval.py --cut 10` and `--cut 30`, run on the Jetson.
 - `python scripts/label_ms4_next_step.py dev` (and `test --again`, and both again with `--judge claude-sonnet-5-5`), then `python scripts/analyze_ms4_next_step.py`: Extension 4.
+- `python scripts/analyze_ms4_trained.py`, then `python scripts/analyze_ms4_trained_policy.py`: Extension 5. The hidden states (`*.npz`) are too large for GitHub; make them with `ms4-self-eval.py --hidden`.
 - `python scripts/check_ms4_judges.py`: compares the two judges and recomputes the main results.
 - `python scripts/explore_ms4_low_confidence.py`: the earlier version, using ROUGE-L as "good".
 
