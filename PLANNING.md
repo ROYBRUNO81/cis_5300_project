@@ -289,7 +289,7 @@ python scripts/analyze_ms4_context.py
 ## Reproduce
 
 - `python scripts/label_with_claude.py acceptable dev`: AI labels. Use `sufficiency` for passages, and `test` or `repeat` for the other sets.
-- `python scripts/analyze_ms4_labels.py`: acceptance rates, causes and rater agreement.
+- `python scripts/analyze_ms4_labels.py`: acceptance rates, causes and how consistent the judge is.
 - `python scripts/analyze_ms4_signals.py`: the confidence score table. Its inputs come from `ms4-self-eval.py` and `ms4-nli.py`, run on the Jetson.
 - `python scripts/label_ms4_cuts.py dev`, then `test`, then `python scripts/analyze_ms4_cuts.py`: Objective C. P(True) on the cuts comes from `ms4-self-eval.py --cut 10` and `--cut 30`, run on the Jetson.
 - `python scripts/check_ms4_judges.py`: compares the two judges and recomputes the main results.

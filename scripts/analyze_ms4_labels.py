@@ -1,7 +1,6 @@
 """Calibration and low-confidence analysis on the AI labels (CPU).
 
-Maps are fit on dev and tested on test. CIs resample papers. If the human sheets are filled in,
-also reports human-human and AI-human agreement on the shared 30.
+Maps are fit on dev and tested on test. CIs resample papers. Also reports how often the AI judge repeats its own labels.
 
     python scripts/analyze_ms4_labels.py
 """
@@ -125,16 +124,10 @@ def main():
     out['length']['brier_minus_constant_ci95'] = interval(test, lambda s: mean(
         [(r['p_length'] - r['good']) ** 2 - (base - r['good']) ** 2 for r in s]))
 
-    a, b, ai = sheet('rater-a-30.csv'), sheet('rater-b-30.csv'), sheet('ai-test-150.csv')
-    done = lambda s: {e: float(r['acceptable']) for e, r in s.items() if r['acceptable'].strip() in ('0', '1')}
-    raters = {'sheila': done(a), 'bruno': done(b), 'ai': done(ai)}
-    if (LABELS / 'ai-repeat-30.csv').exists():
-        raters['ai_repeat'] = done(sheet('ai-repeat-30.csv'))
-    report['agreement'] = {}
-    for x, z in (('sheila', 'bruno'), ('ai', 'sheila'), ('ai', 'bruno'), ('ai', 'ai_repeat')):
-        both = sorted(raters[x].keys() & raters.get(z, {}).keys() & a.keys())
-        if both:
-            report['agreement'][f'{x}-{z}'] = kappa([raters[x][e] for e in both], [raters[z][e] for e in both])
+    # no person labeled; the judge relabeled 30 test suggestions to check that it is consistent
+    ai, repeat = sheet('ai-test-150.csv'), sheet('ai-repeat-30.csv')
+    both = sorted(repeat)
+    report['agreement'] = {'ai-ai_repeat': kappa([float(ai[e]['acceptable']) for e in both], [float(repeat[e]['acceptable']) for e in both])}
     write_json(ROOT / 'results/ms4-labels/label-analysis.json', report)
     print(json.dumps(report, indent=1))
 

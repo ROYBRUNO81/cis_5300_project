@@ -2,7 +2,7 @@
 
 ai-dev-150.csv and ai-test-150.csv hold every suggestion, for an AI judge. The 30-row human
 sheets hold the same test rows (10 per target length), to check the AI labels against people.
-Confidence scores are left out so no rater can see them.
+Confidence scores are left out so no judge can see them.
 
     python scripts/build_ms4_label_sheets.py
 """
@@ -44,9 +44,8 @@ def rows_for(split):
 
 test, dev, rng = rows_for('test'), rows_for('dev'), random.Random(5300)
 rng.shuffle(test)
-human = [r for n in (10, 30, 60) for r in [x for x in test if x['target_words'] == n][:10]]
-rng.shuffle(human)
-sheets = {'ai-dev-150.csv': dev, 'ai-test-150.csv': test, 'rater-a-30.csv': human, 'rater-b-30.csv': human}
+# The two human sheets (30 shared test suggestions) were dropped on December 14: AI judges label everything.
+sheets = {'ai-dev-150.csv': dev, 'ai-test-150.csv': test}
 OUT.mkdir(parents=True, exist_ok=True)
 for name in sheets:
     if (OUT / name).exists():

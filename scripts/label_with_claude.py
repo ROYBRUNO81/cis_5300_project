@@ -100,7 +100,7 @@ def main():
     parser.add_argument('--limit', type=int, help='trial run: print labels for the first N, save nothing')
     args = parser.parse_args()
     sheet = OUT / ('ai-repeat-30.csv' if args.split == 'repeat' else f'ai-{args.split}-150.csv')
-    source = OUT / 'rater-a-30.csv' if args.split == 'repeat' else sheet
+    source = sheet
     rows = list(csv.DictReader(source.open(encoding='utf-8-sig')))
     use = rows[:args.limit] if args.limit else rows
     batches = [use[i:i + args.batch] for i in range(0, len(use), args.batch)]
