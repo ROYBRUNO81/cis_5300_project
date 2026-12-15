@@ -36,8 +36,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('split', choices=['dev', 'test'])
     parser.add_argument('--again', action='store_true', help='test only: also label the new-search arms')
+    parser.add_argument('--judge', default='claude-opus-5-5', help='second judge: claude-sonnet-5-5 (file gets -sonnet)')
     args = parser.parse_args()
-    out = FOLDER / f'{args.split}-labels.csv'
+    tag = '-' + args.judge.split('-')[1] if args.judge != 'claude-opus-5-5' else ''
+    out = FOLDER / f'{args.split}-labels{tag}.csv'
     if out.exists():
         parser.error(f'{out} exists; labels are made once')
     arms = ONCE + AGAIN if args.split == 'dev' or args.again else ONCE
@@ -60,7 +62,7 @@ def main():
     assert NOTE in judge.ACCEPTABLE
     batches = [rows[i:i + 10] for i in range(0, len(rows), 10)]
     with ThreadPoolExecutor(4) as pool:
-        answers = [x for part in pool.map(lambda b: judge.ask('acceptable', b, 'claude-opus-5-5'), batches) for x in part]
+        answers = [x for part in pool.map(lambda b: judge.ask('acceptable', b, args.judge), batches) for x in part]
     with out.open('w', newline='', encoding='utf-8-sig') as file:
         writer = csv.writer(file)
         writer.writerow(['example_id', 'arm', 'acceptable', 'error_type', 'notes', 'written', 'text'])

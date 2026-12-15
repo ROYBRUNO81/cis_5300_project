@@ -14,7 +14,8 @@ trusted. Agreement across 8 sampled outputs best predicts ROUGE-L (test AUROC 0.
 >
 > We also tried to fix low-confidence suggestions. Retrieving 3 passages raised the acceptable rate from 28% to 33% on dev but changed nothing on test
 > (25% for both, 28 cases). Context-aware decoding made it worse on dev (16%). Showing less helped more: a
-> calibrated rule that shows the first 10 words or nothing helps 41% of test requests, against 17% for full length or nothing. It also shows more bad suggestions, and whether that trade is worth it depends on which judge made the labels. The confidence results below use ROUGE-L as "good", so read them as predicting word
+> calibrated rule that shows the first 10 words or nothing helps 41% of test requests, against 17% for full length or nothing. It also shows more bad suggestions, and whether that trade is worth it depends on which judge made the labels. Predicting 10 words at a time, with a new search
+> or with the author's real start, didn't make the next words better on test. The confidence results below use ROUGE-L as "good", so read them as predicting word
 > overlap, not acceptability. A second AI judge agrees on 93% of test labels; no person has labeled them. See [PLANNING.md](PLANNING.md).
 
 Contents: [Method](#method) · [Results](#results) · [Confidence](#confidence) ·

@@ -1,0 +1,27 @@
+{
+  "system": "qwen_prefix_only",
+  "model": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "device": "cuda",
+  "dtype": "torch.float16",
+  "do_sample": false,
+  "num_beams": 1,
+  "max_input_tokens": 2048,
+  "max_new_tokens": 256,
+  "seed": 5300,
+  "inputs_sha256": "67d118733b7c64fa47e84cd0a5bbafcc80f40aec935232c90d798d53399d40cf",
+  "script_sha256": "3dfacc3e7b6b6d3f669679e506df3ae8c81b4dcae5b2ae0a40cc455f1089f2f1",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.3",
+    "tokenizers": "0.22.2"
+  },
+  "prompt": "raw paragraph prefix; no instruction, retrieval, target, or chat template",
+  "adapter": ".models/adapter",
+  "adapter_sha256": "411c66dd2f1c5bc8c587cfe0e34aff4abd89424015acbf9f2d3adeb34fe7c696",
+  "run_id": "e0ad664d87e8246b17a0b1b453ff6863f30a07d94497f81e66417cdaadc8421c",
+  "status": "complete",
+  "n": 91,
+  "wall_seconds_this_invocation": 47.842494192998856,
+  "generation_seconds": 46.446244253005716
+}

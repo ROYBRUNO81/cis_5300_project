@@ -15,7 +15,7 @@ Update the status table when something changes. Methods and finished results are
 | Cause 2: is context missing? | **Often, but retrieving more from the paper didn't fix it** on test | Hansheng |
 | Cause 3: does the model ignore good context? | **No.** It uses relevant passages, and pushing it harder made things worse | Hansheng |
 | Calibrated length: show less instead of nothing | Done. **Helps more requests** on test: 41% instead of 17%. Whether it is worth the extra mistakes depends on the judge | Hansheng |
-| Next step: predict 10 words at a time | Notebook ready; run it on Colab | Hansheng |
+| Predict 10 words at a time, with a new search or a corrected start | Done. **Neither helps on test** | Hansheng |
 | Second AI judge on all 554 texts | Done. 93% agreement on test | Hansheng |
 | Report, slides, zip | To do | Hansheng drafts; Sheila and Bruno review |
 | Video | To do | Everyone |
@@ -230,16 +230,33 @@ We recomputed the main results on test with each judge's labels, refitting the c
   nothing is clear only with Opus. So we claim "helps more requests", not "better overall".
 - The Opus column uses the labels made for Objective C, so it differs slightly from the Objective A table.
 
-### Next: predict 10 words at a time (Extension 4, not run yet)
+### Predict 10 words at a time (Extension 4)
 
 - **Why:** on test, a good first 10 words still leads to an acceptable 30 only 15 of 44 times, and a bad start almost never recovers (1 of 47). Our decoding is greedy,
-  so continuing in steps changes nothing by itself. Something new has to happen between steps.
-- **What we test:** predict words 11–20 after (a) the system's own first 10 words or (b) the author's, which simulates a writer who corrects the suggestion. Each is run with the
-  original passage and with a new BM25 search. The search uses the 10 words just written plus a draft of the next 10, as in FLARE [9] and RepoCoder [10].
-- **Rules fixed in advance:** the new search goes on to test only if it gives more acceptable suggestions on dev. The writer-corrects comparison is reported on both splits.
-- **Limits:** the author's real words are a best case for a correction. Claude labels the results.
+  so continuing in steps changes nothing by itself: plain continuation repeated the saved words 11–20 in 84 of 91 test requests. Something new has to happen between steps.
+- **Tried:** predict words 11–20 after the system's own first 10 words or the author's, which simulates a writer who corrects the suggestion. Each is run with the original passage
+  and with a new BM25 search, whose query is the 10 words just written plus a draft of the next 10, as in FLARE [9] and RepoCoder [10]. The new search changed the passage in
+  46 of 91 test requests. The rules were fixed before any result. Labels: Opus, checked by Sonnet (89% agreement on these harder items).
+- **Observed (test, 91 requests for 30 or 60 words):**
 
-Run [MS4_Ext4_Next_Step.ipynb](notebooks/MS4_Ext4_Next_Step.ipynb) on Colab. Its first cell lists the steps to import, label and analyze.
+| Words 11–20 acceptable | Opus | Sonnet |
+|---|---:|---:|
+| First 10 words (for comparison) | 48% | 43% |
+| After the system's own first 10 | 43% | 45% |
+| The same, with a new search | 45% | 48% |
+| After the author's first 10 | 38% | 44% |
+| Words 21–30 after the author's first 20 | 33% | 33% |
+
+1. **A new search doesn't help clearly.** Dev chose it (+5 points [−1, +11]), but on test it gives +2 [−7, +12] (Sonnet: +3 [−4, +11]). Searching only when the draft's token
+   probability is low gives the same picture.
+2. **Correcting the start doesn't help the next step.** The author's start instead of the system's: −4 points [−21, +12] on test (Sonnet: −1 [−15, +12]).
+   So the next words are no better when the text before them is right.
+3. **Each 10-word step is acceptable about 40% of the time, but a long suggestion has to get every step right.** That is why 30 words are acceptable only 19% of the time. Errors add
+   up across steps more than they cause each other.
+4. **So short steps with a confidence check on each are the right design** (Objective C), but extra steps or searches don't raise quality on their own.
+
+**Limits:** 91 test requests; AI labels only; the author's words are a best case for a correction; the judges agree less on these items. A detail found only in a new passage is
+judged with that passage shown.
 
 ## Literature we build on
 
@@ -266,7 +283,7 @@ Sheila is unavailable Monday and Bruno is unavailable Tuesday, so their work is 
 | Wed evening | Record the video together | Record | Record |
 | Thu, Dec 17 | Submit | Final read | Final read |
 
-**One small experiment is left:** Extension 4. After that, what's left is the report, the slides and the video.
+**Experiments are finished.** What's left is the report, the slides and the video.
 
 ## How to write up each exploration
 
@@ -292,6 +309,7 @@ python scripts/analyze_ms4_context.py
 - `python scripts/analyze_ms4_labels.py`: acceptance rates, causes and how consistent the judge is.
 - `python scripts/analyze_ms4_signals.py`: the confidence score table. Its inputs come from `ms4-self-eval.py` and `ms4-nli.py`, run on the Jetson.
 - `python scripts/label_ms4_cuts.py dev`, then `test`, then `python scripts/analyze_ms4_cuts.py`: Objective C. P(True) on the cuts comes from `ms4-self-eval.py --cut 10` and `--cut 30`, run on the Jetson.
+- `python scripts/label_ms4_next_step.py dev` (and `test --again`, and both again with `--judge claude-sonnet-5-5`), then `python scripts/analyze_ms4_next_step.py`: Extension 4.
 - `python scripts/check_ms4_judges.py`: compares the two judges and recomputes the main results.
 - `python scripts/explore_ms4_low_confidence.py`: the earlier version, using ROUGE-L as "good".
 

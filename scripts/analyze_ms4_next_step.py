@@ -39,14 +39,15 @@ def compare(rows, a, b):
             'fixed': sum(r['d'] > 0 for r in use), 'broken': sum(r['d'] < 0 for r in use)} if use else None
 
 
-def main():
+def main(tag=''):
+    """tag='-sonnet' redoes everything with the second judge's labels."""
     report, median = {}, None
     for split in ('dev', 'test'):
-        if not (FOLDER / f'{split}-labels.csv').exists():
+        if not (FOLDER / f'{split}-labels{tag}.csv').exists():
             continue
-        start = {r['example_id']: float(r['acceptable']) for r in read(ROOT / f'results/ms4-cuts/{split}-labels.csv') if r['words'] == '10'}
+        start = {r['example_id']: float(r['acceptable']) for r in read(ROOT / f'results/ms4-cuts/{split}-labels{tag}.csv') if r['words'] == '10'}
         rows = {}
-        for x in read(FOLDER / f'{split}-labels.csv'):
+        for x in read(FOLDER / f'{split}-labels{tag}.csv'):
             e = x['example_id']
             rows.setdefault(e, {'id': e, 'paper': e.rsplit(':', 1)[0], 'first10': start[e]})[x['arm']] = float(x['acceptable'])
         rows = [rows[e] for e in sorted(rows)]
@@ -73,6 +74,10 @@ def main():
             out['passage_changed'] = sum(once[r['id']]['passage'] != again[r['id']]['passage'] for r in rows)
         if split == 'dev':
             report['new_search_goes_to_test'] = out['primary_new_search']['value'] > 0
+    if tag:
+        return report
+    report['second_judge'] = main('-sonnet') if (FOLDER / 'dev-labels-sonnet.csv').exists() else None
+    report['second_judge'] and report['second_judge'].pop('new_search_goes_to_test')
     write_json(FOLDER / 'next-step-analysis.json', report)
     print(json.dumps(report, indent=1))
     print('Label test with' + ('' if report['new_search_goes_to_test'] else 'out') + ' --again')
