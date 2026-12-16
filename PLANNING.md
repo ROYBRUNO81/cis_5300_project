@@ -18,6 +18,10 @@ Update the status table when something changes. Methods and finished results are
 | Predict 10 words at a time, with a new search or a corrected start | Done. **Neither helps on test** | Hansheng |
 | Trained confidence score (14B probe, 3,582 labels) | Done. **Best result:** test AUROC 0.870 vs 0.795 before | Hansheng |
 | Second AI judge on all 554 texts | Done. 93% agreement on test | Hansheng |
+| Metrics vs acceptability: ROUGE-L, BERTScore, BLEURT, key-detail F1, AlignScore (Grace) | Done. **AlignScore best (0.70 vs 0.65 ROUGE-L), the only one that catches the invented grant number, but not established; the trained probe beats all (0.84)**. See [MS4_METRICS_AND_DISPLAY.md](MS4_METRICS_AND_DISPLAY.md) | Bruno |
+| Showing confidence to the writer: calibration, bands, risky words (Grace) | Done. **Band track records hold on test; flagged texts 16% acceptable vs 46%** | Bruno |
+| Third judge from another company (GPT-5.5), known-answer audit, judge correction | Done. **Kappa 0.73 to 0.78 with Claude; every main result holds; true acceptance about 20 to 33%** | Bruno |
+| Word-level uncertainty from samples | Done. **Negative: flags 59% of good texts, points at random words** | Bruno |
 | Report, slides, zip | To do | Hansheng drafts; Sheila and Bruno review |
 | Video | To do | Everyone |
 
@@ -304,6 +308,15 @@ suggestions come from our frozen MS3 system. It needs a 14B model to score a 1.5
 **What we covered from Kadavath et al.:** P(True), showing samples, evaluator size (1.5B, 7B, 14B), training on labels, calibration, transfer across domains (test AUROC 0.81 NLP, 0.89 ML, 0.94 CV) and the
 effect of source material. **Not covered:** P(IK) itself, which predicts success from the question alone. Our probe also sees the suggestion, so it is closer to a trained P(True). The 32B was dropped because
 its download was too slow.
+
+### Metrics, showing confidence, and checking the judges (Extensions 6 to 9)
+
+Full write-up: [MS4_METRICS_AND_DISPLAY.md](MS4_METRICS_AND_DISPLAY.md).
+
+- **Extension 6, metrics:** at telling acceptable from unacceptable text of the same length (test AUROC), BERTScore (0.58), BLEURT (0.58) and key-detail F1 (0.50) are no better than ROUGE-L (0.65). A fact-checking metric, AlignScore, is best (0.70) and the only one that catches the invented grant number, but its gain over ROUGE-L isn't established. The trained probe, which never sees the author's text, scores 0.84 against 0.61 for ROUGE-L on the same full suggestions.
+- **Extension 7, showing confidence:** the writer sees a band and its dev track record: likely fine 77%, check it 65%, hidden 16%. On test these are 91%, 67% and 14%. Numbers and names that aren't in the source are highlighted: flagged texts are acceptable 16% of the time against 46% for the rest.
+- **Extension 8, the judges:** GPT-5.5 labeled all 554 texts with the same rubric. It agrees with the Claude judges 88 to 90% of the time (kappa 0.73 to 0.78), and every main result holds on its labels, including the probe (0.82), which never saw them. A known-answer audit shows GPT accepts 98% of faithful paraphrases but lets through 13 to 20% of single swapped details. Correcting for judge error puts the true acceptance rate at about 20 to 33%.
+- **Extension 9, word-level uncertainty:** highlighting words the model rarely repeats across its own samples flags 59% of acceptable texts, and the highlights are no better than random words. We keep the number-and-name highlight.
 
 ## Literature we build on
 

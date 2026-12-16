@@ -20,6 +20,11 @@ trusted. Agreement across 8 sampled outputs best predicts ROUGE-L (test AUROC 0.
 > **Best confidence result (December 15):** a linear probe on a 14B evaluator, trained on 3,582 AI-labeled suggestions from train papers, reaches test AUROC 0.870 and Brier 0.122,
 > against 0.795 and 0.156 for length + P(True) 7B. With it, 72% of the suggestions we show are acceptable. The confidence results below use ROUGE-L as "good", so read them as predicting word
 > overlap, not acceptability. A second AI judge agrees on 93% of test labels; no person has labeled them. See [PLANNING.md](PLANNING.md).
+>
+> **Metrics, showing confidence and the judges (December 16):** BLEURT and key-detail F1 do no better than ROUGE-L at tracking acceptability.
+> A fact-checking metric, AlignScore, does best and catches invented numbers, but not reliably. A calibrated band with its track record and highlighted
+> unsupported numbers and names hold up on test. A third judge from another company (GPT-5.5) agrees well, and every main result holds on its labels.
+> See [MS4_METRICS_AND_DISPLAY.md](MS4_METRICS_AND_DISPLAY.md).
 
 Contents: [Method](#method) · [Results](#results) · [Confidence](#confidence) ·
 [Observations](#observations) · [Reproduce](#reproduce) · [References](#references)

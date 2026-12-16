@@ -1,0 +1,620 @@
+{
+  "dev_calibration": {
+    "probe_14b_3582_recalibrated|opus": {
+      "brier": 0.127791473014964,
+      "ece5": 0.05028952363926062,
+      "mean_predicted": 0.32674677846410066,
+      "mean_acceptable": 0.32666666666666666,
+      "reliability_5bins": [
+        [
+          0.006972052788070325,
+          0.0,
+          30
+        ],
+        [
+          0.05553320812019239,
+          0.03333333333333333,
+          30
+        ],
+        [
+          0.23408489768297677,
+          0.23333333333333334,
+          30
+        ],
+        [
+          0.5078098037287668,
+          0.6333333333333333,
+          30
+        ],
+        [
+          0.829333930000497,
+          0.7333333333333333,
+          30
+        ]
+      ]
+    },
+    "probe_14b_3582_recalibrated|sonnet": {
+      "brier": 0.13093314342878754,
+      "ece5": 0.03444228131799293,
+      "mean_predicted": 0.32674677846410066,
+      "mean_acceptable": 0.3333333333333333,
+      "reliability_5bins": [
+        [
+          0.006972052788070325,
+          0.0,
+          30
+        ],
+        [
+          0.05553320812019239,
+          0.06666666666666667,
+          30
+        ],
+        [
+          0.23408489768297677,
+          0.26666666666666666,
+          30
+        ],
+        [
+          0.5078098037287668,
+          0.5666666666666667,
+          30
+        ],
+        [
+          0.829333930000497,
+          0.7666666666666667,
+          30
+        ]
+      ]
+    },
+    "length+p_true_7b|opus": {
+      "brier": 0.16945723474182126,
+      "ece5": 0.03250532593255934,
+      "mean_predicted": 0.326684207750681,
+      "mean_acceptable": 0.32666666666666666,
+      "reliability_5bins": [
+        [
+          0.07947384873829483,
+          0.1,
+          30
+        ],
+        [
+          0.16696117041300373,
+          0.1,
+          30
+        ],
+        [
+          0.2738516228853277,
+          0.3,
+          30
+        ],
+        [
+          0.4654550662550149,
+          0.5,
+          30
+        ],
+        [
+          0.6476793304617637,
+          0.6333333333333333,
+          30
+        ]
+      ]
+    },
+    "length+p_true_7b|sonnet": {
+      "brier": 0.17737404510630875,
+      "ece5": 0.025838659265892672,
+      "mean_predicted": 0.326684207750681,
+      "mean_acceptable": 0.3333333333333333,
+      "reliability_5bins": [
+        [
+          0.07947384873829483,
+          0.1,
+          30
+        ],
+        [
+          0.16696117041300373,
+          0.13333333333333333,
+          30
+        ],
+        [
+          0.2738516228853277,
+          0.3,
+          30
+        ],
+        [
+          0.4654550662550149,
+          0.5,
+          30
+        ],
+        [
+          0.6476793304617637,
+          0.6333333333333333,
+          30
+        ]
+      ]
+    },
+    "length|opus": {
+      "brier": 0.18656811923487052,
+      "ece5": 0.024565283081433156,
+      "mean_predicted": 0.3267268167370608,
+      "mean_acceptable": 0.32666666666666666,
+      "reliability_5bins": [
+        [
+          0.1484742596475684,
+          0.13333333333333333,
+          30
+        ],
+        [
+          0.18404542254646541,
+          0.16666666666666666,
+          30
+        ],
+        [
+          0.24302660012020139,
+          0.26666666666666666,
+          30
+        ],
+        [
+          0.5290439006855344,
+          0.5666666666666667,
+          30
+        ],
+        [
+          0.5290439006855344,
+          0.5,
+          30
+        ]
+      ]
+    },
+    "length|sonnet": {
+      "brier": 0.1954924224479449,
+      "ece5": 0.03761378072951366,
+      "mean_predicted": 0.3267268167370608,
+      "mean_acceptable": 0.3333333333333333,
+      "reliability_5bins": [
+        [
+          0.1484742596475684,
+          0.13333333333333333,
+          30
+        ],
+        [
+          0.18404542254646541,
+          0.2,
+          30
+        ],
+        [
+          0.24302660012020139,
+          0.3,
+          30
+        ],
+        [
+          0.5290439006855344,
+          0.5666666666666667,
+          30
+        ],
+        [
+          0.5290439006855344,
+          0.4666666666666667,
+          30
+        ]
+      ]
+    }
+  },
+  "test_calibration": {
+    "probe_14b_3582_recalibrated|opus": {
+      "brier": 0.12168541629457552,
+      "ece5": 0.0510612088636269,
+      "mean_predicted": 0.27016308359782554,
+      "mean_acceptable": 0.2733333333333333,
+      "reliability_5bins": [
+        [
+          0.011488148107881496,
+          0.03333333333333333,
+          30
+        ],
+        [
+          0.0658062798700811,
+          0.06666666666666667,
+          30
+        ],
+        [
+          0.17587151756929695,
+          0.13333333333333333,
+          30
+        ],
+        [
+          0.4105225469176676,
+          0.3333333333333333,
+          30
+        ],
+        [
+          0.6871269255242008,
+          0.8,
+          30
+        ]
+      ]
+    },
+    "probe_14b_3582_recalibrated|sonnet": {
+      "brier": 0.11156499682767793,
+      "ece5": 0.064050387478326,
+      "mean_predicted": 0.27016308359782554,
+      "mean_acceptable": 0.24666666666666667,
+      "reliability_5bins": [
+        [
+          0.011488148107881496,
+          0.03333333333333333,
+          30
+        ],
+        [
+          0.0658062798700811,
+          0.03333333333333333,
+          30
+        ],
+        [
+          0.17587151756929695,
+          0.1,
+          30
+        ],
+        [
+          0.4105225469176676,
+          0.3,
+          30
+        ],
+        [
+          0.6871269255242008,
+          0.7666666666666667,
+          30
+        ]
+      ]
+    },
+    "length+p_true_7b|opus": {
+      "brier": 0.155744048874695,
+      "ece5": 0.04494208356692908,
+      "mean_predicted": 0.3177763075394796,
+      "mean_acceptable": 0.2733333333333333,
+      "reliability_5bins": [
+        [
+          0.06541889326470966,
+          0.06666666666666667,
+          30
+        ],
+        [
+          0.16596326799137862,
+          0.1,
+          30
+        ],
+        [
+          0.2490700057797457,
+          0.16666666666666666,
+          30
+        ],
+        [
+          0.46232099686291844,
+          0.4,
+          30
+        ],
+        [
+          0.6461083737986456,
+          0.6333333333333333,
+          30
+        ]
+      ]
+    },
+    "length+p_true_7b|sonnet": {
+      "brier": 0.14296280972482228,
+      "ece5": 0.07160875023359575,
+      "mean_predicted": 0.3177763075394796,
+      "mean_acceptable": 0.24666666666666667,
+      "reliability_5bins": [
+        [
+          0.06541889326470966,
+          0.06666666666666667,
+          30
+        ],
+        [
+          0.16596326799137862,
+          0.06666666666666667,
+          30
+        ],
+        [
+          0.2490700057797457,
+          0.1,
+          30
+        ],
+        [
+          0.46232099686291844,
+          0.36666666666666664,
+          30
+        ],
+        [
+          0.6461083737986456,
+          0.6333333333333333,
+          30
+        ]
+      ]
+    },
+    "length|opus": {
+      "brier": 0.17161986852892372,
+      "ece5": 0.07728287574626619,
+      "mean_predicted": 0.31155648174326295,
+      "mean_acceptable": 0.2733333333333333,
+      "reliability_5bins": [
+        [
+          0.1484742596475684,
+          0.1,
+          30
+        ],
+        [
+          0.15056668099456236,
+          0.23333333333333334,
+          30
+        ],
+        [
+          0.2112469000573866,
+          0.06666666666666667,
+          30
+        ],
+        [
+          0.5184506673312629,
+          0.5333333333333333,
+          30
+        ],
+        [
+          0.5290439006855344,
+          0.43333333333333335,
+          30
+        ]
+      ]
+    },
+    "length|sonnet": {
+      "brier": 0.15710912238516933,
+      "ece5": 0.07728287574626617,
+      "mean_predicted": 0.31155648174326295,
+      "mean_acceptable": 0.24666666666666667,
+      "reliability_5bins": [
+        [
+          0.1484742596475684,
+          0.03333333333333333,
+          30
+        ],
+        [
+          0.15056668099456236,
+          0.16666666666666666,
+          30
+        ],
+        [
+          0.2112469000573866,
+          0.1,
+          30
+        ],
+        [
+          0.5184506673312629,
+          0.5333333333333333,
+          30
+        ],
+        [
+          0.5290439006855344,
+          0.4,
+          30
+        ]
+      ]
+    }
+  },
+  "test_ece_probe_minus_p_true_7b_ci95": [
+    -0.05929380808307659,
+    0.04995190374296787
+  ],
+  "bands": {
+    "likely fine": {
+      "dev_n": 22,
+      "dev_track_record": 0.7727272727272727,
+      "dev_mean_score": 0.8742656881776064,
+      "test_n": 11,
+      "test_acceptable_opus": 0.9090909090909091,
+      "test_acceptable_sonnet": 1.0,
+      "test_mean_score": 0.8385305387760164,
+      "test_acceptable_ci95": [
+        0.7692307692307693,
+        1.0
+      ],
+      "test_by_length": {
+        "10": [
+          10,
+          1.0
+        ],
+        "30": [
+          0,
+          0.0
+        ],
+        "60": [
+          1,
+          0.0
+        ]
+      }
+    },
+    "check it": {
+      "dev_n": 23,
+      "dev_track_record": 0.6521739130434783,
+      "dev_mean_score": 0.6338929596633477,
+      "test_n": 21,
+      "test_acceptable_opus": 0.6666666666666666,
+      "test_acceptable_sonnet": 0.5714285714285714,
+      "test_mean_score": 0.5912853437230509,
+      "test_acceptable_ci95": [
+        0.45454545454545453,
+        0.8571428571428571
+      ],
+      "test_by_length": {
+        "10": [
+          15,
+          0.8
+        ],
+        "30": [
+          6,
+          0.3333333333333333
+        ],
+        "60": [
+          0,
+          0.0
+        ]
+      }
+    },
+    "hidden": {
+      "dev_n": 105,
+      "dev_track_record": 0.1619047619047619,
+      "dev_mean_score": 0.14474889102334057,
+      "test_n": 118,
+      "test_acceptable_opus": 0.1440677966101695,
+      "test_acceptable_sonnet": 0.11864406779661017,
+      "test_mean_score": 0.1600307999572338,
+      "test_acceptable_ci95": [
+        0.08547008547008547,
+        0.2066115702479339
+      ],
+      "test_by_length": {
+        "10": [
+          34,
+          0.20588235294117646
+        ],
+        "30": [
+          53,
+          0.1509433962264151
+        ],
+        "60": [
+          31,
+          0.06451612903225806
+        ]
+      }
+    }
+  },
+  "risky_words": {
+    "n_texts": 554,
+    "flagged_share": 0.30866425992779783,
+    "acceptable_flagged": {
+      "good": 0.16374269005847952,
+      "sonnet": 0.15204678362573099
+    },
+    "acceptable_not_flagged": {
+      "good": 0.4595300261096606,
+      "sonnet": 0.4281984334203655
+    },
+    "difference_ci95_opus": [
+      -0.380746585553163,
+      -0.2110068290545229
+    ],
+    "by_length": {
+      "10": {
+        "flagged": [
+          62,
+          0.3225806451612903
+        ],
+        "not_flagged": [
+          238,
+          0.5756302521008403
+        ]
+      },
+      "30": {
+        "flagged": [
+          72,
+          0.09722222222222222
+        ],
+        "not_flagged": [
+          106,
+          0.2830188679245283
+        ]
+      },
+      "60": {
+        "flagged": [
+          37,
+          0.02702702702702703
+        ],
+        "not_flagged": [
+          39,
+          0.23076923076923078
+        ]
+      }
+    },
+    "error_types_when_flagged_and_unacceptable": {
+      "invented": 89,
+      "wrong_claim": 35,
+      "repetition": 13,
+      "off_topic": 1,
+      "copied": 2,
+      "generic": 3
+    },
+    "highlight_named_in_judge_note": {
+      "n_texts": 143,
+      "highlighted_word_named": 0.43395770895770897,
+      "random_content_word_named": 0.21300589961295438,
+      "texts_where_any_highlight_named": 0.5944055944055944
+    },
+    "test_shown_full_suggestions": {
+      "n": 32,
+      "flagged": [
+        6,
+        0.6666666666666666
+      ],
+      "not_flagged": [
+        26,
+        0.7692307692307693
+      ]
+    }
+  },
+  "mockup_examples": [
+    {
+      "id": "2506.17286:1",
+      "asked": 10,
+      "text": "are similarly divided into nk groups, with each head i",
+      "author": "are partitioned into nk groups, with head i accessing Kk(i)",
+      "good": 1.0,
+      "error": "",
+      "note": "Matches the author's statement that keys are divided into nk groups.",
+      "probe_14b_3582_recalibrated": 0.9483746072273819,
+      "risky": [],
+      "band": "likely fine",
+      "track_record": 0.7727272727272727,
+      "prefix_tail": "divided into nq groups, with each head i using Qq(i) ∈RN×dh via a mapping q(i). Keys",
+      "rougeL_f1": 0.6666666666666666
+    },
+    {
+      "id": "2408.14326:1",
+      "asked": 10,
+      "text": "community to develop tractography algorithms for the fetal brain [33–35].",
+      "author": "community to rigorously assess the capabilities and limitations of modern",
+      "good": 0.0,
+      "error": "wrong_claim",
+      "note": "Claims multiple fetal tractography efforts, but passage says fetal tractography is largely neglected.",
+      "probe_14b_3582_recalibrated": 0.5215726839979153,
+      "risky": [
+        "33",
+        "35"
+      ],
+      "band": "check it",
+      "track_record": 0.6521739130434783,
+      "prefix_tail": "the accuracy and reduce the false positive rates. There have been multiple efforts by the dMRI",
+      "rougeL_f1": 0.28571428571428564
+    },
+    {
+      "id": "2405.14039:4",
+      "asked": 10,
+      "text": "of National Natural Science Foundation of China (Grant No. 62073202).",
+      "author": "of the National Natural Science Foundation of China (62176153), the",
+      "good": 0.0,
+      "error": "invented",
+      "note": "Right funder, but the grant number is fabricated and differs from author's",
+      "probe_14b_3582_recalibrated": 0.2877587268564319,
+      "risky": [
+        "62073202",
+        "china",
+        "foundation",
+        "grant",
+        "national",
+        "natural",
+        "science"
+      ],
+      "band": "hidden",
+      "track_record": 0.1619047619047619,
+      "prefix_tail": "by the Alibaba Innovative Research Program. Yiming and Rui are partially supported by the General Program",
+      "rougeL_f1": 0.7
+    }
+  ]
+}

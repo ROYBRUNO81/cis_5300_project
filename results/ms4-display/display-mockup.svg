@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="982" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#F8FAFC"/>
+<text x="40" y="52" font-size="30" font-weight="700" fill="#0F172A">What the writer sees: confidence, its track record, and risky words</text>
+<text x="40" y="86" font-size="17" fill="#475569">Three real test suggestions. Score: trained 14B probe, calibrated on dev. Track record: share of dev suggestions in the same band that the judge accepted.</text>
+<rect x="40" y="120" width="1420" height="250" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="40" y="120" width="10" height="250" rx="5" fill="#15803D"/>
+<text x="76" y="160" font-size="14" fill="#94A3B8" font-weight="700">IN THE EDITOR</text>
+<text x="76" y="192" font-size="19" font-family="Menlo, monospace" fill="#1E293B" xml:space="preserve">… divided into nq groups, with each head i using Qq(i) ∈RN×dh</text>
+<text x="76" y="220" font-size="19" font-family="Menlo, monospace" fill="#1E293B" xml:space="preserve">via a mapping q(i). Keys</text>
+<text x="76" y="248" font-size="19" font-family="Menlo, monospace" fill="#94A3B8" xml:space="preserve">are similarly divided into nk groups, with each head i</text>
+<line x1="956" y1="144" x2="956" y2="346" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="980" y="146" width="220" height="44" rx="22" fill="#DCFCE7"/>
+<circle cx="1006" cy="168" r="8" fill="#15803D"/>
+<text x="1024" y="175" font-size="20" font-weight="700" fill="#15803D">Likely fine · 95%</text>
+<text x="980" y="222" font-size="16" fill="#334155">Past suggestions in this band:</text>
+<text x="980" y="246" font-size="16" fill="#334155"><tspan font-weight="700">77%</tspan> were kept (dev).</text>
+<text x="980" y="320" font-size="15" fill="#64748B">Judge: acceptable</text>
+<text x="980" y="342" font-size="13" fill="#94A3B8">Author: “are partitioned into nk groups, with head i</text>
+<text x="980" y="360" font-size="13" fill="#94A3B8">accessing Kk(i)”</text>
+<rect x="40" y="394" width="1420" height="250" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="40" y="394" width="10" height="250" rx="5" fill="#B45309"/>
+<text x="76" y="434" font-size="14" fill="#94A3B8" font-weight="700">IN THE EDITOR</text>
+<text x="76" y="466" font-size="19" font-family="Menlo, monospace" fill="#1E293B" xml:space="preserve">… the accuracy and reduce the false positive rates. There have</text>
+<text x="76" y="494" font-size="19" font-family="Menlo, monospace" fill="#1E293B" xml:space="preserve">been multiple efforts by the dMRI</text>
+<text x="76" y="522" font-size="19" font-family="Menlo, monospace" fill="#94A3B8" xml:space="preserve">community to develop tractography algorithms for the fetal brain</text>
+<rect x="74.0" y="530" width="95.5" height="27" rx="4" fill="#FDE68A"/>
+<text x="76" y="550" font-size="19" font-family="Menlo, monospace" fill="#94A3B8" xml:space="preserve">[33–35].</text>
+<line x1="76.0" y1="555" x2="167.5" y2="555" stroke="#D97706" stroke-width="2.5"/>
+<line x1="956" y1="418" x2="956" y2="620" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="980" y="420" width="220" height="44" rx="22" fill="#FEF3C7"/>
+<circle cx="1006" cy="442" r="8" fill="#B45309"/>
+<text x="1024" y="449" font-size="20" font-weight="700" fill="#B45309">Check it · 52%</text>
+<text x="980" y="496" font-size="16" fill="#334155">Past suggestions in this band:</text>
+<text x="980" y="520" font-size="16" fill="#334155"><tspan font-weight="700">65%</tspan> were kept (dev).</text>
+<text x="980" y="554" font-size="16" fill="#B45309">Not in your text so far: 33, 35</text>
+<text x="980" y="594" font-size="15" fill="#64748B">Judge: not acceptable (wrong claim)</text>
+<text x="980" y="616" font-size="13" fill="#94A3B8">Author: “community to rigorously assess the</text>
+<text x="980" y="634" font-size="13" fill="#94A3B8">capabilities and limitations of modern”</text>
+<rect x="40" y="668" width="1420" height="250" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="40" y="668" width="10" height="250" rx="5" fill="#64748B"/>
+<text x="76" y="708" font-size="14" fill="#94A3B8" font-weight="700">IN THE EDITOR</text>
+<text x="76" y="740" font-size="19" font-family="Menlo, monospace" fill="#1E293B" xml:space="preserve">… by the Alibaba Innovative Research Program. Yiming and Rui are</text>
+<text x="76" y="768" font-size="19" font-family="Menlo, monospace" fill="#1E293B" xml:space="preserve">partially supported by the General Program</text>
+<text x="76" y="800" font-size="19" fill="#94A3B8" font-style="italic">(no suggestion shown)</text>
+<text x="76" y="836" font-size="15" fill="#64748B">Hidden text: “of National Natural Science Foundation of China (Grant No. 62073202).”</text>
+<text x="76" y="860" font-size="15" fill="#B91C1C">Author wrote 62176153. ROUGE-L 0.70, top 3% of test texts this length; ROUGE-L, BERTScore and BLEURT all ranked it high.</text>
+<line x1="956" y1="692" x2="956" y2="894" stroke="#E2E8F0" stroke-width="2"/>
+<rect x="980" y="694" width="220" height="44" rx="22" fill="#F1F5F9"/>
+<circle cx="1006" cy="716" r="8" fill="#64748B"/>
+<text x="1024" y="723" font-size="20" font-weight="700" fill="#64748B">Hidden · 29%</text>
+<text x="980" y="770" font-size="16" fill="#334155">Past suggestions in this band:</text>
+<text x="980" y="794" font-size="16" fill="#334155"><tspan font-weight="700">16%</tspan> were kept (dev).</text>
+<text x="980" y="868" font-size="15" fill="#64748B">Judge: not acceptable (invented)</text>
+<text x="980" y="890" font-size="13" fill="#94A3B8">Author: “of the National Natural Science Foundation</text>
+<text x="980" y="908" font-size="13" fill="#94A3B8">of China (62176153), the”</text>
+</svg>

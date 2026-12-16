@@ -1,0 +1,9 @@
+{
+ "bleurt_identical_paraphrase_wrongnumber_vague": [
+  1.0604248046875,
+  0.29309508204460144,
+  0.9022660255432129,
+  -0.9022027254104614
+ ],
+ "checkpoint": "Elron/bleurt-large-512@00397b0917e464c5ca1a45db156d0b836cd65e97"
+}

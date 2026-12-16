@@ -1,0 +1,9 @@
+{
+ "alignscore_identical_paraphrase_wrongnumber_vague": [
+  0.999492883682251,
+  0.6829980611801147,
+  0.0020221287850290537,
+  0.0012007139157503843
+ ],
+ "checkpoint": "yzha/AlignScore/AlignScore-large.ckpt"
+}

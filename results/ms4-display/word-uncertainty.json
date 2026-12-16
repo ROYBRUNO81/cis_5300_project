@@ -1,0 +1,159 @@
+{
+  "n_texts": 554,
+  "flag": {
+    "flagged_share": 0.7454873646209387,
+    "acceptable_flagged": {
+      "opus": 0.29055690072639223,
+      "sonnet": 0.2542372881355932,
+      "gpt": 0.3026634382566586
+    },
+    "acceptable_not_flagged": {
+      "opus": 0.5957446808510638,
+      "sonnet": 0.6028368794326241,
+      "gpt": 0.574468085106383
+    },
+    "difference_ci95_opus": [
+      -0.40021171489061397,
+      -0.20165722355503374
+    ],
+    "share_of_rejected_caught": 0.8371428571428572,
+    "share_of_accepted_flagged": 0.5882352941176471
+  },
+  "risky": {
+    "flagged_share": 0.30866425992779783,
+    "acceptable_flagged": {
+      "opus": 0.16374269005847952,
+      "sonnet": 0.15204678362573099,
+      "gpt": 0.15789473684210525
+    },
+    "acceptable_not_flagged": {
+      "opus": 0.4595300261096606,
+      "sonnet": 0.4281984334203655,
+      "gpt": 0.46736292428198434
+    },
+    "difference_ci95_opus": [
+      -0.380746585553163,
+      -0.2110068290545229
+    ],
+    "share_of_rejected_caught": 0.4085714285714286,
+    "share_of_accepted_flagged": 0.13725490196078433
+  },
+  "either": {
+    "flagged_share": 0.7924187725631769,
+    "acceptable_flagged": {
+      "opus": 0.30296127562642367,
+      "sonnet": 0.27107061503416857,
+      "gpt": 0.3097949886104784
+    },
+    "acceptable_not_flagged": {
+      "opus": 0.6173913043478261,
+      "sonnet": 0.6173913043478261,
+      "gpt": 0.6086956521739131
+    },
+    "difference_ci95_opus": [
+      -0.41574492392376805,
+      -0.20598718386228337
+    ],
+    "share_of_rejected_caught": 0.8742857142857143,
+    "share_of_accepted_flagged": 0.6519607843137255
+  },
+  "rejected_without_risky_flag": {
+    "n": 207,
+    "caught_by_sample_rule": 0.7874396135265701,
+    "error_types": {
+      "copied": 8,
+      "generic": 17,
+      "invented": 20,
+      "other": 1,
+      "repetition": 45,
+      "wrong_claim": 116
+    }
+  },
+  "highlight_named_in_judge_note": {
+    "n_texts": 293,
+    "highlighted_word_named": 0.23816912414583566,
+    "random_content_word_named": 0.2680500872602544,
+    "texts_where_any_highlight_named": 0.5187713310580204
+  },
+  "text_score_auroc_same_length": {
+    "dev": {
+      "opus": 0.5800276434001382,
+      "sonnet": 0.5764397182709571,
+      "gpt": 0.556750941366326
+    },
+    "test": {
+      "opus": 0.5971092388146426,
+      "sonnet": 0.6607792601576713,
+      "gpt": 0.609766219394107
+    }
+  },
+  "mean_highlighted_words": {
+    "per_flagged_text": 3.8135593220338984,
+    "per_content_word": 0.2714996876502479
+  },
+  "examples": [
+    {
+      "split": "test",
+      "id": "2201.01420:3",
+      "k": 10,
+      "shown": "new method, called Fisher Information Sampling (FIS), to select the",
+      "unsupported": [
+        "fis"
+      ],
+      "risky": [],
+      "opus": 0.0,
+      "error": "wrong_claim",
+      "note": "Names Fisher Information Sampling, but section introduces Dynamical Weight Consolidation to fix EWC"
+    },
+    {
+      "split": "test",
+      "id": "2206.09068:4",
+      "k": 10,
+      "shown": "However, our method has a higher retrieval error in terms",
+      "unsupported": [
+        "error"
+      ],
+      "risky": [],
+      "opus": 0.0,
+      "error": "wrong_claim",
+      "note": "Claims higher retrieval error for own method, contradicting the author's positive finding."
+    },
+    {
+      "split": "test",
+      "id": "2206.09363:2",
+      "k": 10,
+      "shown": "ReDial is a recent method that uses a multi-task learning",
+      "unsupported": [
+        "learning",
+        "multi-task",
+        "recent"
+      ],
+      "risky": [],
+      "opus": 0.0,
+      "error": "invented",
+      "note": "Unsupported claim that ReDial is recent and multi-task; breaks off results analysis"
+    },
+    {
+      "split": "test",
+      "id": "2306.10587:4",
+      "k": 10,
+      "shown": "and TRPO-AD [Hessel et al., 2021]. The latter is a",
+      "unsupported": [
+        "latter",
+        "trpo-ad"
+      ],
+      "risky": [],
+      "opus": 0.0,
+      "error": "invented",
+      "note": "TRPO-AD is a made-up method attributed to Hessel et al.; author cites MPO, MDPO"
+    }
+  ],
+  "exploratory_word_in_no_sample": {
+    "flagged_share": 0.6227436823104693,
+    "acceptable_flagged": 0.28405797101449276,
+    "acceptable_not_flagged": 0.507177033492823,
+    "share_of_accepted_flagged": 0.4803921568627451,
+    "highlighted_word_named": 0.24003135865484043,
+    "random_content_word_named": 0.2566934766472377
+  }
+}
